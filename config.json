@@ -24,21 +24,21 @@
   ],
   "profiles": [
     {
-      "name": "Dan",
+      "name": "CDH",
       "level": "adult",
       "lock": "ab1572f0a24baf77:0f8ae61ff3f35721c2cfe942b538d5a4b1c02dac41341d994adc857ce330d16e"
     },
     {
-      "name": "Faye",
+      "name": "FMH",
       "level": "adult",
       "lock": "f5319b15bb7dcbab:f1f3a0eae381f7ad9599fba885febc1381baff71f37c9ca6b7a86b66915da6ee"
     },
     {
-      "name": "Milly",
+      "name": "MJH",
       "level": "teen"
     },
     {
-      "name": "Ellen",
+      "name": "ESH",
       "level": "teen"
     }
   ],
