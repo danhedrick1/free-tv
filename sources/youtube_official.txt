@@ -1,0 +1,86 @@
+# YouTube channels whose own live streams HedrickTV may show (famelack "YouTube-only TV").
+# One channel name per line, exactly as YouTube shows it (case doesn't matter). Anything else is left out,
+# so fan uploads of shows don't get in. Live webcams are not affected by this list.
+ABC7 News Bay Area
+ABC7
+ABC7 Eyewitness News
+ABC7NY
+ABC13 Houston
+ABC30 Fresno
+6abc Philadelphia
+KOMO News
+FOX 5 New York
+News 9
+WPLG Local 10
+WRAL
+KTTV FOX 11 Los Angeles
+FOX 11 Los Angeles
+Bloomberg Television
+Bloomberg Originals
+Bloomberg Podcasts
+Bloomberg Business
+Newsmax
+Times Now World
+TIMES NOW
+United Nations
+Los Angeles Times
+NASA
+NASA Video
+National Geographic
+Nat Geo Animals
+Nat Geo Kids
+Science Channel
+Love Nature
+earthTV
+Bob Ross
+BattleBots
+WWE
+WWE Vault
+Disney Junior
+Disney Channel
+Disney Kids
+Disney Channel Animation
+Disney
+PBS KIDS
+Nickelodeon
+Nicktoons
+SpongeBob SquarePants Official
+Teenage Mutant Ninja Turtles
+Barbie
+Hasbro Pulse
+Power Rangers Official
+G.I. Joe
+Oddbods
+Sunny Bunnies
+Talking Tom & Friends
+The Smurfs
+The Smurfs - Official
+Totally Spies!
+Totally Spies! - Official
+WildBrain
+WildBrain Cartoons
+Universal Jr.
+Universal Kids
+Curious George Official
+Scholastic
+Clifford The Big Red Dog
+Dr. Seuss
+Warner Bros. Classics
+Warner Bros. Entertainment
+Shout! Studios
+Shout! Factory
+MST3K
+Mystery Science Theater 3000
+TokuSHOUTsu
+PAW Patrol - Official & Friends
+PAW Patrol Official & Friends
+L.O.L. Surprise!
+Rainbow Junior
+COPS
+Cartoon Network
+Adult Swim
+LOL Network
+Laugh After Dark
+ALTER
+Jim Henson Company
+The Jim Henson Company

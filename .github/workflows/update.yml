@@ -26,7 +26,7 @@ jobs:
           for f in plutotv_us samsungtvplus_us roku_all tubi_all; do curl -sSfL -o fast/$f.m3u $B/$f.m3u || true; done
           curl -sSfL -o fast/freetv.m3u https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8 || true
           # famelack-data (MIT): US TV, YouTube-only TV and live webcams
-          git clone -q --depth 1 https://github.com/famelack/famelack-data famelack && python scripts/famelack.py famelack fast || true
+          git clone -q --depth 1 https://github.com/famelack/famelack-data famelack && python scripts/famelack.py famelack fast sources/youtube_official.txt || true
       - name: Build list
         run: |
           python scripts/build.py dl base.m3u
