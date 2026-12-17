@@ -1,0 +1,34 @@
+name: Refresh program guide
+on:
+  schedule:
+    - cron: "20 */3 * * *"   # every 3 hours
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  guide:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download free guides
+        run: |
+          mkdir -p epg
+          M=https://raw.githubusercontent.com/matthuisman/i.mjh.nz/master
+          curl -sSfL -o epg/pluto.xml.gz $M/PlutoTV/us.xml.gz || true
+          curl -sSfL -o epg/samsung.xml.gz $M/SamsungTVPlus/us.xml.gz || true
+          curl -sSfL -o epg/roku.xml.gz $M/Roku/all.xml.gz || true
+          curl -sSfL -o epg/tubi.xml https://raw.githubusercontent.com/BuddyChewChew/app-m3u-generator/main/playlists/tubi_epg.xml || true
+      - name: Build guide.json
+        run: python scripts/guide.py channels.m3u /tmp/guide.json $(ls epg/* 2>/dev/null)
+      - name: Publish to the guide branch (replaced each time, so the repo stays small)
+        run: |
+          cd /tmp && rm -rf pub && mkdir pub && cd pub
+          git init -q -b guide
+          cp /tmp/guide.json .
+          git config user.name "free-tv-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add guide.json && git commit -qm "Program guide"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" guide
