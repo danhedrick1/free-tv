@@ -1,0 +1,706 @@
+/* HedrickTV for the web.
+   Reads the same files as the Roku app (config.json, the channel lists it names, and guide.json),
+   so anything changed on GitHub shows up here too. Favorites and recents are kept in this browser. */
+(function () {
+  "use strict";
+
+  var CONFIG_URL = "https://raw.githubusercontent.com/danhedrick1/free-tv/main/config.json";
+  var DEFAULT_GUIDE = "https://raw.githubusercontent.com/danhedrick1/free-tv/guide/guide.json";
+  var COLORS = ["#FF6B3D", "#3D8BFF", "#2DB872", "#B45CFF", "#F2B33D", "#E84A8A", "#21B5C9"];
+  var TEEN_HIDE = "horror|terror|scream|fright|slasher|gore|zombie|haunt|paranormal|true crime|crime|murder|killer|homicide|forensic|cops|jail|prison|gangland|mafia|evil|thriller|adult swim|uncensored|after dark|cheaters|playboy|stoner|cannabis|\\bvice\\b|shudder|morbido|mórbido";
+  var TEEN_ALLOW = "murder,? she wrote|diagnosis murder|ghost whisperer|midsomer";
+  var START_TIMEOUT = 25000;
+  var BAD_DAYS = 3;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var state = {
+    cfg: {}, groups: {}, groupNames: [], byUrl: {}, total: 0,
+    guide: {}, mature: {}, profile: null, profiles: [],
+    cats: [], cat: null, sub: null, shown: [],
+    playList: [], playIndex: -1, hls: null, startTimer: 0, rateTimer: 0,
+    teenHide: new RegExp(TEEN_HIDE, "i"), teenAllow: new RegExp(TEEN_ALLOW, "i"),
+    teenHideGroups: {}, teenAllowNames: {}, kidsGroups: ["Kids", "Family", "Learning"],
+    loaded: false
+  };
+
+  // ---------- Storage (per browser) ----------
+  function load(key, fallback) {
+    try { var v = localStorage.getItem("htv." + key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
+  }
+  function save(key, value) { try { localStorage.setItem("htv." + key, JSON.stringify(value)); } catch (e) {} }
+  function favs() { return load("favs_" + state.profile.id, []); }
+  function isFav(url) { return favs().indexOf(url) >= 0; }
+  function toggleFav(url) {
+    var list = favs(), i = list.indexOf(url);
+    if (i >= 0) list.splice(i, 1); else list.unshift(url);
+    save("favs_" + state.profile.id, list);
+    return i < 0;
+  }
+  function addRecent(url) {
+    var key = "recent_" + state.profile.id, list = load(key, []);
+    var i = list.indexOf(url); if (i >= 0) list.splice(i, 1);
+    list.unshift(url); save(key, list.slice(0, 40));
+  }
+  // Channels that failed to start in this browser recently are shown dimmed and skipped when zapping.
+  function badList() { return load("bad", {}); }
+  function isBad(url) { var t = badList()[url]; return !!t && Date.now() - t < BAD_DAYS * 864e5; }
+  function markBad(url, bad) {
+    var b = badList();
+    if (bad) b[url] = Date.now(); else delete b[url];
+    var now = Date.now();
+    Object.keys(b).forEach(function (k) { if (now - b[k] > BAD_DAYS * 864e5) delete b[k]; });
+    save("bad", b);
+  }
+
+  // ---------- Downloads (keeps the last good copy for when the network is down) ----------
+  function fetchText(url) {
+    var cacheOk = "caches" in window;
+    return fetch(url, { cache: "no-cache" }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      var copy = r.clone();
+      if (cacheOk) caches.open("htv-data").then(function (c) { c.put(url, copy); }).catch(function () {});
+      return r.text();
+    }).catch(function (err) {
+      if (!cacheOk) throw err;
+      return caches.open("htv-data").then(function (c) { return c.match(url); }).then(function (r) {
+        if (!r) throw err;
+        return r.text();
+      });
+    });
+  }
+
+  // ---------- Playlist ----------
+  function attr(line, name) {
+    var m = line.match(new RegExp(name + '="([^"]*)"', "i"));
+    return m ? m[1] : "";
+  }
+  function parseM3U(text, forceGroup) {
+    var lines = text.split(/\r?\n/), info = null;
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i].trim();
+      if (!line) continue;
+      if (line.indexOf("#EXTINF") === 0) {
+        var name = "", q = false;
+        for (var j = 0; j < line.length; j++) {
+          var c = line[j];
+          if (c === '"') q = !q;
+          else if (c === "," && !q) { name = line.slice(j + 1).trim(); break; }
+        }
+        info = { name: name, logo: attr(line, "tvg-logo"), group: forceGroup || attr(line, "group-title") || "Other" };
+      } else if (line[0] !== "#" && info) {
+        addChannel({ name: info.name || line, url: line, logo: info.logo }, info.group);
+        info = null;
+      }
+    }
+  }
+  function addChannel(ch, group) {
+    var list = state.groups[group];
+    if (!list) { list = state.groups[group] = []; list.seen = {}; state.groupNames.push(group); }
+    if (list.seen[ch.url]) return;
+    list.seen[ch.url] = true;
+    if (!state.byUrl[ch.url]) state.byUrl[ch.url] = ch;
+    list.push(state.byUrl[ch.url]);
+  }
+  function arrange(cfg) {
+    var hidden = {}, used = {}, result = [];
+    (cfg.hideGroups || []).forEach(function (g) { hidden[g] = true; });
+    (cfg.firstGroups || []).concat(state.groupNames).forEach(function (g) {
+      if (state.groups[g] && !hidden[g] && !used[g]) { result.push(g); used[g] = true; }
+    });
+    state.groupNames = result;
+  }
+
+  function loadAll() {
+    return fetchText(CONFIG_URL).then(function (t) { return JSON.parse(t); }).catch(function () { return {}; }).then(function (cfg) {
+      state.cfg = cfg || {};
+      var lists = (cfg.playlists || []).map(function (p) { return typeof p === "string" ? { url: p } : p; });
+      return Promise.all(lists.map(function (p) {
+        return fetchText(p.url).then(function (t) { return { p: p, text: t }; }).catch(function () { return null; });
+      })).then(function (results) {
+        state.groups = {}; state.groupNames = []; state.byUrl = {};
+        results.forEach(function (r) { if (r) parseM3U(r.text, r.p.group || ""); });
+        arrange(state.cfg);
+        state.total = Object.keys(state.byUrl).length;
+        if (Array.isArray(cfg.kidsGroups)) state.kidsGroups = cfg.kidsGroups;
+        setTeenRules(cfg.teen || {});
+        setProfiles(cfg.profiles);
+        $("notice").textContent = cfg.notice || "";
+        state.loaded = true;
+      });
+    });
+  }
+
+  function loadGuide() {
+    var url = state.cfg.guideUrl || DEFAULT_GUIDE;
+    return fetchText(url).then(function (t) {
+      var g = JSON.parse(t);
+      state.guide = g.ch || {};
+      state.mature = {};
+      (g.mature || []).forEach(function (u) { state.mature[u] = true; });
+      if (state.profile && !$("browse").classList.contains("hidden")) renderCat(true);
+      updatePlayerInfo();
+    }).catch(function () {});
+  }
+
+  // ---------- Guide ----------
+  function nowNext(url) {
+    var items = state.guide[url];
+    if (!items) return null;
+    var t = Date.now() / 1000, now = null, next = null;
+    for (var i = 0; i < items.length; i++) {
+      var p = items[i];
+      if (p[0] <= t && p[1] > t) { now = p; next = items[i + 1] || null; break; }
+      if (p[0] > t) { next = p; break; }
+    }
+    return { now: now, next: next };
+  }
+  function progress(p) { var t = Date.now() / 1000; return Math.max(0, Math.min(1, (t - p[0]) / (p[1] - p[0]))); }
+  function fmtTime(sec) {
+    var d = new Date(sec * 1000), h = d.getHours(), m = d.getMinutes();
+    return (h % 12 || 12) + ":" + (m < 10 ? "0" : "") + m + (h < 12 ? "am" : "pm");
+  }
+  function matureNow(url) { var nn = nowNext(url); return !!(nn && nn.now && nn.now.length > 3); }
+
+  // ---------- Profiles and limits ----------
+  function setProfiles(raw) {
+    var list = [];
+    (Array.isArray(raw) ? raw : []).forEach(function (p, i) {
+      if (!p || !p.name) return;
+      var level = String(p.level || (p.kids ? "kids" : "adult")).toLowerCase();
+      list.push({ id: "c_" + p.name.toLowerCase(), name: p.name, kids: level === "kids", teen: level === "teen", color: COLORS[i % COLORS.length] });
+    });
+    if (!list.length) list.push({ id: "c_me", name: "Me", kids: false, teen: false, color: COLORS[0] });
+    state.profiles = list;
+  }
+  function setTeenRules(teen) {
+    try { state.teenHide = new RegExp(teen.hideNames || TEEN_HIDE, "i"); } catch (e) {}
+    try { state.teenAllow = new RegExp(teen.allowNames || TEEN_ALLOW, "i"); } catch (e) {}
+    state.teenHideGroups = {}; state.teenAllowNames = {};
+    (teen.hideGroups || []).forEach(function (g) { state.teenHideGroups[g] = true; });
+    (teen.allowChannels || []).forEach(function (n) { state.teenAllowNames[String(n).toLowerCase()] = true; });
+  }
+  function isTeen() { return !!(state.profile && state.profile.teen); }
+  function isKids() { return !!(state.profile && state.profile.kids); }
+  function teenOk(ch) {
+    if (!isTeen()) return true;
+    if (state.teenAllowNames[ch.name.toLowerCase()]) return true;
+    if (state.mature[ch.url]) return false;
+    if (state.teenHide.test(ch.name) && !state.teenAllow.test(ch.name)) return false;
+    return true;
+  }
+  function groupAllowed(name) {
+    if (name === "My channels") return false;
+    if (isKids()) return state.kidsGroups.indexOf(name) >= 0;
+    if (isTeen() && state.teenHideGroups[name]) return false;
+    return true;
+  }
+  // Every channel this profile may see (for favorites, recents and search).
+  function allowedSet() {
+    var ok = {};
+    state.groupNames.forEach(function (g) {
+      if (g === "My channels" ? (isKids() || isTeen()) : !groupAllowed(g)) return;
+      state.groups[g].forEach(function (ch) { if (teenOk(ch)) ok[ch.url] = ch; });
+    });
+    return ok;
+  }
+
+  function renderProfiles() {
+    var box = $("profileList");
+    box.innerHTML = "";
+    state.profiles.forEach(function (p) {
+      var b = document.createElement("button");
+      b.className = "profile";
+      b.innerHTML = '<span class="avatar"></span><span></span>';
+      b.firstChild.style.background = p.color;
+      b.firstChild.textContent = initials(p.name);
+      b.lastChild.textContent = p.name;
+      b.onclick = function () { pickProfile(p); };
+      box.appendChild(b);
+    });
+  }
+  function initials(name) { return name.length <= 3 ? name.toUpperCase() : name.charAt(0).toUpperCase(); }
+
+  function pickProfile(p) {
+    state.profile = p;
+    try { sessionStorage.setItem("htv.profile", p.id); } catch (e) {}
+    $("whoCircle").style.background = p.color;
+    $("whoCircle").textContent = initials(p.name);
+    $("whoName").textContent = p.name;
+    $("search").value = "";
+    $("search").parentNode.classList.toggle("hidden", isKids());
+    show("browse");
+    buildCats(true);
+  }
+  function show(id) {
+    ["profiles", "browse"].forEach(function (s) { $(s).classList.toggle("hidden", s !== id); });
+  }
+
+  // ---------- Categories ----------
+  function folderFor(name) {
+    if (name.indexOf("Cams: ") === 0) return { prefix: "Cams: ", title: "Live cams", unit: "cams" };
+    if (name.indexOf("Local: ") === 0) return { prefix: "Local: ", title: "Local channels by state", unit: "channels" };
+    return null;
+  }
+  function buildCats(fresh) {
+    var cats = [];
+    cats.push({ title: "Favorites", kind: "favs" });
+    cats.push({ title: "Recently watched", kind: "recent" });
+    if (!isKids() && !isTeen() && state.groups["My channels"]) cats.push({ title: "My channels", kind: "mine" });
+    cats.push({ sep: true });
+    state.groupNames.forEach(function (name) {
+      if (!groupAllowed(name)) return;
+      var f = folderFor(name);
+      if (!f) { cats.push({ title: name, kind: "group", name: name }); return; }
+      var found = cats.filter(function (c) { return c.kind === "folder" && c.prefix === f.prefix; })[0];
+      if (!found) { found = { title: f.title, kind: "folder", prefix: f.prefix, unit: f.unit, subs: [] }; cats.push(found); }
+      found.subs.push(name);
+    });
+    state.cats = cats;
+    var nav = $("cats");
+    nav.innerHTML = "";
+    cats.forEach(function (c) {
+      if (c.sep) { var s = document.createElement("div"); s.className = "cat-sep"; nav.appendChild(s); return; }
+      var b = document.createElement("button");
+      b.className = "cat";
+      b.textContent = c.title;
+      b.onclick = function () { $("search").value = ""; openCat(c); closeMenu(); };
+      c.el = b;
+      nav.appendChild(b);
+    });
+    var start = null;
+    if (fresh) {
+      start = favs().length ? cats[0] : cats.filter(function (c) { return c.kind === "group" || c.kind === "folder"; })[0];
+    } else if (state.cat) {
+      start = cats.filter(function (c) { return c.title === state.cat.title; })[0];
+    }
+    openCat(start || cats[0], fresh ? null : state.sub);
+  }
+  function openCat(c, sub) {
+    state.cat = c; state.sub = sub || null;
+    state.cats.forEach(function (x) { if (x.el) x.el.classList.toggle("active", x === c); });
+    renderCat();
+    $("grid").parentNode.scrollTop = 0;
+  }
+  function urlsToChannels(urls) {
+    var ok = allowedSet();
+    return urls.map(function (u) { return ok[u]; }).filter(Boolean);
+  }
+  function channelsFor(c) {
+    if (c.kind === "favs") return urlsToChannels(favs());
+    if (c.kind === "recent") return urlsToChannels(load("recent_" + state.profile.id, []));
+    if (c.kind === "mine") return state.groups["My channels"] || [];
+    if (c.kind === "group") return (state.groups[c.name] || []).filter(teenOk);
+    return [];
+  }
+
+  function renderCat(keepScroll) {
+    var c = state.cat, grid = $("grid"), q = $("search").value.trim();
+    if (!c && !q) return;
+    var scroller = grid.parentNode, top = scroller.scrollTop;
+    grid.innerHTML = "";
+    $("empty").classList.add("hidden");
+    $("backBtn").classList.add("hidden");
+    var frag = document.createDocumentFragment(), list, title, count;
+
+    if (q) {
+      list = searchChannels(q);
+      title = 'Search: "' + q + '"';
+      count = list.length + (list.length === 1 ? " channel" : " channels");
+      emptyText("No channels match that. Try fewer letters.", !list.length);
+    } else if (c.kind === "folder" && !state.sub) {
+      title = c.title;
+      var subs = c.subs.filter(function (n) { return (state.groups[n] || []).some(teenOk); });
+      count = subs.length + " groups";
+      subs.forEach(function (n) { frag.appendChild(folderTile(c, n)); });
+      list = null;
+    } else {
+      var name = state.sub || null;
+      list = name ? (state.groups[name] || []).filter(teenOk) : channelsFor(c);
+      title = name ? name.slice(c.prefix.length) : c.title;
+      if (name) $("backBtn").classList.remove("hidden");
+      count = list.length.toLocaleString() + (c.unit === "cams" ? (list.length === 1 ? " cam" : " cams") : (list.length === 1 ? " channel" : " channels"));
+      if (c.kind === "favs") emptyText("No favorites yet. Open a channel and tap the star to add it here.", !list.length);
+      if (c.kind === "recent") emptyText("Channels you watch will show up here.", !list.length);
+    }
+    $("sectionTitle").textContent = title;
+    $("sectionCount").textContent = count;
+    if (list) {
+      state.shown = list;
+      list.forEach(function (ch, i) { frag.appendChild(channelTile(ch, i)); });
+    }
+    grid.appendChild(frag);
+    if (keepScroll) scroller.scrollTop = top;
+  }
+  function emptyText(text, on) { $("empty").textContent = text; $("empty").classList.toggle("hidden", !on); }
+
+  function searchChannels(q) {
+    q = q.toLowerCase();
+    var ok = allowedSet(), byName = [], byShow = [];
+    Object.keys(ok).forEach(function (u) {
+      var ch = ok[u];
+      if (ch.name.toLowerCase().indexOf(q) >= 0) byName.push(ch);
+      else {
+        var nn = nowNext(u);
+        if (nn && nn.now && nn.now[2].toLowerCase().indexOf(q) >= 0) byShow.push(ch);
+      }
+    });
+    byName.sort(function (a, b) {
+      var as = a.name.toLowerCase().indexOf(q) === 0 ? 0 : 1, bs = b.name.toLowerCase().indexOf(q) === 0 ? 0 : 1;
+      return as - bs || a.name.localeCompare(b.name);
+    });
+    return byName.concat(byShow).slice(0, 400);
+  }
+
+  function folderTile(c, name) {
+    var n = (state.groups[name] || []).filter(teenOk).length;
+    var b = document.createElement("button");
+    b.className = "tile folder";
+    b.innerHTML = '<div class="box"><div class="label"></div></div><div class="name"></div><div class="now"></div>';
+    b.querySelector(".label").textContent = name.slice(c.prefix.length);
+    b.querySelector(".name").textContent = name.slice(c.prefix.length);
+    b.querySelector(".now").textContent = n + " " + c.unit;
+    b.onclick = function () { openCat(c, name); };
+    return b;
+  }
+
+  function channelTile(ch, i) {
+    var b = document.createElement("button");
+    var yt = ch.url.indexOf("youtube:") === 0;
+    b.className = "tile" + (isBad(ch.url) ? " weak" : "");
+    var box = document.createElement("div");
+    box.className = "box";
+    var label = document.createElement("div");
+    label.className = "label";
+    label.textContent = ch.name;
+    if (ch.logo && /^https:/i.test(ch.logo)) {
+      var img = document.createElement("img");
+      img.loading = "lazy"; img.decoding = "async"; img.alt = ""; img.referrerPolicy = "no-referrer";
+      img.className = yt ? "thumb" : "logo";
+      img.src = ch.logo;
+      img.onerror = function () { img.replaceWith(label); var s = box.querySelector(".shade"); if (s) s.remove(); };
+      box.appendChild(img);
+      if (yt) { var sh = document.createElement("div"); sh.className = "shade"; box.appendChild(sh); }
+    } else {
+      box.appendChild(label);
+    }
+    if (yt) { var live = document.createElement("span"); live.className = "live"; live.textContent = "LIVE"; box.appendChild(live); }
+    var nn = nowNext(ch.url), nowText = "";
+    if (nn && nn.now) {
+      nowText = nn.now[2];
+      var tr = document.createElement("div"); tr.className = "track";
+      var bar = document.createElement("div"); bar.style.width = (progress(nn.now) * 100).toFixed(1) + "%";
+      tr.appendChild(bar); box.appendChild(tr);
+    }
+    if (isFav(ch.url)) { var f = document.createElement("span"); f.className = "fav"; f.textContent = "★"; box.appendChild(f); }
+    var nm = document.createElement("div"); nm.className = "name"; nm.textContent = ch.name;
+    var nw = document.createElement("div"); nw.className = "now"; nw.textContent = nowText;
+    b.appendChild(box); b.appendChild(nm); b.appendChild(nw);
+    b.title = ch.name + (nowText ? " · Now: " + nowText : "");
+    b.onclick = function () { play(state.shown.slice(), i); };
+    return b;
+  }
+
+  // ---------- Player ----------
+  var video = $("video");
+
+  function play(list, index) {
+    state.playList = list;
+    if ($("player").classList.contains("hidden")) {
+      $("player").classList.remove("hidden");
+      history.pushState({ player: true }, "");
+    }
+    startChannel(index);
+  }
+
+  function stopPlayback() {
+    clearTimeout(state.startTimer);
+    if (state.hls) { state.hls.destroy(); state.hls = null; }
+    video.onerror = null; video.onplaying = null; video.onwaiting = null;
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+    $("ytBox").innerHTML = "";
+    $("ytBox").classList.add("hidden");
+    $("failBox").classList.add("hidden");
+    $("spinner").classList.add("hidden");
+    $("ytOpen").classList.add("hidden");
+  }
+
+  function startChannel(index) {
+    stopPlayback();
+    var ch = state.playList[index];
+    if (!ch) return;
+    state.playIndex = index;
+    updatePlayerInfo();
+    wakeBar();
+    if ("mediaSession" in navigator) {
+      try { navigator.mediaSession.metadata = new MediaMetadata({ title: ch.name, artist: "HedrickTV" }); } catch (e) {}
+    }
+    if (isTeen() && matureNow(ch.url)) {
+      return fail("This channel isn't available right now", "Try another one.", false);
+    }
+    addRecent(ch.url);
+
+    if (ch.url.indexOf("youtube:") === 0) return playYouTube(ch.url.slice(8));
+    if (/^http:/i.test(ch.url) && location.protocol === "https:") {
+      markBad(ch.url, true);
+      return fail("This channel won't play in a web browser", "It may still work on the Roku.", false);
+    }
+    video.classList.remove("hidden");
+    $("spinner").classList.remove("hidden");
+    var url = ch.url;
+    var appleNative = video.canPlayType("application/vnd.apple.mpegurl") && /Apple/.test(navigator.vendor || "");
+    var isHls = /\.m3u8(\?|$)/i.test(url) || !/\.(mp4|webm|mov)(\?|$)/i.test(url);
+
+    state.startTimer = setTimeout(function () {
+      markBad(ch.url, true);
+      fail("This channel isn't starting", "It may be down right now, or it may only play on the Roku.", true);
+    }, START_TIMEOUT);
+
+    video.onplaying = function () {
+      clearTimeout(state.startTimer);
+      $("spinner").classList.add("hidden");
+      markBad(ch.url, false);
+    };
+    video.onwaiting = function () { $("spinner").classList.remove("hidden"); };
+
+    if (isHls && !appleNative && window.Hls && Hls.isSupported()) {
+      var hls = new Hls({ enableWorker: true, lowLatencyMode: false, backBufferLength: 30, manifestLoadingMaxRetry: 2, levelLoadingMaxRetry: 2 });
+      state.hls = hls;
+      var recovered = false;
+      hls.on(Hls.Events.ERROR, function (ev, data) {
+        if (!data.fatal || state.hls !== hls) return;
+        if (data.type === Hls.ErrorTypes.MEDIA_ERROR && !recovered) { recovered = true; hls.recoverMediaError(); return; }
+        // Blocked by the stream's server (CORS) or gone. Some browsers can still play it on their own.
+        hls.destroy(); state.hls = null;
+        if (video.canPlayType("application/vnd.apple.mpegurl")) return playNative(url, ch);
+        clearTimeout(state.startTimer);
+        markBad(ch.url, true);
+        fail("This channel won't play in a web browser", data.type === Hls.ErrorTypes.NETWORK_ERROR
+          ? "The channel's owner only allows it in their own apps, or it's down right now. It may still work on the Roku."
+          : "Its video format isn't supported here. It may still work on the Roku.", true);
+      });
+      hls.loadSource(url);
+      hls.attachMedia(video);
+      hls.on(Hls.Events.MANIFEST_PARSED, function () { tryPlay(); });
+    } else {
+      playNative(url, ch);
+    }
+  }
+
+  function playNative(url, ch) {
+    video.onerror = function () {
+      clearTimeout(state.startTimer);
+      markBad(ch.url, true);
+      fail("This channel won't play in a web browser", "It may be down right now, or it may only play on the Roku.", true);
+    };
+    video.src = url;
+    tryPlay();
+  }
+
+  function tryPlay() {
+    var p = video.play();
+    if (p && p.catch) p.catch(function (e) {
+      if (e && e.name === "NotAllowedError") {
+        // The browser wants a tap before playing sound. Start muted; the user can unmute.
+        video.muted = true;
+        video.play().catch(function () {});
+        toast("Tap the speaker to turn the sound on");
+      }
+    });
+  }
+
+  function playYouTube(id) {
+    video.classList.add("hidden");
+    var box = $("ytBox");
+    box.classList.remove("hidden");
+    var link = $("ytOpen");
+    link.href = "https://www.youtube.com/watch?v=" + encodeURIComponent(id);
+    link.classList.remove("hidden");
+    var f = document.createElement("iframe");
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    f.allowFullscreen = true;
+    f.referrerPolicy = "strict-origin-when-cross-origin";
+    f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) +
+      "?autoplay=1&playsinline=1&rel=0&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
+    f.onload = function () {
+      try {
+        f.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*");
+        f.contentWindow.postMessage(JSON.stringify({ event: "command", func: "addEventListener", args: ["onError"], id: 1, channel: "widget" }), "*");
+      } catch (e) {}
+    };
+    box.appendChild(f);
+  }
+  // YouTube tells the page when a video can't be shown inside another site.
+  window.addEventListener("message", function (e) {
+    if (!/youtube(-nocookie)?\.com$/.test((e.origin || "").replace(/^https:\/\/(www\.)?/, ""))) return;
+    var d; try { d = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch (x) { return; }
+    if (!d) return;
+    var code = d.event === "onError" ? d.info : (d.info && d.info.errorCode);
+    if (code) {
+      $("ytBox").innerHTML = "";
+      fail("This one only plays on YouTube", "Its owner doesn't allow it inside other sites. Tap \"Open in YouTube\" to watch it there.", false);
+    }
+  });
+
+  function fail(title, text, canRetry) {
+    clearTimeout(state.startTimer);
+    $("spinner").classList.add("hidden");
+    video.classList.add("hidden");
+    $("failTitle").textContent = title;
+    $("failText").textContent = text;
+    $("failRetry").classList.toggle("hidden", !canRetry);
+    $("failBox").classList.remove("hidden");
+    $("player").classList.remove("idle");
+  }
+
+  function zap(step) {
+    var list = state.playList, n = list.length;
+    if (!n) return;
+    var i = state.playIndex;
+    for (var tries = 0; tries < n; tries++) {
+      i = (i + step + n) % n;
+      var u = list[i].url;
+      if (!isBad(u) && !(isTeen() && matureNow(u))) break;
+    }
+    startChannel(i);
+  }
+
+  function updatePlayerInfo() {
+    var ch = state.playList[state.playIndex];
+    if (!ch || $("player").classList.contains("hidden")) return;
+    $("pName").textContent = ch.name;
+    var nn = nowNext(ch.url);
+    if (nn && nn.now) {
+      var left = Math.max(1, Math.round((nn.now[1] - Date.now() / 1000) / 60));
+      $("pNow").textContent = "Now: " + nn.now[2] + " (" + left + " min left)";
+      $("pProg").style.width = (progress(nn.now) * 100).toFixed(1) + "%";
+      $("pProg").parentNode.classList.remove("hidden");
+    } else {
+      $("pNow").textContent = ch.url.indexOf("youtube:") === 0 ? "Live on YouTube" : "";
+      $("pProg").parentNode.classList.add("hidden");
+    }
+    $("pNext").textContent = nn && nn.next ? "Next: " + fmtTime(nn.next[0]) + " " + nn.next[2] : "";
+    $("pFav").classList.toggle("on", isFav(ch.url));
+  }
+
+  function closePlayer(fromHistory) {
+    stopPlayback();
+    video.muted = false;
+    $("player").classList.add("hidden");
+    if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
+    if (!fromHistory && history.state && history.state.player) history.back();
+    renderCat(true);
+  }
+
+  // Teen profiles: re-check the rating every 2 minutes while watching.
+  setInterval(function () {
+    if (!isTeen() || $("player").classList.contains("hidden")) return;
+    var ch = state.playList[state.playIndex];
+    if (ch && matureNow(ch.url) && $("failBox").classList.contains("hidden")) {
+      stopPlayback();
+      fail("This channel isn't available right now", "Try another one.", false);
+    }
+  }, 120000);
+
+  // The top bar fades away while watching; any touch or mouse move brings it back.
+  var idleTimer = 0;
+  function wakeBar() {
+    $("player").classList.remove("idle");
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(function () {
+      // YouTube's player catches the mouse, so the bar stays put for YouTube channels.
+      if ($("failBox").classList.contains("hidden") && $("ytBox").classList.contains("hidden")) $("player").classList.add("idle");
+    }, 4000);
+  }
+  ["mousemove", "touchstart", "click"].forEach(function (ev) { $("player").addEventListener(ev, wakeBar, { passive: true }); });
+
+  // ---------- Small things ----------
+  var toastTimer = 0;
+  function toast(text) {
+    var t = $("toast");
+    t.textContent = text; t.classList.remove("hidden");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.add("hidden"); }, 2600);
+  }
+  function updateClock() {
+    var d = new Date(), h = d.getHours(), m = d.getMinutes();
+    $("clock").textContent = (h % 12 || 12) + ":" + (m < 10 ? "0" : "") + m + " " + (h < 12 ? "AM" : "PM");
+  }
+  function closeMenu() { $("cats").classList.remove("open"); $("scrim").classList.add("hidden"); }
+
+  // ---------- Wiring ----------
+  $("whoBtn").onclick = function () { show("profiles"); };
+  $("menuBtn").onclick = function () { $("cats").classList.add("open"); $("scrim").classList.remove("hidden"); };
+  $("scrim").onclick = closeMenu;
+  $("backBtn").onclick = function () { openCat(state.cat, null); };
+  $("closePlayer").onclick = function () { closePlayer(false); };
+  $("pPrev").onclick = function () { zap(-1); };
+  $("pNextCh").onclick = function () { zap(1); };
+  $("failNext").onclick = function () { zap(1); };
+  $("failRetry").onclick = function () { markBad(state.playList[state.playIndex].url, false); startChannel(state.playIndex); };
+  $("pFav").onclick = function () {
+    var ch = state.playList[state.playIndex]; if (!ch) return;
+    var added = toggleFav(ch.url);
+    $("pFav").classList.toggle("on", added);
+    toast(added ? "Added to Favorites" : "Removed from Favorites");
+  };
+  var searchTimer = 0;
+  $("search").addEventListener("input", function () {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(function () {
+      if (!$("search").value.trim()) { openCat(state.cat, state.sub); return; }
+      state.cats.forEach(function (x) { if (x.el) x.el.classList.remove("active"); });
+      renderCat();
+      $("grid").parentNode.scrollTop = 0;
+    }, 180);
+  });
+  $("search").addEventListener("keydown", function (e) { if (e.key === "Enter") $("search").blur(); });
+
+  window.addEventListener("popstate", function () {
+    if (!$("player").classList.contains("hidden")) closePlayer(true);
+  });
+  document.addEventListener("keydown", function (e) {
+    if ($("player").classList.contains("hidden")) {
+      if (e.key === "/" && document.activeElement !== $("search") && !isKids()) { e.preventDefault(); $("search").focus(); }
+      return;
+    }
+    if (e.key === "Escape" || e.key === "Backspace") { e.preventDefault(); closePlayer(false); }
+    else if (e.key === "ArrowUp" || e.key === "PageUp") { e.preventDefault(); zap(-1); }
+    else if (e.key === "ArrowDown" || e.key === "PageDown") { e.preventDefault(); zap(1); }
+    else if (e.key === "f" || e.key === "F") {
+      var el = $("stage");
+      if (document.fullscreenElement) document.exitFullscreen(); else if (el.requestFullscreen) el.requestFullscreen().catch(function () {});
+    } else if (e.key === "*" || e.key === "s") { $("pFav").click(); }
+    wakeBar();
+  });
+
+  updateClock();
+  setInterval(updateClock, 15000);
+  setInterval(function () { loadGuide(); }, 30 * 60000);
+  // Re-check the channel list now and then (the Roku uses refreshHours from config.json too).
+  var lastLoad = Date.now();
+  document.addEventListener("visibilitychange", function () {
+    var hours = Number(state.cfg.refreshHours) || 12;
+    if (document.visibilityState === "visible" && Date.now() - lastLoad > hours * 3600e3) {
+      lastLoad = Date.now();
+      loadAll().then(function () { if (state.profile) buildCats(false); return loadGuide(); });
+    } else if (document.visibilityState === "visible") {
+      if (state.profile && $("player").classList.contains("hidden")) renderCat(true);
+    }
+  });
+
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  }
+
+  loadAll().then(function () {
+    renderProfiles();
+    $("loadNote").textContent = state.total ? state.total.toLocaleString() + " channels" : "Couldn't load the channel list. Check your connection and reload.";
+    var last = null;
+    try { last = sessionStorage.getItem("htv.profile"); } catch (e) {}
+    var p = state.profiles.filter(function (x) { return x.id === last; })[0];
+    if (p) pickProfile(p);
+    return loadGuide();
+  });
+})();

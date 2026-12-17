@@ -12,3 +12,14 @@ The channel list and settings my Roku "Free TV" app loads every time it opens.
   - `refreshHours`: how often the app re-checks while it stays open.
 
 Changes reach the Roku the next time the app opens.
+
+## Watch in a web browser (HedrickTV web)
+
+The `docs/` folder is a web version of the Roku app for phones and computers (Chrome, Safari, Edge):
+https://danhedrick1.github.io/free-tv/
+
+- It reads the same `config.json`, channel lists and guide as the Roku, so changes here show up in both.
+- Favorites and recently watched are saved in each browser, per profile.
+- Add it to your home screen: on iPhone tap Share, then "Add to Home Screen"; on Android or Windows Chrome use the menu's "Install app" or "Add to Home screen".
+- Some channels only play on the Roku: their owners block web browsers. Those show a short message and are dimmed for a few days so channel up/down skips them.
+- The web app is hosted by GitHub Pages (repo Settings, Pages: branch `main`, folder `/docs`).
