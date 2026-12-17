@@ -48,10 +48,60 @@ def bq_ok(name, url):
 
 def norm(n): return re.sub(r"[^a-z0-9]", "", re.sub(r"\[.*?\]|\(.*?\)|Ⓖ|Ⓨ", "", n.lower()))
 
+# ---- iptv-org API enrichment (set IPTV_API to the folder with its JSON files) ----
+import os, json
+API = os.environ.get("IPTV_API")
+api_url, api_name, api_chan, api_logo, api_blocked = {}, {}, {}, {}, set()
+if API and os.path.exists(os.path.join(API, "channels.json")):
+    api_chan = {c["id"]: c for c in json.load(open(os.path.join(API, "channels.json")))}
+    for st in json.load(open(os.path.join(API, "streams.json"))):
+        if st.get("channel"): api_url[st["url"]] = st["channel"]
+    for c in api_chan.values():
+        if c.get("country") == "US":
+            for nm in [c["name"]] + list(c.get("alt_names") or []):
+                api_name.setdefault(re.sub(r"[^a-z0-9]", "", nm.lower()), c["id"])
+    api_blocked = {b["channel"] for b in json.load(open(os.path.join(API, "blocklist.json")))}
+    def _rank(l): return (l.get("format") in ("PNG", "JPEG"), bool(l.get("in_use", True)), l.get("feed") is None, l.get("width") or 0)
+    best = {}
+    for l in json.load(open(os.path.join(API, "logos.json"))):
+        if l.get("format") in ("SVG", "AVIF"): continue
+        if l["channel"] not in best or _rank(l) > _rank(best[l["channel"]]): best[l["channel"]] = l
+    api_logo = {k: v["url"] for k, v in best.items()}
+CAT_GROUPS = [("business","Business & Markets"),("news","News"),("weather","Weather"),("sports","Sports"),("movies","Movies"),
+  ("series","TV Shows"),("comedy","Comedy"),("classic","Classic TV"),("documentary","Documentary"),("kids","Kids"),
+  ("animation","Kids"),("family","Family"),("cooking","Food & Home"),("lifestyle","Food & Home"),("travel","Travel & Outdoors"),
+  ("outdoor","Travel & Outdoors"),("auto","Cars"),("music","Music"),("science","Documentary"),("education","Learning")]
+enrich = collections.Counter()
+
+def api_match(name, url):
+    cid = api_url.get(url) or api_name.get(re.sub(r"[^a-z0-9]", "", re.sub(r"\(.*?\)|\[.*?\]", "", name.lower())))
+    return api_chan.get(cid) if cid else None
+
+def enrich_row(grp, n, u, attrs):
+    """Returns the row improved with iptv-org data, or None if iptv-org flags the channel."""
+    c = api_match(n, u)
+    if not c: return grp, n, u, attrs
+    if c["id"] in api_blocked or c.get("closed") or c.get("is_nsfw"):
+        enrich["dropped (iptv-org blocklist/closed)"] += 1; return None
+    if F.PAID.match(c["name"]):
+        enrich["dropped (paid network by iptv-org name)"] += 1; return None
+    attrs = dict(attrs)
+    if not attrs.get("tvg-id"): attrs["tvg-id"] = c["id"]; enrich["ids added"] += 1
+    if not attrs.get("tvg-logo") and c["id"] in api_logo: attrs["tvg-logo"] = api_logo[c["id"]]; enrich["logos added"] += 1
+    if grp in ("Entertainment", "General"):
+        cats = set(c.get("categories") or [])
+        g2 = next((v for k, v in CAT_GROUPS if k in cats), None)
+        if g2: grp = g2; enrich["recategorized"] += 1
+    return grp, n, u, attrs
+
 base_items = parse(base)
 seen = {norm(n) for _, n, _ in base_items}
 seen_urls = {u for _, _, u in base_items}
-rows = [(a.get("group-title", "General"), n, u, a) for a, n, u in base_items]
+rows = []
+for a, n, u in base_items:
+    if not a.get("tvg-logo") and a.get("tvg-id") in api_logo:
+        a = dict(a); a["tvg-logo"] = api_logo[a["tvg-id"]]; enrich["logos added"] += 1
+    rows.append((a.get("group-title", "General"), n, u, a))
 stats = collections.Counter()
 for spec_ in extras:
     path, src, *flag = spec_.split(":")
@@ -78,7 +128,9 @@ for spec_ in extras:
             if not k or k in seen: stats[src + " duplicate"] += 1; continue
             if u in seen_urls: stats[src + " duplicate"] += 1; continue
             seen.add(k); seen_urls.add(u)
-            rows.append((BQ_GROUPS.get(g, "Entertainment"), n.strip(), u, {}))
+            r = enrich_row(BQ_GROUPS.get(g, "Entertainment"), n.strip(), u, {})
+            if r is None: continue
+            rows.append(r)
             stats[src + " added"] += 1
             continue
         if SKIP_GROUPS.search(g) or re.search(r"noticias|telediario|novelas|en español|latino|\bcine\b|teve|televisa|univision|telemundo", n, re.I): stats[src + " skipped group"] += 1; continue
@@ -90,7 +142,9 @@ for spec_ in extras:
         seen.add(k); seen_urls.add(u)
         gl = g.lower()
         grp = next((v for kk, v in MAP if kk in gl), "Entertainment" if g else "General")
-        rows.append((grp, n, u, {"tvg-id": a.get("tvg-id", ""), "tvg-logo": a.get("tvg-logo", "")}))
+        r = enrich_row(grp, n, u, {"tvg-id": a.get("tvg-id", ""), "tvg-logo": a.get("tvg-logo", "")})
+        if r is None: continue
+        rows.append(r)
         stats[src + " added"] += 1
 order = ["Business & Markets", "News", "Local News", "Weather", "Sports", "Movies", "TV Shows", "Comedy", "Classic TV", "Documentary",
   "Kids", "Family", "Food & Home", "Travel & Outdoors", "Cars", "Music", "Learning", "PBS", "Entertainment", "30A TV", "Holiday", "Relax", "General", "Local & Community"]
@@ -100,9 +154,19 @@ def key(r):
         return (len(order) + 2, "" if g == "Cams: USA" else g, r[1].lower())
     return (order.index(g) if g in order else (len(order) + 1 if g.startswith("Local") else len(order)), g, r[1].lower())
 rows.sort(key=key)
+def roku_logo(row):
+    """Roku can't show SVG logos: swap in iptv-org's PNG/JPEG if there is one, else none."""
+    g, n, u, a = row
+    lg = a.get("tvg-logo", "")
+    if re.search(r"\.svg(\?|$)|format=svg", lg, re.I):
+        a = dict(a); a["tvg-logo"] = api_logo.get(a.get("tvg-id", ""), ""); enrich["svg logos replaced"] += 1
+    return g, n, u, a
+rows = [roku_logo(r) for r in rows]
 with open(out, "w") as fh:
     fh.write("#EXTM3U\n")
     for g, n, u, a in rows:
         fh.write(f'#EXTINF:-1 tvg-id="{a.get("tvg-id","")}" tvg-logo="{a.get("tvg-logo","")}" group-title="{g}",{n}\n{u}\n')
 print(len(rows), dict(stats))
 print(collections.Counter(r[0] for r in rows if not r[0].startswith("Local")))
+
+print("iptv-org enrichment:", dict(enrich))

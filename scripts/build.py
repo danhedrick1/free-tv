@@ -82,13 +82,19 @@ for (cid, fid), (score, s, c, f) in best.items():
     if "Not 24/7" in labels: name += " [part-time]"
     rows.append((order.get(g, 50 if g.startswith("Local") else 99), g, name.lower(), name, cid, s["url"], s.get("quality") or ""))
 rows.sort()
-logo = "https://iptv-org.github.io/api/logos/{}"  # not used; logos.json lookup below
+# Best logo per channel from the iptv-org API: Roku can't draw SVG/AVIF, so prefer PNG/JPEG,
+# logos in use, the channel-wide (not feed) logo, then the widest.
+logos = {}
 try:
-    logos = {}
+    def rank(l):
+        return (l.get("format") in ("PNG", "JPEG"), bool(l.get("in_use", True)), l.get("feed") is None, l.get("width") or 0)
     for l in json.load(open(f"{D}/logos.json")):
-        logos.setdefault(l["channel"], l["url"])
+        if l.get("format") in ("SVG", "AVIF"): continue
+        cur = logos.get(l["channel"])
+        if cur is None or rank(l) > rank(cur): logos[l["channel"]] = l
+    logos = {k: v["url"] for k, v in logos.items()}
 except FileNotFoundError:
-    logos = {}
+    pass
 with open(OUT, "w") as fh:
     fh.write("#EXTM3U\n")
     for _, g, _, name, cid, url, q in rows:
