@@ -1,0 +1,19 @@
+name: Merge my channels
+on:
+  push:
+    paths: ["my-channels.m3u", "my-channels/**", "scripts/my_channels.py", ".github/workflows/my-channels.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/my_channels.py
+      - run: |
+          git config user.name "free-tv-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add my-channels-all.m3u
+          git diff --cached --quiet || git commit -m "Update my channels"
+          git pull --rebase -q && git push
