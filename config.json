@@ -1,0 +1,9 @@
+{
+  "notice": "",
+  "playlists": [
+    { "url": "https://raw.githubusercontent.com/danhedrick1/free-tv/main/channels.m3u" }
+  ],
+  "firstGroups": ["Business & Markets", "News", "Weather"],
+  "hideGroups": [],
+  "refreshHours": 12
+}

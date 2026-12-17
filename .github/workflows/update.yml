@@ -1,0 +1,43 @@
+name: Refresh channel list
+on:
+  schedule:
+    - cron: "0 9 * * *"   # daily, 9:00 UTC
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download sources
+        run: |
+          mkdir -p dl fast
+          for f in streams channels blocklist feeds logos cities subdivisions; do
+            curl -sSfL -o dl/$f.json https://iptv-org.github.io/api/$f.json
+          done
+          B=https://raw.githubusercontent.com/BuddyChewChew/app-m3u-generator/main/playlists
+          for f in plutotv_us samsungtvplus_us roku_all tubi_all; do curl -sSfL -o fast/$f.m3u $B/$f.m3u || true; done
+          curl -sSfL -o fast/freetv.m3u https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8 || true
+      - name: Build list
+        run: |
+          python scripts/build.py dl base.m3u
+          args=""
+          for s in roku_all:Roku plutotv_us:Pluto samsungtvplus_us:Samsung tubi_all:Tubi; do
+            f=${s%%:*}; [ -s fast/$f.m3u ] && args="$args fast/$f.m3u:${s#*:}"
+          done
+          [ -s fast/freetv.m3u ] && args="$args fast/freetv.m3u:FreeTV:US"
+          python scripts/merge.py base.m3u new.m3u $args
+          # Only replace the list if the build looks healthy.
+          n=$(grep -c '^#EXTINF' new.m3u); echo "channels: $n"
+          [ "$n" -gt 500 ] && mv new.m3u channels.m3u
+      - name: Commit if changed
+        run: |
+          git config user.name "free-tv-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add channels.m3u
+          git diff --cached --quiet || git commit -m "Daily channel refresh"
+          git push
