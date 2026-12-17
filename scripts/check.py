@@ -4,7 +4,7 @@ usage: check.py in.m3u report.json [out_live.m3u]
 A stream counts as live if fetching it (following redirects) returns HTTP 200 with
 "#EXTM3U" in the first bytes, within 10 seconds.
 """
-import json, sys, concurrent.futures as cf, urllib.request
+import json, sys, concurrent.futures as cf, urllib.request, urllib.error
 
 src, report = sys.argv[1], sys.argv[2]
 out = sys.argv[3] if len(sys.argv) > 3 else None
@@ -16,15 +16,14 @@ for line in open(src, encoding="utf-8", errors="replace"):
         entries.append((cur, line.strip())); cur = None
 
 def check_youtube(vid):
-    """Live if YouTube's watch page says the video is live now. If YouTube shows a consent or
-    bot page instead, we can't tell, so it counts as live (it isn't hidden)."""
+    """Dead only if YouTube says the video is gone or private (oEmbed answers 4xx).
+    YouTube blocks live-status checks from servers, so anything else counts as live."""
     try:
-        req = urllib.request.Request("https://www.youtube.com/watch?v=" + vid,
-            headers={"User-Agent": "Mozilla/5.0", "Accept-Language": "en-US", "Cookie": "CONSENT=YES+1"})
-        with urllib.request.urlopen(req, timeout=15) as r:
-            page = r.read().decode("utf-8", "replace")
-        if "ytInitialPlayerResponse" not in page: return True
-        return '"isLiveNow":true' in page
+        url = "https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=" + vid
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=15):
+            return True
+    except urllib.error.HTTPError as e:
+        return not (400 <= e.code < 500)
     except Exception:
         return True
 
