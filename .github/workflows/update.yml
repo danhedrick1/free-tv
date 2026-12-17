@@ -3,6 +3,9 @@ on:
   schedule:
     - cron: "0 9 * * *"   # daily, 9:00 UTC
   workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ["scripts/build.py", "scripts/merge.py", "scripts/filters.py", "sources/**", ".github/workflows/update.yml"]
 permissions:
   contents: write
 jobs:
