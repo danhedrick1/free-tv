@@ -133,6 +133,7 @@ for spec_ in extras:
             rows.append(r)
             stats[src + " added"] += 1
             continue
+        if mode == "FL" and BQ_SKIP.search(n): stats[src + " skipped group"] += 1; continue
         if SKIP_GROUPS.search(g) or re.search(r"noticias|telediario|novelas|en español|latino|\bcine\b|teve|televisa|univision|telemundo", n, re.I): stats[src + " skipped group"] += 1; continue
         if F.PAID.match(n.strip(" ⒼⓎ")): stats[src + " paid network"] += 1; continue
         if not u.startswith("https://") or F.bad_host(u) or "youtube.com" in u or "token=" in u.lower():

@@ -5,7 +5,7 @@ on:
   workflow_dispatch: {}
   push:
     branches: [main]
-    paths: ["scripts/build.py", "scripts/merge.py", "scripts/filters.py", "sources/**", ".github/workflows/update.yml"]
+    paths: ["scripts/build.py", "scripts/merge.py", "scripts/filters.py", "scripts/famelack.py", "sources/**", ".github/workflows/update.yml"]
 permissions:
   contents: write
 jobs:
@@ -25,6 +25,8 @@ jobs:
           B=https://raw.githubusercontent.com/BuddyChewChew/app-m3u-generator/main/playlists
           for f in plutotv_us samsungtvplus_us roku_all tubi_all; do curl -sSfL -o fast/$f.m3u $B/$f.m3u || true; done
           curl -sSfL -o fast/freetv.m3u https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8 || true
+          # famelack-data (MIT): US TV, YouTube-only TV and live webcams
+          git clone -q --depth 1 https://github.com/famelack/famelack-data famelack && python scripts/famelack.py famelack fast || true
       - name: Build list
         run: |
           python scripts/build.py dl base.m3u
@@ -33,6 +35,9 @@ jobs:
             f=${s%%:*}; [ -s fast/$f.m3u ] && args="$args fast/$f.m3u:${s#*:}"
           done
           [ -s fast/freetv.m3u ] && args="$args fast/freetv.m3u:FreeTV:US"
+          for s in famelack_tv:Famelack:FL famelack_tv_yt:FamelackYT:YT famelack_cams:FamelackCams:YT; do
+            f=${s%%:*}; [ -s fast/$f.m3u ] && args="$args fast/$f.m3u:${s#*:}"
+          done
           for f in sources/*.m3u; do
             mode=BQ; case "$f" in *youtube*) mode=YT;; esac
             args="$args $f:$(basename $f .m3u):$mode"
