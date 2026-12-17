@@ -30,9 +30,15 @@ jobs:
             f=${s%%:*}; [ -s fast/$f.m3u ] && args="$args fast/$f.m3u:${s#*:}"
           done
           [ -s fast/freetv.m3u ] && args="$args fast/freetv.m3u:FreeTV:US"
+          for f in sources/*.m3u; do args="$args $f:$(basename $f .m3u):BQ"; done
           python scripts/merge.py base.m3u new.m3u $args
+          # Drop streams that don't answer, unless something looks broken (then keep them all).
+          python scripts/check.py new.m3u report.json live.m3u
+          total=$(grep -c '^#EXTINF' new.m3u); live=$(grep -c '^#EXTINF' live.m3u)
+          echo "channels: $live live of $total"
+          if [ $((live * 10)) -ge $((total * 7)) ]; then mv live.m3u new.m3u; fi
           # Only replace the list if the build looks healthy.
-          n=$(grep -c '^#EXTINF' new.m3u); echo "channels: $n"
+          n=$(grep -c '^#EXTINF' new.m3u)
           [ "$n" -gt 500 ] && mv new.m3u channels.m3u
       - name: Commit if changed
         run: |

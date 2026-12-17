@@ -1,5 +1,5 @@
 """Merge extra free FAST playlists into the iptv-org based list, with the same legitimacy filters."""
-import re, sys, collections, importlib.util
+import re, sys, collections, importlib.util, urllib.parse as up
 spec = importlib.util.spec_from_file_location("b", __import__("os").path.join(__import__("os").path.dirname(__file__), "filters.py")); F = importlib.util.module_from_spec(spec); spec.loader.exec_module(F)
 base, out = sys.argv[1], sys.argv[2]; extras = sys.argv[3:]  # each "path:Source name[:US-only]"
 
@@ -27,31 +27,66 @@ MAP = [("business", "Business & Markets"), ("local news", "News"), ("news", "New
   ("greetings", "Holiday"), ("entertainment", "Entertainment"), ("tv &", "Entertainment")]
 SKIP_GROUPS = re.compile(r"latino|español|espanol|shopping|auction|faith", re.I)
 
+# Extra rules for hand-collected sources (like the Stream USA bouquet), whose links come from anywhere:
+# only known free-TV distributors and broadcaster hosts are accepted.
+BQ_HOSTS = ["cloudfront.net", "amagi.tv", "sofast.tv", "bozztv.com", "telvue.com", "frequency.stream", "wowza.com",
+  "akamaized.net", "wurl.tv", "wurl.com", "30a-tv.com", "turner.com", "streamhoster.com", "cablecast.tv", "nbcuni.com",
+  "pluto.tv", "uplynk.com", "streamlock.net", "tripsmarter.com", "swagit.com", "jmp2.uk", "g-mana.live", "google.com",
+  "bloomberg.com", "getpublica.com", "pbskids.org", "pbs.org", "streamguys1.com", "ct-n.com", "dc.gov", "stingray.com",
+  "sinclairstoryline.com", "wns.live", "cbsivideo.com", "cbsnews.com", "fuelmedia.io", "amazonaws.com", "tubi.video"]
+BQ_SKIP = re.compile(r"HSN|QVC|Jewelry|Shop|Daystar|TBN|Hope Channel|ABN |Alkarma|Almagd|Jewish|Bible|Gospel|Catholic|EWTN|3ABN|"
+  r"Español|Espanol|Telemundo|Estrella|Univision|Latino|Éxitos|Historia|Canela|AMC\+|BBC America|Bravo|^Pop|Oxygen|Showtim|"
+  r"Comedy Central|Disney|Nickelodeon|Game Show Network|GSN|Toonami|Persian|Farsi|Arabic|GOD TV|God.s Learning|Osteen|Elevation Church|It Is Written|Aliento|TeVé|Better Life TV|Cruz TV", re.I)
+BQ_GROUPS = {"overige": "Entertainment", "overige hoofdzenders": "Entertainment", "lokale/regionale omroepen": "Local & Community",
+  "nieuws, regionaal": "Local News", "overige landelijke nieuwszenders": "News", "sport": "Sports", "hoofdzenders PBS": "PBS",
+  "hoofdzenders NBC": "News", "nieuwsfeeds": "News", "documentaires": "Documentary", "30A.tv": "30A TV",
+  "ABC nationaal": "News", "CBS nationaal": "News", "hoofdzenders CW": "Classic TV", "CNBC nationaal": "Business & Markets"}
+
+def bq_ok(name, url):
+    h = (up.urlparse(url).hostname or "").lower()
+    return any(h == d or h.endswith("." + d) for d in BQ_HOSTS) and not BQ_SKIP.search(name)
+
 def norm(n): return re.sub(r"[^a-z0-9]", "", re.sub(r"\[.*?\]|\(.*?\)|Ⓖ|Ⓨ", "", n.lower()))
 
 base_items = parse(base)
 seen = {norm(n) for _, n, _ in base_items}
+seen_urls = {u for _, _, u in base_items}
 rows = [(a.get("group-title", "General"), n, u, a) for a, n, u in base_items]
 stats = collections.Counter()
 for spec_ in extras:
     path, src, *flag = spec_.split(":")
     for a, n, u in parse(path):
         g = a.get("group-title", "")
-        if flag and a.get("tvg-country") != "US": continue
-        if flag: g = ""
+        mode = flag[0] if flag else ""
+        if mode == "US" and a.get("tvg-country") != "US": continue
+        if mode == "US": g = ""
+        if mode == "BQ":
+            if not bq_ok(n, u): stats[src + " not allowed"] += 1; continue
+            # CNBC's own free feed made for Samsung TV Plus UK (official distributor, not a restream).
+            if n.strip() == "CNBC" and "amagi.tv" in u:
+                n = "CNBC (free Samsung TV Plus UK feed)"
+            elif F.PAID.match(n.strip()) or re.match(r"(CNN|MSNBC|Fox News|HLN|ESPN)", n):
+                stats[src + " paid network"] += 1; continue
+            k = norm(n)
+            if not k or k in seen: stats[src + " duplicate"] += 1; continue
+            if u in seen_urls: stats[src + " duplicate"] += 1; continue
+            seen.add(k); seen_urls.add(u)
+            rows.append((BQ_GROUPS.get(g, "Entertainment"), n.strip(), u, {}))
+            stats[src + " added"] += 1
+            continue
         if SKIP_GROUPS.search(g) or re.search(r"noticias|telediario|novelas|en español|latino|\bcine\b|teve|televisa|univision|telemundo", n, re.I): stats[src + " skipped group"] += 1; continue
         if F.PAID.match(n.strip(" ⒼⓎ")): stats[src + " paid network"] += 1; continue
         if not u.startswith("https://") or F.bad_host(u) or "youtube.com" in u or "token=" in u.lower():
             stats[src + " bad link"] += 1; continue
         k = norm(n)
-        if not k or k in seen: stats[src + " duplicate"] += 1; continue
-        seen.add(k)
+        if not k or k in seen or u in seen_urls: stats[src + " duplicate"] += 1; continue
+        seen.add(k); seen_urls.add(u)
         gl = g.lower()
         grp = next((v for kk, v in MAP if kk in gl), "Entertainment" if g else "General")
         rows.append((grp, n, u, {"tvg-id": a.get("tvg-id", ""), "tvg-logo": a.get("tvg-logo", "")}))
         stats[src + " added"] += 1
-order = ["Business & Markets", "News", "Weather", "Sports", "Movies", "TV Shows", "Comedy", "Classic TV", "Documentary",
-  "Kids", "Family", "Food & Home", "Travel & Outdoors", "Cars", "Music", "Learning", "Entertainment", "Holiday", "Relax", "General"]
+order = ["Business & Markets", "News", "Local News", "Weather", "Sports", "Movies", "TV Shows", "Comedy", "Classic TV", "Documentary",
+  "Kids", "Family", "Food & Home", "Travel & Outdoors", "Cars", "Music", "Learning", "PBS", "Entertainment", "30A TV", "Holiday", "Relax", "General", "Local & Community"]
 def key(r):
     g = r[0]
     return (order.index(g) if g in order else (len(order) + 1 if g.startswith("Local") else len(order)), g, r[1].lower())
