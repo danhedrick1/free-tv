@@ -5,7 +5,7 @@ on:
   workflow_dispatch: {}
   push:
     branches: [main]
-    paths: ["scripts/build.py", "scripts/merge.py", "scripts/filters.py", "scripts/famelack.py", "sources/**", ".github/workflows/update.yml"]
+    paths: ["scripts/build.py", "scripts/merge.py", "scripts/filters.py", "scripts/famelack.py", "scripts/check.py", "scripts/hide_dead.py", "sources/**", ".github/workflows/update.yml"]
 permissions:
   contents: write
 jobs:

@@ -2,9 +2,12 @@
 
 usage: check.py in.m3u report.json [out_live.m3u]
 A stream counts as live if fetching it (following redirects) returns HTTP 200 with
-"#EXTM3U" in the first bytes, within 10 seconds.
+"#EXTM3U" in the first bytes. To avoid hiding channels that work at home:
+- failures get a second, slower try (20 seconds, fewer at a time, a Roku-like and a browser-like client);
+- if nearly every stream on one host fails, the host is probably blocking GitHub's servers
+  (not the Roku), so those channels are not counted as dead.
 """
-import json, sys, concurrent.futures as cf, urllib.request, urllib.error
+import collections, json, sys, time, concurrent.futures as cf, urllib.parse, urllib.request, urllib.error
 
 src, report = sys.argv[1], sys.argv[2]
 out = sys.argv[3] if len(sys.argv) > 3 else None
@@ -27,18 +30,49 @@ def check_youtube(vid):
     except Exception:
         return True
 
-def check(url):
-    if url.startswith("youtube:"): return check_youtube(url[8:])
+UAS = ["Roku/DVP-13.0 (13.0.0.4134-46)", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"]
+
+def fetch(url, ua, timeout):
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Roku) FreeTV/2"})
-        with urllib.request.urlopen(req, timeout=10) as r:
-            head = r.read(2048)
+        req = urllib.request.Request(url, headers={"User-Agent": ua, "Accept": "*/*"})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            head = r.read(4096)
             return r.status == 200 and b"#EXTM3U" in head
     except Exception:
         return False
 
+def check(url):
+    if url.startswith("youtube:"): return check_youtube(url[8:])
+    return fetch(url, UAS[0], 10)
+
+def recheck(url):
+    for ua in UAS:
+        if fetch(url, ua, 20): return True
+        time.sleep(1)
+    return False
+
+urls = [u for _, u in entries]
 with cf.ThreadPoolExecutor(64) as ex:
-    results = list(ex.map(check, [u for _, u in entries]))
+    results = list(ex.map(check, urls))
+# Second chance for failures, gentler.
+retry = [i for i, ok in enumerate(results) if not ok and not urls[i].startswith("youtube:")]
+with cf.ThreadPoolExecutor(12) as ex:
+    for i, ok in zip(retry, ex.map(recheck, [urls[i] for i in retry])):
+        results[i] = ok
+recovered = sum(1 for i in retry if results[i])
+# Hosts where (almost) everything fails are likely blocking the checker, not dead.
+per_host = collections.defaultdict(lambda: [0, 0])
+for u, ok in zip(urls, results):
+    if u.startswith("youtube:"): continue
+    h = urllib.parse.urlsplit(u).hostname or ""
+    per_host[h][0] += 1
+    if not ok: per_host[h][1] += 1
+blocked = {h for h, (n, bad) in per_host.items() if n >= 5 and bad / n >= 0.9}
+spared = 0
+for i, u in enumerate(urls):
+    if not results[i] and not u.startswith("youtube:") and (urllib.parse.urlsplit(u).hostname or "") in blocked:
+        results[i] = True; spared += 1
+print(f"second try brought back {recovered}; spared {spared} on hosts that refuse the checker: {sorted(blocked)}")
 dead = [u for (_, u), ok in zip(entries, results) if not ok]
 json.dump({"total": len(entries), "live": len(entries) - len(dead), "dead": dead}, open(report, "w"), indent=1)
 print(f"{len(entries) - len(dead)} of {len(entries)} live")
