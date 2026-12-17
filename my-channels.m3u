@@ -2,3 +2,5 @@
 # Your own channels. Add two lines per channel, like:
 # #EXTINF:-1,Channel name
 # https://example.com/stream.m3u8
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/CNBC_logo.svg/320px-CNBC_logo.svg.png",CNBC (free Samsung TV Plus UK feed)
+https://amg01079-nbcuuk-amg01079c2-samsung-gb-1258.playouts.now.amagi.tv/playlist.m3u8

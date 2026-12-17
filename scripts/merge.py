@@ -77,13 +77,13 @@ def api_match(name, url):
     cid = api_url.get(url) or api_name.get(re.sub(r"[^a-z0-9]", "", re.sub(r"\(.*?\)|\[.*?\]", "", name.lower())))
     return api_chan.get(cid) if cid else None
 
-def enrich_row(grp, n, u, attrs):
+def enrich_row(grp, n, u, attrs, free_feed=False):
     """Returns the row improved with iptv-org data, or None if iptv-org flags the channel."""
     c = api_match(n, u)
     if not c: return grp, n, u, attrs
     if c["id"] in api_blocked or c.get("closed") or c.get("is_nsfw"):
         enrich["dropped (iptv-org blocklist/closed)"] += 1; return None
-    if F.PAID.match(c["name"]):
+    if F.PAID.match(c["name"]) and not free_feed:
         enrich["dropped (paid network by iptv-org name)"] += 1; return None
     attrs = dict(attrs)
     if not attrs.get("tvg-id"): attrs["tvg-id"] = c["id"]; enrich["ids added"] += 1
@@ -120,15 +120,16 @@ for spec_ in extras:
         if mode == "BQ":
             if not bq_ok(n, u): stats[src + " not allowed"] += 1; continue
             # CNBC's own free feed made for Samsung TV Plus UK (official distributor, not a restream).
+            free_feed = False
             if n.strip() == "CNBC" and "amagi.tv" in u:
-                n = "CNBC (free Samsung TV Plus UK feed)"
+                n = "CNBC (free Samsung TV Plus UK feed)"; free_feed = True
             elif F.PAID.match(n.strip()) or re.match(r"(CNN|MSNBC|Fox News|HLN|ESPN)", n):
                 stats[src + " paid network"] += 1; continue
             k = norm(n)
             if not k or k in seen: stats[src + " duplicate"] += 1; continue
             if u in seen_urls: stats[src + " duplicate"] += 1; continue
             seen.add(k); seen_urls.add(u)
-            r = enrich_row(BQ_GROUPS.get(g, "Entertainment"), n.strip(), u, {})
+            r = enrich_row(BQ_GROUPS.get(g, "Entertainment"), n.strip(), u, {}, free_feed)
             if r is None: continue
             rows.append(r)
             stats[src + " added"] += 1
