@@ -25,23 +25,27 @@
   "profiles": [
     {
       "name": "Dan",
-      "kids": false
+      "level": "adult"
     },
     {
       "name": "Faye",
-      "kids": false
+      "level": "adult"
     },
     {
       "name": "Milly",
-      "kids": false
+      "level": "teen"
     },
     {
       "name": "Ellen",
-      "kids": false
+      "level": "teen"
     },
     {
       "name": "Guest",
-      "kids": false
+      "level": "adult"
     }
-  ]
+  ],
+  "teen": {
+    "hideGroups": [],
+    "allowChannels": []
+  }
 }
