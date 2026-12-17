@@ -24,8 +24,12 @@ jobs:
           curl -sSfL -o epg/samsung.xml.gz $M/SamsungTVPlus/us.xml.gz || true
           curl -sSfL -o epg/roku.xml.gz $M/Roku/all.xml.gz || true
           curl -sSfL -o epg/tubi.xml https://raw.githubusercontent.com/BuddyChewChew/app-m3u-generator/main/playlists/tubi_epg.xml || true
+          # Backup guide (guide data only, no streams), used only where the guides above have nothing.
+          curl -sSfL -o low-epg6.xml.gz https://raw.githubusercontent.com/ferteque/Curated-M3U-Repository/main/epg6.xml.gz || true
       - name: Build guide.json
-        run: python scripts/guide.py channels.m3u /tmp/guide.json $(ls epg/* 2>/dev/null)
+        run: |
+          low=""; [ -s low-epg6.xml.gz ] && low="low-epg6.xml.gz@low"
+          python scripts/guide.py channels.m3u /tmp/guide.json $(ls epg/* 2>/dev/null) $low
       - name: Publish to the guide branch (replaced each time, so the repo stays small)
         run: |
           cd /tmp && rm -rf pub && mkdir pub && cd pub

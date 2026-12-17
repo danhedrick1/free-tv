@@ -1,6 +1,8 @@
 """Boil free XMLTV guides down to a small now/next file for the Roku app.
 
-usage: guide.py channels.m3u out.json guide1.xml[.gz] [guide2 ...]
+usage: guide.py channels.m3u out.json guide1.xml[.gz] [guide2 ...] [extra.xml.gz@low ...]
+Guides marked @low are only used for channels no other guide covers, and never for the few
+channels where they're known to carry the wrong schedule (see LOW_SKIP).
 Output: {"generated": epoch, "ch": {stream_url: [[start, stop, title], ...]}}
 """
 import gzip, json, re, sys, time, calendar
@@ -22,8 +24,17 @@ def ts(s):
         t -= sign * (int(m.group(2)[1:3]) * 3600 + int(m.group(2)[3:5]) * 60)
     return t
 
-progs = {}
+LOW_SKIP = re.compile(r"^(CBS News \w|Schwab|ABC News$)", re.I)
+progs, low_progs = {}, {}
+names, low_names = {}, {}   # normalized display name -> set of guide channel ids
+def norm(n):
+    n = re.sub(r"^[A-Z]{2,3}\s*[:|]\s*", "", n)            # "US: ", "USA| " prefixes
+    n = re.sub(r"\(.*?\)|\[.*?\]|\b(HD|FHD|UHD|SD|4K|East|US|USA)\b", "", n, flags=re.I)
+    return re.sub(r"[^a-z0-9]", "", n.lower())
 for g in guides:
+    low = g.endswith("@low")
+    if low: g = g[:-4]
+    target = low_progs if low else progs
     opener = gzip.open if g.endswith(".gz") else open
     try:
         with opener(g, "rb") as fh:
@@ -32,31 +43,51 @@ for g in guides:
                     start, stop = ts(el.get("start")), ts(el.get("stop"))
                     if start is not None and stop is not None and stop > now and start < horizon:
                         title = (el.findtext("title") or "").strip()
-                        progs.setdefault(el.get("channel"), []).append([start, stop, title[:60]])
+                        target.setdefault(el.get("channel"), []).append([start, stop, title[:60]])
                     el.clear()
                 elif el.tag == "channel":
+                    cid = el.get("id")
+                    for dn in el.findall("display-name"):
+                        k = norm(dn.text or "")
+                        if len(k) >= 4: (low_names if low else names).setdefault(k, set()).add(cid)
                     el.clear()
     except Exception as e:
         print("skipped", g, e)
 
+def by_name(name):
+    """Guide channel in the main (US service) guides with exactly this (normalized) name."""
+    ids = [i for i in names.get(norm(name), ()) if i in progs]
+    return ids[0] if len(ids) == 1 else None
+
+def by_name_low(name):
+    """Same for @low guides, but only their channels marked as US (".us" ids): other name matches are too often wrong."""
+    ids = [i for i in low_names.get(norm(name), ()) if i in low_progs and (i or "").lower().endswith(".us")]
+    return ids[0] if len(ids) == 1 else None
+
 KEY = re.compile(r"jmp2\.uk/(?:plu|stvp|rok)-([A-Za-z0-9]+)")
 result = {}
 tvg = None
+cname = ""
 for line in open(playlist, encoding="utf-8", errors="replace"):
     line = line.strip()
     if line.startswith("#EXTINF"):
         m = re.search(r'tvg-id="([^"]*)"', line)
         tvg = m.group(1) if m else None
+        cname = line.rsplit(",", 1)[-1].strip()
     elif line and not line.startswith("#"):
         keys = []
         m = KEY.search(line)
         if m: keys.append(m.group(1))
         if tvg: keys.append(tvg)
-        for k in keys:
-            if k in progs:
-                items = sorted(progs[k])[:MAX_PER_CHANNEL]
-                result[line] = items
+        for k in keys + [by_name(cname)]:
+            if k and k in progs:
+                result[line] = sorted(progs[k])[:MAX_PER_CHANNEL]
                 break
+        if line not in result and not LOW_SKIP.search(cname):
+            for k in keys + [by_name_low(cname)]:
+                if k and k in low_progs:
+                    result[line] = sorted(low_progs[k])[:MAX_PER_CHANNEL]
+                    break
         tvg = None
 json.dump({"generated": now, "ch": result}, open(out, "w"), separators=(",", ":"), ensure_ascii=False)
-print("channels with guide:", len(result), "of programmes sources:", len(progs))
+print("channels with guide:", len(result))
