@@ -1,0 +1,4 @@
+#EXTM3U
+# Your own channels. Add two lines per channel, like:
+# #EXTINF:-1,Channel name
+# https://example.com/stream.m3u8

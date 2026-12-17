@@ -2,6 +2,10 @@
   "notice": "",
   "playlists": [
     {
+      "url": "https://raw.githubusercontent.com/danhedrick1/free-tv/main/my-channels.m3u",
+      "group": "My channels"
+    },
+    {
       "url": "https://raw.githubusercontent.com/danhedrick1/free-tv/main/channels.m3u"
     }
   ],
