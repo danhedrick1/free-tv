@@ -60,6 +60,13 @@ for spec_ in extras:
         mode = flag[0] if flag else ""
         if mode == "US" and a.get("tvg-country") != "US": continue
         if mode == "US": g = ""
+        if mode == "YT":
+            # YouTube live streams, opened in the YouTube app on the Roku. Kept as they are.
+            if u in seen_urls or not u.startswith("youtube:"): stats[src + " duplicate"] += 1; continue
+            seen_urls.add(u)
+            rows.append((g or "Cams: USA", n.strip(), u, {"tvg-logo": a.get("tvg-logo", "")}))
+            stats[src + " added"] += 1
+            continue
         if mode == "BQ":
             if not bq_ok(n, u): stats[src + " not allowed"] += 1; continue
             # CNBC's own free feed made for Samsung TV Plus UK (official distributor, not a restream).
@@ -89,6 +96,8 @@ order = ["Business & Markets", "News", "Local News", "Weather", "Sports", "Movie
   "Kids", "Family", "Food & Home", "Travel & Outdoors", "Cars", "Music", "Learning", "PBS", "Entertainment", "30A TV", "Holiday", "Relax", "General", "Local & Community"]
 def key(r):
     g = r[0]
+    if g.startswith("Cams:"):
+        return (len(order) + 2, "" if g == "Cams: USA" else g, r[1].lower())
     return (order.index(g) if g in order else (len(order) + 1 if g.startswith("Local") else len(order)), g, r[1].lower())
 rows.sort(key=key)
 with open(out, "w") as fh:

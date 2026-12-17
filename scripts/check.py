@@ -15,7 +15,21 @@ for line in open(src, encoding="utf-8", errors="replace"):
     elif line and not line.startswith("#") and cur:
         entries.append((cur, line.strip())); cur = None
 
+def check_youtube(vid):
+    """Live if YouTube's watch page says the video is live now. If YouTube shows a consent or
+    bot page instead, we can't tell, so it counts as live (it isn't hidden)."""
+    try:
+        req = urllib.request.Request("https://www.youtube.com/watch?v=" + vid,
+            headers={"User-Agent": "Mozilla/5.0", "Accept-Language": "en-US", "Cookie": "CONSENT=YES+1"})
+        with urllib.request.urlopen(req, timeout=15) as r:
+            page = r.read().decode("utf-8", "replace")
+        if "ytInitialPlayerResponse" not in page: return True
+        return '"isLiveNow":true' in page
+    except Exception:
+        return True
+
 def check(url):
+    if url.startswith("youtube:"): return check_youtube(url[8:])
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Roku) FreeTV/2"})
         with urllib.request.urlopen(req, timeout=10) as r:

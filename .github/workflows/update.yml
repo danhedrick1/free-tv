@@ -33,7 +33,10 @@ jobs:
             f=${s%%:*}; [ -s fast/$f.m3u ] && args="$args fast/$f.m3u:${s#*:}"
           done
           [ -s fast/freetv.m3u ] && args="$args fast/freetv.m3u:FreeTV:US"
-          for f in sources/*.m3u; do args="$args $f:$(basename $f .m3u):BQ"; done
+          for f in sources/*.m3u; do
+            mode=BQ; case "$f" in *youtube*) mode=YT;; esac
+            args="$args $f:$(basename $f .m3u):$mode"
+          done
           python scripts/merge.py base.m3u new.m3u $args
           # Keep the full list in all-channels.m3u. Hide a channel only after 2 failed checks in a row;
           # it reappears as soon as it plays again. Skip hiding if something looks broken (<70% live).
