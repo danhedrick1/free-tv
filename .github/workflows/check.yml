@@ -1,0 +1,29 @@
+name: Check streams
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ["scripts/check.py", "sources/**", ".github/workflows/check.yml"]
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check the channel list and extra sources
+        run: |
+          mkdir -p /tmp/rep
+          python scripts/check.py channels.m3u /tmp/rep/channels.json
+          for f in sources/*.m3u; do python scripts/check.py "$f" /tmp/rep/$(basename "$f" .m3u).json; done
+      - name: Publish report to the reports branch
+        run: |
+          cd /tmp/rep
+          git init -q -b reports
+          git config user.name "free-tv-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add . && git commit -qm "Stream check report"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" reports
