@@ -1,7 +1,7 @@
 name: Refresh channel list
 on:
   schedule:
-    - cron: "0 9 * * *"   # daily, 9:00 UTC
+    - cron: "0 9,21 * * *"   # twice a day
   workflow_dispatch: {}
   push:
     branches: [main]
@@ -35,11 +35,15 @@ jobs:
           [ -s fast/freetv.m3u ] && args="$args fast/freetv.m3u:FreeTV:US"
           for f in sources/*.m3u; do args="$args $f:$(basename $f .m3u):BQ"; done
           python scripts/merge.py base.m3u new.m3u $args
-          # Drop streams that don't answer, unless something looks broken (then keep them all).
-          python scripts/check.py new.m3u report.json live.m3u
-          total=$(grep -c '^#EXTINF' new.m3u); live=$(grep -c '^#EXTINF' live.m3u)
-          echo "channels: $live live of $total"
-          if [ $((live * 10)) -ge $((total * 7)) ]; then mv live.m3u new.m3u; fi
+          # Keep the full list in all-channels.m3u. Hide a channel only after 2 failed checks in a row;
+          # it reappears as soon as it plays again. Skip hiding if something looks broken (<70% live).
+          cp new.m3u all-channels.m3u
+          python scripts/check.py new.m3u report.json
+          total=$(grep -c '^#EXTINF' new.m3u); live=$(python -c "import json;print(json.load(open('report.json'))['live'])")
+          echo "channels: $live answering of $total"
+          if [ $((live * 10)) -ge $((total * 7)) ]; then
+            python scripts/hide_dead.py new.m3u report.json check-state.json shown.m3u && mv shown.m3u new.m3u
+          fi
           # Only replace the list if the build looks healthy.
           n=$(grep -c '^#EXTINF' new.m3u)
           [ "$n" -gt 500 ] && mv new.m3u channels.m3u
@@ -47,6 +51,7 @@ jobs:
         run: |
           git config user.name "free-tv-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add channels.m3u
+          git add channels.m3u all-channels.m3u
+          [ -f check-state.json ] && git add check-state.json
           git diff --cached --quiet || git commit -m "Daily channel refresh"
           git push
