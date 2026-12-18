@@ -139,8 +139,19 @@
       (g.mature || []).forEach(function (u) { state.mature[u] = true; });
       if (state.profile && !$("browse").classList.contains("hidden")) renderCat(true);
       updatePlayerInfo();
-    }).catch(function () {});
+    }).catch(function () {}).then(function () {
+      // What each channel is about (from the services' own descriptions), published next to guide.json.
+      var aboutUrl = url.replace(/guide\.json(\?.*)?$/, "about.json");
+      if (aboutUrl === url || state.aboutLoaded) return;
+      return fetchText(aboutUrl).then(function (t) {
+        state.about = JSON.parse(t) || {};
+        state.aboutLoaded = true;
+        if (state.profile && !$("browse").classList.contains("hidden")) renderCat(true);
+        updatePlayerInfo();
+      }).catch(function () {});
+    });
   }
+  function aboutOf(url) { return (state.about && state.about[url]) || ""; }
 
   // ---------- Guide ----------
   function nowNext(url) {
@@ -396,7 +407,10 @@
     var nm = document.createElement("div"); nm.className = "name"; nm.textContent = ch.name;
     var nw = document.createElement("div"); nw.className = "now"; nw.textContent = nowText;
     b.appendChild(box); b.appendChild(nm); b.appendChild(nw);
-    b.title = ch.name + (nowText ? " · Now: " + nowText : "");
+    var about = aboutOf(ch.url);
+    if (about) { var ab = document.createElement("div"); ab.className = "about"; ab.textContent = about; b.appendChild(ab); }
+    if (isPlaying(ch.url)) b.classList.add("playing");
+    b.title = ch.name + (nowText ? " · Now: " + nowText : "") + (about ? "\n" + about : "");
     b.onclick = function () { play(state.shown.slice(), i); };
     return b;
   }
@@ -404,13 +418,43 @@
   // ---------- Player ----------
   var video = $("video");
 
+  function isMini() { return $("player").classList.contains("mini"); }
+  function isPlaying(url) {
+    var ch = state.playList && state.playList[state.playIndex];
+    return !!ch && ch.url === url && !$("player").classList.contains("hidden");
+  }
+
   function play(list, index) {
+    // Tapping the channel that's already playing in the corner just makes it big again.
+    if (isMini() && list[index] && isPlaying(list[index].url)) { state.playList = list; state.playIndex = index; return expand(); }
     state.playList = list;
-    if ($("player").classList.contains("hidden")) {
+    if ($("player").classList.contains("hidden") || isMini()) {
       $("player").classList.remove("hidden");
+      setMini(false);
       history.pushState({ player: true }, "");
     }
     startChannel(index);
+  }
+
+  // Back while watching keeps the channel playing in a small window in the corner while you browse.
+  function setMini(on) {
+    $("player").classList.toggle("mini", on);
+    document.body.classList.toggle("has-mini", on);
+    video.controls = !on;
+  }
+  function minimize(fromHistory) {
+    if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
+    if (!$("failBox").classList.contains("hidden")) return closePlayer(fromHistory);
+    setMini(true);
+    $("player").classList.remove("idle");
+    if (!fromHistory && history.state && history.state.player) history.back();
+    renderCat(true);
+  }
+  function expand() {
+    setMini(false);
+    history.pushState({ player: true }, "");
+    updatePlayerInfo();
+    wakeBar();
   }
 
   function stopPlayback() {
@@ -546,6 +590,7 @@
 
   function fail(title, text, canRetry) {
     clearTimeout(state.startTimer);
+    if (isMini()) { closePlayer(true); renderCat(true); toast(title); return; }
     $("spinner").classList.add("hidden");
     video.classList.add("hidden");
     $("failTitle").textContent = title;
@@ -582,12 +627,15 @@
       $("pProg").parentNode.classList.add("hidden");
     }
     $("pNext").textContent = nn && nn.next ? "Next: " + fmtTime(nn.next[0]) + " " + nn.next[2] : "";
+    $("pAbout").textContent = aboutOf(ch.url);
     $("pFav").classList.toggle("on", isFav(ch.url));
   }
 
   function closePlayer(fromHistory) {
     stopPlayback();
     video.muted = false;
+    if (isMini()) fromHistory = true;   // the corner player has no history entry of its own
+    setMini(false);
     $("player").classList.add("hidden");
     if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
     if (!fromHistory && history.state && history.state.player) history.back();
@@ -635,7 +683,10 @@
   $("menuBtn").onclick = function () { $("cats").classList.add("open"); $("scrim").classList.remove("hidden"); };
   $("scrim").onclick = closeMenu;
   $("backBtn").onclick = function () { openCat(state.cat, null); };
-  $("closePlayer").onclick = function () { closePlayer(false); };
+  $("closePlayer").onclick = function () { minimize(false); };
+  $("miniExpand").onclick = function (e) { e.stopPropagation(); expand(); };
+  $("miniClose").onclick = function (e) { e.stopPropagation(); closePlayer(true); renderCat(true); };
+  $("stage").addEventListener("click", function () { if (isMini()) expand(); });
   $("pPrev").onclick = function () { zap(-1); };
   $("pNextCh").onclick = function () { zap(1); };
   $("failNext").onclick = function () { zap(1); };
@@ -659,14 +710,15 @@
   $("search").addEventListener("keydown", function (e) { if (e.key === "Enter") $("search").blur(); });
 
   window.addEventListener("popstate", function () {
-    if (!$("player").classList.contains("hidden")) closePlayer(true);
+    if (!$("player").classList.contains("hidden") && !isMini()) minimize(true);
   });
   document.addEventListener("keydown", function (e) {
-    if ($("player").classList.contains("hidden")) {
+    if ($("player").classList.contains("hidden") || isMini()) {
+      if (e.key === "Escape" && isMini()) { closePlayer(true); renderCat(true); return; }
       if (e.key === "/" && document.activeElement !== $("search") && !isKids()) { e.preventDefault(); $("search").focus(); }
       return;
     }
-    if (e.key === "Escape" || e.key === "Backspace") { e.preventDefault(); closePlayer(false); }
+    if (e.key === "Escape" || e.key === "Backspace") { e.preventDefault(); minimize(false); }
     else if (e.key === "ArrowUp" || e.key === "PageUp") { e.preventDefault(); zap(-1); }
     else if (e.key === "ArrowDown" || e.key === "PageDown") { e.preventDefault(); zap(1); }
     else if (e.key === "f" || e.key === "F") {
@@ -687,7 +739,7 @@
       lastLoad = Date.now();
       loadAll().then(function () { if (state.profile) buildCats(false); return loadGuide(); });
     } else if (document.visibilityState === "visible") {
-      if (state.profile && $("player").classList.contains("hidden")) renderCat(true);
+      if (state.profile && ($("player").classList.contains("hidden") || isMini())) renderCat(true);
     }
   });
 

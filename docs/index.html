@@ -67,6 +67,14 @@
     <video id="video" playsinline controls></video>
     <div id="ytBox" class="yt hidden"></div>
     <div id="spinner" class="spinner hidden"></div>
+    <div class="mini-bar">
+      <button id="miniExpand" class="icon-btn" aria-label="Full screen" title="Full screen">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="miniClose" class="icon-btn" aria-label="Stop watching" title="Stop watching">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+      </button>
+    </div>
     <div id="failBox" class="fail hidden">
       <h3 id="failTitle"></h3>
       <p id="failText" class="muted"></p>
@@ -85,6 +93,7 @@
       <div id="pNow" class="pnow"></div>
       <div class="ptrack"><div id="pProg"></div></div>
       <div id="pNext" class="pnext muted"></div>
+      <div id="pAbout" class="pabout muted"></div>
     </div>
     <div class="pbtns">
       <a id="ytOpen" class="btn hidden" target="_blank" rel="noopener">Open in YouTube</a>
