@@ -5,7 +5,7 @@ on:
   workflow_dispatch: {}
   push:
     branches: [main]
-    paths: ["scripts/guide.py", ".github/workflows/guide.yml"]
+    paths: ["scripts/guide.py", "scripts/about.py", "sources/about_extra.json", ".github/workflows/guide.yml"]
 permissions:
   contents: write
 jobs:
@@ -23,6 +23,16 @@ jobs:
           curl -sSfL -o epg/pluto.xml.gz $M/PlutoTV/us.xml.gz || true
           curl -sSfL -o epg/samsung.xml.gz $M/SamsungTVPlus/us.xml.gz || true
           curl -sSfL -o epg/roku.xml.gz $M/Roku/all.xml.gz || true
+          # UK and Canada editions, for the Pluto and Samsung channels from those countries
+          for cc in gb ca; do
+            curl -sSfL -o epg/pluto-$cc.xml.gz $M/PlutoTV/$cc.xml.gz || true
+            curl -sSfL -o epg/samsung-$cc.xml.gz $M/SamsungTVPlus/$cc.xml.gz || true
+          done
+          # Official channel descriptions (used for the "about this channel" text)
+          mkdir -p about
+          for p in PlutoTV SamsungTVPlus Roku; do
+            curl -sSfL $M/$p/.channels.json.gz | gunzip > about/$p.json || curl -sSfL -o about/$p.json https://i.mjh.nz/$p/.channels.json || rm -f about/$p.json
+          done
           curl -sSfL -o epg/tubi.xml https://raw.githubusercontent.com/BuddyChewChew/app-m3u-generator/main/playlists/tubi_epg.xml || true
           # Backup guide (guide data only, no streams), used only where the guides above have nothing.
           curl -sSfL -o low-epg6.xml.gz https://raw.githubusercontent.com/ferteque/Curated-M3U-Repository/main/epg6.xml.gz || true
@@ -30,12 +40,14 @@ jobs:
         run: |
           low=""; [ -s low-epg6.xml.gz ] && low="low-epg6.xml.gz@low"
           python scripts/guide.py channels.m3u /tmp/guide.json $(ls epg/* 2>/dev/null) $low
+      - name: Build about.json (what each channel shows)
+        run: python scripts/about.py channels.m3u /tmp/guide.json /tmp/about.json $(ls about/*.json 2>/dev/null)
       - name: Publish to the guide branch (replaced each time, so the repo stays small)
         run: |
           cd /tmp && rm -rf pub && mkdir pub && cd pub
           git init -q -b guide
-          cp /tmp/guide.json .
+          cp /tmp/guide.json /tmp/about.json .
           git config user.name "free-tv-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add guide.json && git commit -qm "Program guide"
+          git add guide.json about.json && git commit -qm "Program guide"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" guide

@@ -246,6 +246,8 @@ LOCAL_HINT = rx(r"^(ABC|CBS|NBC|FOX|PBS|CW)\s?\d|\b[KW][A-Z]{2,3}(-?(TV|DT|LD|CD
                 r"olelo|ktvu|kdfw|wttg|wtvt|wtxf|wofl|waga|wjbk|kmsp|kcpq|wkbw|wcpo|katc|koaa|ksby|lex 18|7 abc|2 news|kttv|kvcr|wbtv|council|government|city tv|community|council|county|access|meeting|channel \d+$|gov ?tv|\bctv\b")
 
 # Feed labels some lists add to names ("Geo", "alt", "Alt 2") and country tags of foreign feeds.
+# Relays through someone else's proxy or a home server, not the channel's own feed.
+BAD_HOST = re.compile(r"proxy\d*\.php|duckdns\.org|\.cfd/", re.I)
 NAME_JUNK = re.compile(r"\s+(?:Geo|alt|Alt \d+|other|wrong c)\b", re.I)
 FOREIGN = re.compile(r"\((?:AR|AT|BE|BR|CH|CL|CO|DE|DK|ES|FR|IE|IN|IT|MX|SE|NL|PT|NO|FI|PL|JP|KR|ID|PE|EC|VE|GT|TR)\)|"
                      r"\b(?:portuguese|brazil|brasil|portugu[eê]s|deutsch|italiano|fran[cç]ais|hindi|korean to id)\b", re.I)
@@ -274,6 +276,8 @@ def classify(name, group):
         return group
     if group == "My channels":
         return group
+    if name.startswith("WBTV: "):        # Warner Bros. TV channels, not the Charlotte station
+        return classify(name[6:], "TV Shows")
     if DROP.search(name) or FOREIGN.search(name) or PAID.match(name):
         return None
     if LOCALNOW.search(name):
@@ -317,7 +321,7 @@ def main(src, dst):
             name = clean_name(raw.strip())
             if name != raw:
                 line = line[: len(line) - len(raw)] + name
-            cat = classify(name, group)
+            cat = None if BAD_HOST.search(url) else classify(name, group)
             i += 2
             if cat is None:
                 continue
