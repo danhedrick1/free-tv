@@ -422,13 +422,13 @@
       if (u.indexOf("youtube:") === 0 || !ok[u]) return false;
       last = u; return true;
     });
-    var list = [], title = "";
+    var list = [], title = "", key = "";
     if (last) {
       state.groupNames.some(function (g) {
         if (!groupAllowed(g)) return false;
         var l = (state.groups[g] || []).filter(teenOk);
         if (l.some(function (ch) { return ch.url === last; })) {
-          list = l; var f = folderFor(g); title = f ? g.slice(f.prefix.length) : g; return true;
+          list = l; var f = folderFor(g); title = f ? g.slice(f.prefix.length) : g; key = g; return true;
         }
         return false;
       });
@@ -437,12 +437,51 @@
     if (!list.length) {
       state.groupNames.some(function (g) {
         if (!groupAllowed(g)) return false;
-        list = (state.groups[g] || []).filter(teenOk); title = g; return list.length > 0;
+        list = (state.groups[g] || []).filter(teenOk); title = g; key = g; return list.length > 0;
       });
     }
     if (!list.length) return;
     var idx = 0;
     list.forEach(function (ch, i) { if (ch.url === last) idx = i; });
+    homeGuide(list, title, idx, key || title);
+    if (autoplay && last && !isPlaying(last)) guidePick(list, idx);
+  }
+  // Every category this profile can see, folders opened up (Shows: Drama, Local: Ohio...).
+  function homeCats() {
+    var out = [];
+    if (favs().length) out.push({ title: "Favorites", favs: true });
+    state.groupNames.forEach(function (g) {
+      if (!groupAllowed(g)) return;
+      var f = folderFor(g);
+      out.push({ title: g, short: f ? g.slice(f.prefix.length) : g, name: g });
+    });
+    return out;
+  }
+  function homeCatList(hc) {
+    return hc.favs ? urlsToChannels(favs()) : (state.groups[hc.name] || []).filter(teenOk);
+  }
+  // The menu on the left of the home guide: pick a category to see its channels in the guide.
+  function renderHomeNav(active) {
+    var nav = $("cats");
+    nav.innerHTML = "";
+    var d = document.createElement("button"); d.className = "cat discover-cat"; d.textContent = "Discover";
+    d.onclick = function () { closeMenu(); discover(); };
+    nav.appendChild(d);
+    var sep = document.createElement("div"); sep.className = "cat-sep"; nav.appendChild(sep);
+    homeCats().forEach(function (hc) {
+      var l = homeCatList(hc);
+      if (!l.length) return;
+      var b = document.createElement("button");
+      b.className = "cat" + (hc.title === active ? " active" : "");
+      b.textContent = hc.title;
+      b.onclick = function () { closeMenu(); homeGuide(homeCatList(hc), hc.short || hc.title, 0, hc.title); };
+      nav.appendChild(b);
+      if (hc.title === active) setTimeout(function () { b.scrollIntoView({ block: "center" }); }, 0);
+    });
+  }
+  function homeGuide(list, title, idx, key) {
+    if (!list.length) return;
+    state.homeKey = key || title;
     state.home = true;
     document.body.classList.add("home");
     $("search").value = "";
@@ -454,7 +493,7 @@
     $("grid").parentNode.scrollTop = 0;
     var rows = document.querySelectorAll(".guide .grow:not(.ghead)");
     if (rows[idx] && idx > 3) rows[idx].scrollIntoView({ block: "center" });
-    if (autoplay && last && !isPlaying(last)) guidePick(list, idx);
+    renderHomeNav(state.homeKey);
   }
   function discover() {
     state.home = false;
@@ -505,7 +544,7 @@
     } else if (state.cat) {
       start = cats.filter(function (c) { return c.title === state.cat.title; })[0];
     }
-    if (state.home && !fresh) return renderCat(true);
+    if (state.home && !fresh) { renderHomeNav(state.homeKey); return renderCat(true); }
     openCat(start || cats[0], fresh ? null : state.sub);
   }
   function openCat(c, sub) {
