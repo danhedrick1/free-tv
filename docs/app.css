@@ -172,6 +172,7 @@ body.home .view-toggle, body.home .home-btn { display: none; }
 .gnow { font-size: 17px; margin-top: 6px; color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .gnext { font-size: 14px; margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .gabout { font-size: 14px; margin-top: 10px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; max-width: 680px; }
+.gposter { width: 132px; aspect-ratio: 210 / 295; object-fit: cover; border-radius: 10px; flex: none; align-self: flex-start; box-shadow: 0 6px 20px rgba(0,0,0,.4); }
 .pslot { width: min(420px, 42%); aspect-ratio: 16 / 9; flex: none; background: #000; border-radius: 12px; display: grid; place-items: center; text-align: center; color: var(--muted); font-size: 14px; padding: 12px; }
 .grow { display: flex; width: 100%; text-align: left; gap: 6px; margin-bottom: 6px; min-height: 58px; }
 .grow .gch { width: var(--chw); flex: none; display: flex; align-items: center; gap: 10px; background: var(--tile); border-radius: 10px; padding: 6px 10px; font-weight: 600; font-size: 14.5px; min-width: 0; }
@@ -233,6 +234,7 @@ body.has-mini .content { padding-bottom: calc(260px + var(--safe-b)); }
   .guide { --chw: 120px; }
   .gtop { flex-direction: column-reverse; gap: 12px; }
   .pslot { width: 100%; }
+  .gposter { display: none; }
   .gname { font-size: 21px; }
   .grow .gch img { display: none; }
   .grow .gch { font-size: 13px; }

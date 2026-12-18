@@ -154,6 +154,11 @@
     }).catch(function () {}).then(function () {
       // What each channel is about (from the services' own descriptions), published next to guide.json.
       var aboutUrl = url.replace(/guide\.json(\?.*)?$/, "about.json");
+      var showsUrl = url.replace(/guide\.json(\?.*)?$/, "shows.json");
+      if (showsUrl !== url) fetchText(showsUrl).then(function (t) {
+        var d = JSON.parse(t);
+        if (d && d.t && d.s) { state.shows = d; if ($("gName")) markGuideSel(), showGuideInfo(state.shown[state.guideSel]); }
+      }).catch(function () {});
       if (aboutUrl === url || state.aboutLoaded) return;
       return fetchText(aboutUrl).then(function (t) {
         state.about = JSON.parse(t) || {};
@@ -162,6 +167,14 @@
         updatePlayerInfo();
       }).catch(function () {});
     });
+  }
+  // TVmaze details for a program title (shows.json: {t: {key: id}, s: {id: {...}}}).
+  function showFor(title) {
+    var d = state.shows; if (!d || !title) return null;
+    var norm = function (x) { return x.toLowerCase().replace(/[^a-z0-9]/g, ""); };
+    var id = d.t[norm(title)];
+    if (!id && title.indexOf(":") > 0) id = d.t[norm(title.split(":")[0])];
+    return id ? d.s[id] || null : null;
   }
   function aboutOf(url) { return (state.about && state.about[url]) || ""; }
 
@@ -195,8 +208,11 @@
   }
   function odMeta(it) {
     var bits = [];
-    if (it.y) bits.push(it.y);
+    bits.push(it.yrs || it.y);
+    if (it.net) bits.push(it.net);
+    if (it.g && it.g.length) bits.push(it.g.slice(0, 2).join(", "));
     if (it.r) bits.push(it.r);
+    if (it.tvr) bits.push(it.tvr + "/10");
     if (it.kind === "series") bits.push(it.eps ? it.eps.length + " episodes" : "Series");
     else if (it.m) bits.push(it.m >= 60 ? Math.floor(it.m / 60) + "h " + (it.m % 60) + "m" : it.m + " min");
     bits.push({ tubi: "Tubi", ia: "Internet Archive", yt: "YouTube", vimeo: "Vimeo", rss: "Video podcast" }[it.src] || "");
@@ -651,6 +667,7 @@
     var top = document.createElement("div"); top.className = "gtop";
     top.innerHTML = '<div class="ginfo"><div id="gName" class="gname"></div><div id="gNow" class="gnow"></div>' +
       '<div class="ptrack"><div id="gProg"></div></div><div id="gNext" class="gnext muted"></div><div id="gAbout" class="gabout muted"></div></div>' +
+      '<img id="gPoster" class="gposter hidden" alt="" referrerpolicy="no-referrer">' +
       '<div id="previewSlot" class="pslot"><span id="pslotMsg"></span></div>';
     wrap.appendChild(top);
     var head = document.createElement("div"); head.className = "grow ghead";
@@ -709,7 +726,14 @@
     $("gProg").parentNode.classList.toggle("hidden", !(nn && nn.now));
     if (nn && nn.now) $("gProg").style.width = (progress(nn.now) * 100).toFixed(1) + "%";
     $("gNext").textContent = nn && nn.next ? "Next: " + fmtTime(nn.next[0]) + " " + nn.next[2] : "";
-    $("gAbout").textContent = aboutOf(ch.url);
+    var text = aboutOf(ch.url), show = nn && nn.now ? showFor(nn.now[2]) : null, poster = $("gPoster");
+    if (show) {
+      var meta = [show.y, show.net, show.g && show.g[0]].filter(Boolean).join(" · ");
+      text = (meta ? meta + "   " : "") + (show.s || text);
+    }
+    $("gAbout").textContent = text;
+    if (show && show.img && /^https:/i.test(show.img)) { poster.onerror = function () { poster.classList.add("hidden"); }; poster.src = show.img; poster.classList.remove("hidden"); }
+    else { poster.classList.add("hidden"); poster.removeAttribute("src"); }
     var msg = $("pslotMsg");
     if (msg) msg.textContent = state.previewMsg || (isMini() ? "" : "Pick a channel to watch it here");
   }
