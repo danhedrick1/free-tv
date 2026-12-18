@@ -5,7 +5,7 @@ on:
   workflow_dispatch: {}
   push:
     branches: [main]
-    paths: ["scripts/build.py", "scripts/merge.py", "scripts/filters.py", "scripts/famelack.py", "scripts/check.py", "scripts/hide_dead.py", "scripts/categorize.py", "scripts/region.py", "scripts/dedupe.py", "scripts/logos.py", "scripts/fast_extra.py", "sources/**", ".github/workflows/update.yml"]
+    paths: ["scripts/build.py", "scripts/merge.py", "scripts/filters.py", "scripts/famelack.py", "scripts/check.py", "scripts/hide_dead.py", "scripts/categorize.py", "scripts/region.py", "scripts/dedupe.py", "scripts/logos.py", "scripts/fast_extra.py", "scripts/direct.py", "sources/**", ".github/workflows/update.yml"]
 # Only one refresh at a time: a newer run replaces one still going.
 concurrency:
   group: refresh-channels
@@ -81,11 +81,14 @@ jobs:
           # Only replace the list if the build looks healthy.
           n=$(grep -c '^#EXTINF' new.m3u)
           [ "$n" -gt 500 ] && mv new.m3u channels.m3u
+          # Where Samsung TV Plus and Roku links really go, so the web helper can skip jmp2.uk (scripts/direct.py).
+          python scripts/direct.py channels.m3u direct.json || true
       - name: Commit if changed
         run: |
           git config user.name "free-tv-bot"
           git config user.email "actions@users.noreply.github.com"
           git add channels.m3u all-channels.m3u
           [ -f check-state.json ] && git add check-state.json
+          [ -f direct.json ] && git add direct.json
           git diff --cached --quiet || git commit -m "Daily channel refresh"
           git pull --rebase -X theirs -q && git push
