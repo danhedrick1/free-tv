@@ -14,6 +14,61 @@ const ORIGINS = ["https://danhedrick1.github.io", "http://localhost:8765"];
 const LEADS_TO = new Map();
 const AGENT = { "User-Agent": "Mozilla/5.0 HedrickTV" };
 
+// jmp2.uk has started refusing or stalling requests, so it is now only a last resort.
+// Pluto TV channels (plu-<id>) are opened the same way Pluto's own website opens them: ask Pluto's
+// start-up service for a viewing session (good for a day), then build the channel's address.
+// Samsung TV Plus and Roku links (stvp-, rok-) are looked up in direct.json, which the daily list
+// build writes: where each link leads (a Pluto channel, or a fixed address such as Roku's).
+const BOOT = "https://boot.pluto.tv/v4/start";
+const DIRECT_URL = "https://raw.githubusercontent.com/danhedrick1/free-tv/main/direct.json";
+let session = null;   // { stitcher, params, jwt, t }
+let direct = null;    // { map, t }
+
+async function plutoSession() {
+  if (session && Date.now() - session.t < 4 * 3600e3) return session;
+  const q = new URLSearchParams({
+    appName: "web", appVersion: "9.0.0", deviceVersion: "1", deviceModel: "web", deviceMake: "chrome",
+    deviceType: "web", clientID: crypto.randomUUID(), clientModelNumber: "1.0", serverSideAds: "false",
+  });
+  const r = await fetch(BOOT + "?" + q, { headers: AGENT, signal: AbortSignal.timeout(6000) });
+  if (!r.ok) throw new Error("Pluto start-up answered " + r.status);
+  const j = await r.json();
+  if (!j.sessionToken || !j.servers || !j.servers.stitcher) throw new Error("Pluto start-up gave no session");
+  session = { stitcher: j.servers.stitcher, params: j.stitcherParams || "", jwt: j.sessionToken, t: Date.now() };
+  return session;
+}
+
+async function plutoChannel(id) {
+  const s = await plutoSession();
+  return s.stitcher + "/v2/stitch/hls/channel/" + id + "/master.m3u8?" + s.params +
+    (s.params ? "&" : "") + "jwt=" + encodeURIComponent(s.jwt) + "&masterJWTPassthrough=true";
+}
+
+async function directMap() {
+  if (direct && Date.now() - direct.t < 3600e3) return direct.map;
+  try {
+    const r = await fetch(DIRECT_URL, { signal: AbortSignal.timeout(5000) });
+    const j = r.ok ? await r.json() : {};
+    direct = { map: j.map || {}, t: Date.now() };
+  } catch {
+    direct = { map: (direct && direct.map) || {}, t: Date.now() - 3000e3 };   // try again in 10 minutes
+  }
+  return direct.map;
+}
+
+// Where a jmp2.uk link really goes, without asking jmp2.uk. null = unknown (fall back to jmp2.uk).
+async function skipJmp2(target) {
+  if (target.hostname !== "jmp2.uk") return null;
+  const m = target.pathname.match(/^\/(plu|stvp|rok)-([A-Za-z0-9]+)/);
+  if (!m) return null;
+  if (m[1] === "plu") return plutoChannel(m[2]);
+  const entry = (await directMap())[m[1] + "-" + m[2]];
+  const to = Array.isArray(entry) ? entry[0] : entry;
+  if (typeof to !== "string") return null;
+  if (to.startsWith("pluto:")) return plutoChannel(to.slice(6));
+  return to.startsWith("https://") ? to : null;
+}
+
 // One request with a time limit, tried up to 3 times if it stalls or the server errors.
 async function get(url) {
   let last;
@@ -56,7 +111,16 @@ export default async function handler(req) {
   let res, url = target.href;
   const debug = self.searchParams.get("debug") === "1";
   try {
-    const known = LEADS_TO.get(url);
+    const shortcut = await skipJmp2(target);
+    if (shortcut) {
+      url = shortcut;
+      if (!allowed(new URL(url).hostname, PROXY_PLAYLISTS) && !debug) {
+        return new Response(null, { status: 302, headers: { ...headers, Location: url } });
+      }
+    }
+  } catch { session = null; }   // Pluto's start-up service failed: try jmp2.uk below
+  try {
+    const known = url === target.href && LEADS_TO.get(url);
     if (known && Date.now() - known.t < 3600e3) {
       url = known.url;
       if (!allowed(new URL(url).hostname, PROXY_PLAYLISTS) && !debug) {
