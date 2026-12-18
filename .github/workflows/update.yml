@@ -5,7 +5,7 @@ on:
   workflow_dispatch: {}
   push:
     branches: [main]
-    paths: ["scripts/build.py", "scripts/merge.py", "scripts/filters.py", "scripts/famelack.py", "scripts/check.py", "scripts/hide_dead.py", "scripts/categorize.py", "scripts/region.py", "scripts/dedupe.py", "scripts/logos.py", "sources/**", ".github/workflows/update.yml"]
+    paths: ["scripts/build.py", "scripts/merge.py", "scripts/filters.py", "scripts/famelack.py", "scripts/check.py", "scripts/hide_dead.py", "scripts/categorize.py", "scripts/region.py", "scripts/dedupe.py", "scripts/logos.py", "scripts/fast_extra.py", "sources/**", ".github/workflows/update.yml"]
 # Only one refresh at a time: a newer run replaces one still going.
 concurrency:
   group: refresh-channels
@@ -31,6 +31,10 @@ jobs:
           curl -sSfL -o fast/freetv.m3u https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8 || true
           # More official free (FAST) services: Xumo, LG Channels and Vizio WatchFree (US lineups).
           for f in xumo lg vizio; do curl -sSfL -o fast/aps_$f.m3u https://www.apsattv.com/$f.m3u || true; done
+          # TCL TV+ and Local Now (its "More Cities" are local stations' own news channels), tidied first.
+          for f in tcl localnow; do
+            curl -sSfL -o fast/aps_$f.m3u https://www.apsattv.com/$f.m3u && python scripts/fast_extra.py $f fast/aps_$f.m3u fast/x_$f.m3u || true
+          done
           # Samsung TV Plus and Pluto TV in the UK and Canada: extra English channels; ones that
           # don't play from the US are dropped by the daily check.
           for f in samsungtvplus_all plutotv_all; do
@@ -46,7 +50,7 @@ jobs:
             f=${s%%:*}; [ -s fast/$f.m3u ] && args="$args fast/$f.m3u:${s#*:}"
           done
           [ -s fast/freetv.m3u ] && args="$args fast/freetv.m3u:FreeTV:US"
-          for s in aps_xumo:Xumo aps_lg:LG aps_vizio:Vizio samsungtvplus_ukca:SamsungUKCA plutotv_ukca:PlutoUKCA; do
+          for s in aps_xumo:Xumo aps_lg:LG aps_vizio:Vizio x_tcl:TCL x_localnow:LocalNow samsungtvplus_ukca:SamsungUKCA plutotv_ukca:PlutoUKCA; do
             f=${s%%:*}; [ -s fast/$f.m3u ] && args="$args fast/$f.m3u:${s#*:}"
           done
           for s in famelack_tv:Famelack:FL famelack_tv_yt:FamelackYT:YT famelack_cams:FamelackCams:YT; do
