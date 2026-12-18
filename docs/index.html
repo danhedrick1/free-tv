@@ -37,7 +37,7 @@
     <div id="notice" class="notice muted"></div>
     <div class="search-wrap">
       <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      <input id="search" type="search" placeholder="Search channels" autocomplete="off" enterkeyhint="search">
+      <input id="search" type="search" placeholder="Search channels and movies" autocomplete="off" enterkeyhint="search">
     </div>
     <div id="clock" class="clock desktop-only"></div>
     <button id="whoBtn" class="who" aria-label="Switch profile">
@@ -107,6 +107,25 @@
         <svg viewBox="0 0 24 24" width="24" height="24"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
     </div>
+  </div>
+</section>
+
+<!-- On Demand: one movie or show -->
+<section id="detail" class="detail hidden" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="detail-card">
+    <button id="dClose" class="icon-btn dclose" aria-label="Close">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    </button>
+    <div class="detail-top">
+      <img id="dImg" class="dimg" alt="" referrerpolicy="no-referrer">
+      <div class="dinfo">
+        <h2 id="dTitle"></h2>
+        <div id="dMeta" class="muted"></div>
+        <p id="dDesc"></p>
+        <div id="dActs" class="dacts"></div>
+      </div>
+    </div>
+    <div id="dEps" class="eps hidden"></div>
   </div>
 </section>
 

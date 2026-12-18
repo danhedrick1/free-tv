@@ -6,6 +6,10 @@
 
   var CONFIG_URL = "https://raw.githubusercontent.com/danhedrick1/free-tv/main/config.json";
   var DEFAULT_GUIDE = "https://raw.githubusercontent.com/danhedrick1/free-tv/guide/guide.json";
+  var DEFAULT_ONDEMAND = "https://raw.githubusercontent.com/danhedrick1/free-tv/main/ondemand.json";
+  // On Demand ratings: kids see only these; teens never see R, NC-17 or TV-MA titles.
+  var KIDS_RATINGS = { "G": 1, "PG": 1, "TV-Y": 1, "TV-Y7": 1, "TV-G": 1, "TV-PG": 1 };
+  var ADULT_RATINGS = { "R": 1, "NC-17": 1, "TV-MA": 1, "X": 1 };
   var COLORS = ["#FF6B3D", "#3D8BFF", "#2DB872", "#B45CFF", "#F2B33D", "#E84A8A", "#21B5C9"];
   var TEEN_HIDE = "horror|terror|scream|fright|slasher|gore|zombie|haunt|paranormal|true crime|crime|murder|killer|homicide|forensic|cops|jail|prison|gangland|mafia|evil|thriller|adult swim|uncensored|after dark|cheaters|playboy|stoner|cannabis|\\bvice\\b|shudder|morbido|mórbido";
   var TEEN_ALLOW = "murder,? she wrote|diagnosis murder|ghost whisperer|midsomer";
@@ -20,7 +24,7 @@
     playList: [], playIndex: -1, hls: null, startTimer: 0, rateTimer: 0,
     teenHide: new RegExp(TEEN_HIDE, "i"), teenAllow: new RegExp(TEEN_ALLOW, "i"),
     teenHideGroups: {}, teenAllowNames: {}, kidsGroups: ["Kids & Family", "Kids", "Family", "Learning"],
-    loaded: false
+    loaded: false, od: null, odShelf: null, detailItem: null
   };
 
   // ---------- Storage (per browser) ----------
@@ -153,6 +157,172 @@
   }
   function aboutOf(url) { return (state.about && state.about[url]) || ""; }
 
+  // ---------- On Demand ----------
+  function loadOnDemand() {
+    return fetchText(state.cfg.onDemandUrl || DEFAULT_ONDEMAND).then(function (t) {
+      state.od = JSON.parse(t);
+      if (state.cat && state.cat.kind === "od" && !$("browse").classList.contains("hidden")) renderCat(true);
+    }).catch(function () { state.od = state.od || { shelves: [], items: {} }; });
+  }
+  function odAllowed(it, shelf) {
+    if (!it) return false;
+    if (isKids()) {
+      if (KIDS_RATINGS[it.r]) return true;
+      return it.src === "ia" && /animation|cartoon/i.test(shelf || "");
+    }
+    if (isTeen()) {
+      if (it.mature || ADULT_RATINGS[it.r]) return false;
+      if (/horror/i.test(shelf || "") || (it.tags || []).some(function (t) { return /horror/i.test(t); })) return false;
+    }
+    return true;
+  }
+  function odShelves() {
+    if (!state.od) return [];
+    var items = state.od.items || {};
+    return (state.od.shelves || []).map(function (sh) {
+      var list = sh.items.map(function (k) { var it = items[k]; if (it) it.key = k; return it; })
+        .filter(function (it) { return odAllowed(it, sh.name); });
+      return { name: sh.name, src: sh.src, items: list };
+    }).filter(function (sh) { return sh.items.length >= (isKids() ? 1 : 3); });
+  }
+  function odMeta(it) {
+    var bits = [];
+    if (it.y) bits.push(it.y);
+    if (it.r) bits.push(it.r);
+    if (it.kind === "series") bits.push(it.eps ? it.eps.length + " episodes" : "Series");
+    else if (it.m) bits.push(it.m >= 60 ? Math.floor(it.m / 60) + "h " + (it.m % 60) + "m" : it.m + " min");
+    bits.push({ tubi: "Tubi", ia: "Internet Archive", yt: "YouTube", vimeo: "Vimeo", rss: "Video podcast" }[it.src] || "");
+    return bits.filter(Boolean).join(" · ");
+  }
+  function posterTile(it, list, i) {
+    var b = document.createElement("button");
+    var wide = it.src === "yt" || it.src === "vimeo" || it.src === "rss";
+    b.className = "tile poster" + (wide ? " wide" : "");
+    var box = document.createElement("div"); box.className = "box";
+    var label = document.createElement("div"); label.className = "label"; label.textContent = it.t;
+    box.appendChild(label);
+    if (it.img && /^https:/i.test(it.img)) {
+      var img = document.createElement("img");
+      img.loading = "lazy"; img.decoding = "async"; img.alt = ""; img.referrerPolicy = "no-referrer";
+      img.className = "thumb"; img.src = it.img;
+      img.onerror = function () { img.remove(); };
+      box.appendChild(img);
+    }
+    var nm = document.createElement("div"); nm.className = "name"; nm.textContent = it.t;
+    var nw = document.createElement("div"); nw.className = "now"; nw.textContent = odMeta(it);
+    b.appendChild(box); b.appendChild(nm); b.appendChild(nw);
+    b.title = it.t;
+    b.onclick = function () { openDetail(it, list, i); };
+    return b;
+  }
+  function renderOnDemand(frag) {
+    var shelves = odShelves();
+    if (!state.od) { emptyText("Loading movies and shows…", true); return "On Demand"; }
+    if (!shelves.length) { emptyText("Nothing here right now. Check back later.", true); return "On Demand"; }
+    if (state.odShelf) {
+      var sh = shelves.filter(function (x) { return x.name === state.odShelf; })[0];
+      if (sh) {
+        $("backBtn").classList.remove("hidden");
+        $("sectionCount").textContent = sh.items.length + " titles";
+        var g = document.createElement("div"); g.className = "grid posters";
+        sh.items.forEach(function (it, i) { g.appendChild(posterTile(it, sh.items, i)); });
+        frag.appendChild(g);
+        return sh.name;
+      }
+      state.odShelf = null;
+    }
+    var total = 0;
+    shelves.forEach(function (sh) {
+      total += sh.items.length;
+      var row = document.createElement("section"); row.className = "od-row";
+      var head = document.createElement("button"); head.className = "od-head";
+      head.textContent = sh.name; head.appendChild(document.createElement("span")).textContent = "See all ›";
+      head.onclick = function () { state.odShelf = sh.name; renderCat(); $("grid").parentNode.scrollTop = 0; };
+      var strip = document.createElement("div"); strip.className = "od-strip";
+      sh.items.slice(0, 24).forEach(function (it, i) { strip.appendChild(posterTile(it, sh.items, i)); });
+      row.appendChild(head); row.appendChild(strip); frag.appendChild(row);
+    });
+    $("sectionCount").textContent = shelves.length + " rows";
+    return "On Demand";
+  }
+  function searchOnDemand(q) {
+    if (!state.od) return [];
+    var seen = {}, out = [];
+    odShelves().forEach(function (sh) {
+      sh.items.forEach(function (it) {
+        if (seen[it.key] || it.t.toLowerCase().indexOf(q) < 0) return;
+        seen[it.key] = true; out.push(it);
+      });
+    });
+    return out.slice(0, 60);
+  }
+
+  // Detail panel for one movie or show.
+  function openDetail(it, list, index) {
+    state.detailItem = it;
+    var d = $("detail");
+    $("dImg").src = it.img && /^https:/i.test(it.img) ? it.img : "";
+    $("dImg").classList.toggle("hidden", !it.img);
+    $("dImg").classList.toggle("wide", it.src === "yt" || it.src === "vimeo" || it.src === "rss");
+    $("dTitle").textContent = it.t;
+    $("dMeta").textContent = odMeta(it);
+    $("dDesc").textContent = it.d || "";
+    var acts = $("dActs"); acts.innerHTML = "";
+    var eps = $("dEps"); eps.innerHTML = ""; eps.classList.add("hidden");
+    if (it.src === "tubi") {
+      var a = document.createElement("a");
+      a.className = "btn primary"; a.target = "_blank"; a.rel = "noopener";
+      a.href = "https://tubitv.com/" + (it.kind === "series" ? "series/" : "movies/") + encodeURIComponent(it.id);
+      a.textContent = "Watch free on Tubi";
+      acts.appendChild(a);
+      var note = document.createElement("p"); note.className = "muted small"; note.textContent = "Opens on tubitv.com. On the Roku it opens in the Tubi app.";
+      acts.appendChild(note);
+    } else if (it.kind === "series" && it.eps) {
+      var playAll = document.createElement("button"); playAll.className = "btn primary"; playAll.textContent = "Play episode 1";
+      playAll.onclick = function () { playVod(it, 0); };
+      acts.appendChild(playAll);
+      eps.classList.remove("hidden");
+      it.eps.forEach(function (ep, i) {
+        var b = document.createElement("button"); b.className = "ep";
+        b.innerHTML = "<span></span><span class=\"muted\"></span>";
+        b.firstChild.textContent = (i + 1) + ". " + ep.t;
+        b.lastChild.textContent = ep.m ? ep.m + " min" : "";
+        b.onclick = function () { playVod(it, i); };
+        eps.appendChild(b);
+      });
+    } else {
+      var play = document.createElement("button"); play.className = "btn primary"; play.textContent = "Play";
+      play.onclick = function () { playVod(it, 0, list, index); };
+      acts.appendChild(play);
+      if (it.src === "yt" || it.src === "vimeo") {
+        var p = document.createElement("p"); p.className = "muted small";
+        p.textContent = it.src === "yt" ? "Plays from YouTube. Some studios only allow their movies on youtube.com." : "Plays from Vimeo.";
+        acts.appendChild(p);
+      }
+    }
+    d.classList.remove("hidden");
+    d.querySelector(".detail-card").scrollTop = 0;
+  }
+  function closeDetail() { $("detail").classList.add("hidden"); state.detailItem = null; }
+  function vodEntry(it) {
+    var url = it.src === "yt" ? "youtube:" + it.id : it.src === "vimeo" ? "vimeo:" + it.id : it.url;
+    return { name: it.t, url: url, vod: true, sub: odMeta(it), about: it.d || "" };
+  }
+  // Series: the episodes become the play list (up/down = next/previous episode).
+  // Movies: the rest of the row, so up/down moves to the next title.
+  function playVod(it, i, list, index) {
+    closeDetail();
+    if (it.kind === "series" && it.eps) {
+      play(it.eps.map(function (ep, n) {
+        return { name: it.t + " · " + ep.t, url: ep.url, vod: true, sub: "Episode " + (n + 1) + " of " + it.eps.length + (ep.m ? " · " + ep.m + " min" : "") };
+      }), i);
+      return;
+    }
+    var pl = (list || [it]).filter(function (x) { return x.src !== "tubi" && !(x.kind === "series" && x.eps); }).map(vodEntry);
+    var at = list ? pl.map(function (x) { return x.name; }).indexOf(it.t) : 0;
+    play(pl, Math.max(0, at));
+  }
+
   // ---------- Guide ----------
   function nowNext(url) {
     var items = state.guide[url];
@@ -257,6 +427,7 @@
     var cats = [];
     cats.push({ title: "Favorites", kind: "favs" });
     cats.push({ title: "Recently watched", kind: "recent" });
+    cats.push({ title: "On Demand", kind: "od" });
     if (!isKids() && !isTeen() && state.groups["My channels"]) cats.push({ title: "My channels", kind: "mine" });
     cats.push({ sep: true });
     state.groupNames.forEach(function (name) {
@@ -288,6 +459,7 @@
     openCat(start || cats[0], fresh ? null : state.sub);
   }
   function openCat(c, sub) {
+    if (c !== state.cat) state.odShelf = null;
     state.cat = c; state.sub = sub || null;
     state.cats.forEach(function (x) { if (x.el) x.el.classList.toggle("active", x === c); });
     renderCat();
@@ -316,9 +488,21 @@
 
     if (q) {
       list = searchChannels(q);
+      var vods = searchOnDemand(q.toLowerCase());
       title = 'Search: "' + q + '"';
-      count = list.length + (list.length === 1 ? " channel" : " channels");
-      emptyText("No channels match that. Try fewer letters.", !list.length);
+      count = list.length + (list.length === 1 ? " channel" : " channels") + (vods.length ? " · " + vods.length + " on demand" : "");
+      emptyText("Nothing matches that. Try fewer letters.", !list.length && !vods.length);
+      if (vods.length) {
+        var vh = document.createElement("h3"); vh.className = "od-sub"; vh.textContent = "On Demand";
+        frag.appendChild(vh);
+        var vg = document.createElement("div"); vg.className = "grid posters od-results";
+        vods.forEach(function (it, i) { vg.appendChild(posterTile(it, vods, i)); });
+        frag.appendChild(vg);
+      }
+    } else if (c.kind === "od") {
+      list = null;
+      title = renderOnDemand(frag);
+      count = $("sectionCount").textContent;
     } else if (c.kind === "folder" && !state.sub) {
       title = c.title;
       var subs = c.subs.filter(function (n) { return (state.groups[n] || []).some(teenOk); });
@@ -336,9 +520,18 @@
     }
     $("sectionTitle").textContent = title;
     $("sectionCount").textContent = count;
+    // On Demand rows and mixed search results stack their own grids inside this one.
+    var stack = (c && c.kind === "od" && !q) || frag.childNodes.length > 0 && !!q;
+    grid.classList.toggle("stack", stack);
     if (list) {
       state.shown = list;
-      list.forEach(function (ch, i) { frag.appendChild(channelTile(ch, i)); });
+      var into = frag;
+      if (stack && list.length) {
+        into = document.createElement("div"); into.className = "grid";
+        var h = document.createElement("h3"); h.className = "od-sub"; h.textContent = "Channels";
+        frag.appendChild(h); frag.appendChild(into);
+      }
+      list.forEach(function (ch, i) { into.appendChild(channelTile(ch, i)); });
     }
     grid.appendChild(frag);
     if (keepScroll) scroller.scrollTop = top;
@@ -481,15 +674,16 @@
     if ("mediaSession" in navigator) {
       try { navigator.mediaSession.metadata = new MediaMetadata({ title: ch.name, artist: "HedrickTV" }); } catch (e) {}
     }
-    if (isTeen() && matureNow(ch.url)) {
-      return fail("This channel isn't available right now", "Try another one.", false);
+    if (!ch.vod && isTeen() && matureNow(ch.url)) {
+      return fail(what() + " isn't available right now", "Try another one.", false);
     }
-    addRecent(ch.url);
+    if (!ch.vod) addRecent(ch.url);
 
     if (ch.url.indexOf("youtube:") === 0) return playYouTube(ch.url.slice(8));
+    if (ch.url.indexOf("vimeo:") === 0) return playVimeo(ch.url.slice(6));
     if (/^http:/i.test(ch.url) && location.protocol === "https:") {
       markBad(ch.url, true);
-      return fail("This channel won't play in a web browser", "It may still work on the Roku.", false);
+      return fail(what() + " won't play in a web browser", "It may still work on the Roku.", false);
     }
     video.classList.remove("hidden");
     $("spinner").classList.remove("hidden");
@@ -499,7 +693,7 @@
 
     state.startTimer = setTimeout(function () {
       markBad(ch.url, true);
-      fail("This channel isn't starting", "It may be down right now, or it may only play on the Roku.", true);
+      fail(what() + " isn't starting", "It may be down right now, or it may only play on the Roku.", true);
     }, START_TIMEOUT);
 
     video.onplaying = function () {
@@ -521,7 +715,7 @@
         if (video.canPlayType("application/vnd.apple.mpegurl")) return playNative(url, ch);
         clearTimeout(state.startTimer);
         markBad(ch.url, true);
-        fail("This channel won't play in a web browser", data.type === Hls.ErrorTypes.NETWORK_ERROR
+        fail(what() + " won't play in a web browser", data.type === Hls.ErrorTypes.NETWORK_ERROR
           ? "The channel's owner only allows it in their own apps, or it's down right now. It may still work on the Roku."
           : "Its video format isn't supported here. It may still work on the Roku.", true);
       });
@@ -537,7 +731,7 @@
     video.onerror = function () {
       clearTimeout(state.startTimer);
       markBad(ch.url, true);
-      fail("This channel won't play in a web browser", "It may be down right now, or it may only play on the Roku.", true);
+      fail(what() + " won't play in a web browser", "It may be down right now, or it may only play on the Roku.", true);
     };
     video.src = url;
     tryPlay();
@@ -560,6 +754,7 @@
     var box = $("ytBox");
     box.classList.remove("hidden");
     var link = $("ytOpen");
+    link.textContent = "Open in YouTube";
     link.href = "https://www.youtube.com/watch?v=" + encodeURIComponent(id);
     link.classList.remove("hidden");
     var f = document.createElement("iframe");
@@ -576,6 +771,21 @@
     };
     box.appendChild(f);
   }
+  function playVimeo(id) {
+    video.classList.add("hidden");
+    var parts = id.split(":"), box = $("ytBox");
+    box.classList.remove("hidden");
+    var link = $("ytOpen");
+    link.href = "https://vimeo.com/" + encodeURIComponent(parts[0]) + (parts[1] ? "/" + encodeURIComponent(parts[1]) : "");
+    link.textContent = "Open in Vimeo";
+    link.classList.remove("hidden");
+    var f = document.createElement("iframe");
+    f.allow = "autoplay; fullscreen; picture-in-picture";
+    f.allowFullscreen = true;
+    f.src = "https://player.vimeo.com/video/" + encodeURIComponent(parts[0]) + "?autoplay=1&dnt=1" + (parts[1] ? "&h=" + encodeURIComponent(parts[1]) : "");
+    box.appendChild(f);
+  }
+
   // YouTube tells the page when a video can't be shown inside another site.
   window.addEventListener("message", function (e) {
     if (!/youtube(-nocookie)?\.com$/.test((e.origin || "").replace(/^https:\/\/(www\.)?/, ""))) return;
@@ -588,6 +798,10 @@
     }
   });
 
+  function what() {
+    var ch = state.playList[state.playIndex];
+    return ch && ch.vod ? "This video" : "This channel";
+  }
   function fail(title, text, canRetry) {
     clearTimeout(state.startTimer);
     if (isMini()) { closePlayer(true); renderCat(true); toast(title); return; }
@@ -616,6 +830,14 @@
     var ch = state.playList[state.playIndex];
     if (!ch || $("player").classList.contains("hidden")) return;
     $("pName").textContent = ch.name;
+    $("pFav").classList.toggle("hidden", !!ch.vod);
+    if (ch.vod) {
+      $("pNow").textContent = ch.sub || "";
+      $("pProg").parentNode.classList.add("hidden");
+      $("pNext").textContent = state.playList[state.playIndex + 1] ? "Next: " + state.playList[state.playIndex + 1].name : "";
+      $("pAbout").textContent = ch.about || "";
+      return;
+    }
     var nn = nowNext(ch.url);
     if (nn && nn.now) {
       var left = Math.max(1, Math.round((nn.now[1] - Date.now() / 1000) / 60));
@@ -648,7 +870,7 @@
     var ch = state.playList[state.playIndex];
     if (ch && matureNow(ch.url) && $("failBox").classList.contains("hidden")) {
       stopPlayback();
-      fail("This channel isn't available right now", "Try another one.", false);
+      fail(what() + " isn't available right now", "Try another one.", false);
     }
   }, 120000);
 
@@ -682,7 +904,12 @@
   $("whoBtn").onclick = function () { show("profiles"); };
   $("menuBtn").onclick = function () { $("cats").classList.add("open"); $("scrim").classList.remove("hidden"); };
   $("scrim").onclick = closeMenu;
-  $("backBtn").onclick = function () { openCat(state.cat, null); };
+  $("backBtn").onclick = function () {
+    if (state.cat && state.cat.kind === "od") { state.odShelf = null; renderCat(); return; }
+    openCat(state.cat, null);
+  };
+  $("dClose").onclick = closeDetail;
+  $("detail").onclick = function (e) { if (e.target === $("detail")) closeDetail(); };
   $("closePlayer").onclick = function () { minimize(false); };
   $("miniExpand").onclick = function (e) { e.stopPropagation(); expand(); };
   $("miniClose").onclick = function (e) { e.stopPropagation(); closePlayer(true); renderCat(true); };
@@ -714,6 +941,7 @@
   });
   document.addEventListener("keydown", function (e) {
     if ($("player").classList.contains("hidden") || isMini()) {
+      if (e.key === "Escape" && state.detailItem) { closeDetail(); return; }
       if (e.key === "Escape" && isMini()) { closePlayer(true); renderCat(true); return; }
       if (e.key === "/" && document.activeElement !== $("search") && !isKids()) { e.preventDefault(); $("search").focus(); }
       return;
@@ -737,7 +965,7 @@
     var hours = Number(state.cfg.refreshHours) || 12;
     if (document.visibilityState === "visible" && Date.now() - lastLoad > hours * 3600e3) {
       lastLoad = Date.now();
-      loadAll().then(function () { if (state.profile) buildCats(false); return loadGuide(); });
+      loadAll().then(function () { if (state.profile) buildCats(false); loadOnDemand(); return loadGuide(); });
     } else if (document.visibilityState === "visible") {
       if (state.profile && ($("player").classList.contains("hidden") || isMini())) renderCat(true);
     }
@@ -754,6 +982,7 @@
     try { last = sessionStorage.getItem("htv.profile"); } catch (e) {}
     var p = state.profiles.filter(function (x) { return x.id === last; })[0];
     if (p) pickProfile(p);
+    loadOnDemand();
     return loadGuide();
   });
 })();

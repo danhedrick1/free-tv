@@ -1,0 +1,24 @@
+# Official YouTube and Vimeo sources for On Demand. Only channels run by the studio,
+# broadcaster or distributor that owns the videos (no re-uploads).
+#
+#   kind | id | shelf name | which uploads | flags
+#
+# kind: youtube-channel, youtube-playlist, vimeo-channel, odysee or rss
+# which uploads: a pattern the title must match; leave empty for "Full Movie" titles; * = all
+# flags: mature = hide from teen and kids profiles
+# Feeds only show the newest 15 videos, so shelves fill up over a few weeks.
+youtube-channel | UC8IHAQMuiJdY6ALuhG7iU8Q | Free movies on YouTube | |
+youtube-channel | UCVFYikepF-avelvuIaQ_lHA | Free movies on YouTube | |
+youtube-channel | UCvlVuntLjdURVD3b3Hx7kxw | Stand-up comedy | full\W*(stand.?up\W*)?special |
+youtube-channel | UCW39zufHfsuGgpLviKh297Q | Documentaries | * | mature
+youtube-channel | UCijcd0GR0fkxCAZwkiuWqtQ | Documentaries | * | mature
+vimeo-channel | staffpicks | Vimeo Staff Picks (short films) | * | mature
+#
+# Video podcasts and independent creators (rss): any feed whose episodes carry a video file
+# (.mp4 or .m3u8) plays inside HedrickTV on the Roku and the web. That covers video podcasts,
+# PeerTube channels (https://<instance>/feeds/videos.xml?videoChannelId=<id>), Castopod, and
+# Odysee creator channels. Add only creators who post their own work, and use the full
+# channel address with its ":" code (some @names on Odysee are placeholders or squatters).
+# Examples:
+# rss | https://example.org/feed.xml | Video podcasts | * |
+odysee | @DistroTube:2 | Odysee: Tech creators | * |

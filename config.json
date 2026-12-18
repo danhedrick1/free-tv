@@ -61,5 +61,6 @@
       "Shows: Horror & Paranormal"
     ],
     "allowChannels": []
-  }
+  },
+  "onDemandUrl": "https://raw.githubusercontent.com/danhedrick1/free-tv/main/ondemand.json"
 }
