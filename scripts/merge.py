@@ -15,7 +15,7 @@ def parse(path):
             items.append((cur[0], cur[1], line)); cur = None
     return items
 
-MAP = [("business", "Business & Markets"), ("local news", "News"), ("news", "News"), ("weather", "Weather"),
+MAP = [("business", "Business & Markets"), ("local tv station", "Local News"), ("local news", "News"), ("news", "News"), ("weather", "Weather"),
   ("sport", "Sports"), ("wrestling", "Sports"), ("bowling", "Sports"), ("basketball", "Sports"), ("card games", "Sports"),
   ("motor", "Cars"), ("auto", "Cars"), ("movie", "Movies"), ("western", "Classic TV"), ("classic", "Classic TV"),
   ("comedy", "Comedy"), ("kid", "Kids"), ("children", "Kids"), ("anim", "Kids"), ("music", "Music"),

@@ -75,6 +75,8 @@ for g in guides:
 def by_name(name):
     """Guide channel in the main (US service) guides with exactly this (normalized) name."""
     ids = [i for i in names.get(norm(name), ()) if i in progs]
+    if len(ids) > 1:   # Xumo carries many of the same channels: the other services' guides come first
+        ids = [i for i in ids if not i.startswith("XUMO_")] or ids
     return ids[0] if len(ids) == 1 else None
 
 def by_name_low(name):
@@ -83,6 +85,7 @@ def by_name_low(name):
     return ids[0] if len(ids) == 1 else None
 
 KEY = re.compile(r"jmp2\.uk/(?:plu|stvp|rok)-([A-Za-z0-9]+)")
+XUMO = re.compile(r"xumo_channelId=(\d+)")   # Xumo streams; scripts/xumo_epg.py names its guide channels XUMO_<id>
 result = {}
 mature_urls = []
 def is_mature(sid):
@@ -100,6 +103,8 @@ for line in open(playlist, encoding="utf-8", errors="replace"):
         keys = []
         m = KEY.search(line)
         if m: keys.append(m.group(1))
+        m = XUMO.search(line)
+        if m: keys.append("XUMO_" + m.group(1))
         if tvg: keys.append(tvg)
         for k in keys + [by_name(cname)]:
             if k and k in progs:
