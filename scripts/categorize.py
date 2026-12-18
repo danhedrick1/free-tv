@@ -246,6 +246,9 @@ LOCAL_HINT = rx(r"^(ABC|CBS|NBC|FOX|PBS|CW)\s?\d|\b[KW][A-Z]{2,3}(-?(TV|DT|LD|CD
                 r"olelo|ktvu|kdfw|wttg|wtvt|wtxf|wofl|waga|wjbk|kmsp|kcpq|wkbw|wcpo|katc|koaa|ksby|lex 18|7 abc|2 news|kttv|kvcr|wbtv|council|government|city tv|community|council|county|access|meeting|channel \d+$|gov ?tv|\bctv\b")
 
 # Feed labels some lists add to names ("Geo", "alt", "Alt 2") and country tags of foreign feeds.
+# Dan's home area (Jacksonville, FL): its stations, Local Now Jacksonville and nearby cams get their own "Jax" category.
+JAX = re.compile(r"jacksonville|\bjax\b|\bwjxt|\bwtlv|\bwjxx|\bwjax|\bwfox|\bwtev|\bwjct|\bwcwj|first coast|news4jax|st\.? augustine|fernandina|ponte vedra|vilano|amelia island|atlantic beach|neptune beach|mayport|orange park", re.I)
+JAX_NOT = re.compile(r"jacksontn|\bPBS \(WJXT\)", re.I)   # Local Now Jackson, TN; a mislabeled PBS feed
 # Relays through someone else's proxy or a home server, not the channel's own feed.
 BAD_HOST = re.compile(r"proxy\d*\.php|duckdns\.org|\.cfd/", re.I)
 NAME_JUNK = re.compile(r"\s+(?:Geo|alt|Alt \d+|other|wrong c)\b", re.I)
@@ -323,6 +326,8 @@ def main(src, dst):
                 line = line[: len(line) - len(raw)] + name
             cat = None if BAD_HOST.search(url) else classify(name, group)
             i += 2
+            if cat is not None and JAX.search(name) and not JAX_NOT.search(name + " " + url):
+                cat = "Jax"
             if cat is None:
                 continue
             if cat.startswith("Cams: "):
