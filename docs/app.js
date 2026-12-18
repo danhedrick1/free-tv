@@ -239,6 +239,7 @@
   function folderFor(name) {
     if (name.indexOf("Cams: ") === 0) return { prefix: "Cams: ", title: "Live cams", unit: "cams" };
     if (name.indexOf("Local: ") === 0) return { prefix: "Local: ", title: "Local channels by state", unit: "channels" };
+    if (name.indexOf("Shows: ") === 0) return { prefix: "Shows: ", title: "TV shows", unit: "channels" };
     return null;
   }
   function buildCats(fresh) {

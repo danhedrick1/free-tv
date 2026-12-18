@@ -1,0 +1,296 @@
+"""Put every channel into a short, clear set of categories, so things are easy to find.
+
+Run on the merged list:  python scripts/categorize.py in.m3u out.m3u
+
+How it works:
+  * Well-named groups (News, Sports, Kids...) map straight to their new name.
+  * Catch-all groups (Entertainment, TV Shows, General...) are sorted by keywords in the channel name.
+  * TV genres get a "Shows: " prefix; the apps show them inside one "TV shows" folder.
+  * Local stations go to "Local: <State>" when the state can be read from the name.
+  * Cams sorted by state are moved into cams by kind (Beaches, Cities...).
+  * Spanish-language channels go to "En Español"; shopping and religious channels are dropped,
+    matching the rest of the build's filters.
+Rules are checked top to bottom; the first match wins.
+"""
+import re, sys
+
+def rx(words):
+    return re.compile(r"(?:" + words + r")", re.I)
+
+DROP = rx(r"\bQVC|\bHSN\b|shop ?lc|jewelry|\bTBN\b|christian|his glory|world harvest|end times|his word|"
+          r"\bdove tv|blessing|gospel|\bchurch|faith (tv|channel|network)|\bSGTN\b|^TCT$|vida cristiana")
+# Street cams of hard-hit neighborhoods: not something to put on a family TV.
+DROP_CAMS = rx(r"skid row|kensington")
+
+SPANISH = rx(r"españ|espan|latino|latinx|latinus|telenovela|novel[aí]|\bvix\b|azteca|caso cerrado|cr[ií]menes|"
+             r"investigaci[oó]n|^cine |^canal |^mundo |todo familia|sure[ñn]o|estelar|grandes parejas|jajaja|villanos|"
+             r"asesinatos|archivos|sangre fr|vida mejor|teve vida|mi raza|camino al cielo|cuando los angeles|"
+             r"el se[ñn]or de|ideas en|mas adrenalina|venevisi|vas o no vas|^investiga|jorge ramos|curiosity |"
+             r"emoci[oó]n|infantil|deportes|estrellatv|^freetv |filmex|naturaleza|ciencia|pitufo|123go|telemundo|pop mexicano|series gratis|cine aventura|zona investig|"
+             r"\bgratis\b|feva tv|ES\.TV")
+
+# Name keywords for channels in catch-all groups (and a few overrides for every group).
+NAME_RULES = [
+    ("Holiday", r"christmas|holiday|hanukkah|\bxmas\b"),
+    ("Relax & Ambient", r"vibes|fireplace|\bzen\b|stingray (spa|cozy|naturescape|stargaze|cityscapes)|scenery|"
+                        r"aquarium|loupe|screen dreams|off the air|\bspa\b|omstars|earthtv"),
+    ("Business & Markets", r"\bmoney\b|black enterprise|bloomberg|market|\bcheddar\b|wine watches"),
+    ("Weather", r"weather"),
+    ("News", r"^NTD\b|merit street|euronews"),
+    ("Sports", r"\bsports?\b|\bwwe\b|\baew\b|\bufc\b|fight|grappling|boxing|golden boy|hoop|homerun|goal tv|"
+               r"surf|x games|xtrem|adrenaline|\bvsin\b|cowboy channel|equus|chukker|barça|magnus midtbo|itsf|"
+               r"dallas cowboys cheer|dcc:"),
+    ("Music", r"music|vevo|\bmtv live|hip ?hop|\bk ?pop|country|blues|vinyl|trace|electric now|live music|"
+              r"allhiphop|perform\b"),
+    ("World TV", r"afroland|nollywood|naija|bollywood|k-?drama|\bk stories|k-content|k-reality|series k|"
+                 r"cj enm|asian|joysauce|filam|diya|omid|pacific island|viki|tvb|mama benz|kung fu|hi-yah|"
+                 r"armenia|ukraine|poland|\bocn\b"),
+    ("Kids & Family", r"\bkids?\b|kiddo|cartoon|moonbug|ryan|like nastya|caylus|candyjar|hi-5|rainbow ruby|"
+                      r"preston|fgteev|unspeakable|tankee|mrbeast|sensical|rapunzel|icarly|dennis the menace|"
+                      r"life with derek|degrassi|heartland|wild at heart|jesse james west|ishowspeed"),
+    ("Shows: Crime & Mystery", r"crime|60 days in|medical examiner|locked up|mysteria|escape tv|criminal|murder|killer|evil|forensic|cold case|first 48|cops|\bpd\b|"
+                               r"jail|police|patrol|trooper|fbi|ncis|csi|detective|mystery|mysteries|"
+                               r"perry mason|matlock|law & order|blue bloods|justice|investigat|witness|"
+                               r"smuggler|i survived|bounty hunter|repo|cheaters|catch|unsolved|dateline|"
+                               r"48 hours|20/20|narcos|chasing criminals|danger vision|caught on tape|"
+                               r"midsomer|murdoch|acorn|mhz|silent witness|nash bridges|21 jump|cults|"
+                               r"scrambled|i \(almost\)|reelz|living with evil|alfred hitchcock"),
+    ("Shows: Horror & Paranormal", r"horror|scream|haunt|ghost|paranormal|fear|monsters|crypt|morbid|"
+                                   r"mórbido|shockwave|midnight pulp|beyond the gates|beyond belief|"
+                                   r"walking dead|z nation|van helsing|scare tactics|dark matter|"
+                                   r"supernatural|fantastic|dungeon|cinevault"),
+    ("Shows: Sci-Fi & Fantasy", r"sci-?fi|star trek|doctor who|x-files|twilight zone|alien|farscape|andromeda|"
+                                r"charmed|space series|mst3k|mystery science|galxy|jupiter|chrono|mercury|"
+                                r"teen wolf|sanctuary|nikita"),
+    ("Shows: Westerns", r"western|frontier|cowboy|gunsmoke|rifleman|lone star|grit xtra|heartland channel"),
+    ("Cars & Motors", r"\bcars?\b|motor|turbo|speed|top gear|garage|drive\b(?! in)|automotion|choppertown|car chase|"
+                      r"test my ride|road renegades|rev and roll|torque|powernation"),
+    ("Food & Home", r"food|unchained tv|cook|chef|kitchen|bak(e|ing)|dine|emeril|craftsy|diy|home|house nation|tiny house|"
+                    r"this old house|handyman|property|reno|antiques|pickers|pawn|storage wars|hoarders|"
+                    r"million dollar listing|homes under"),
+    ("Travel & Outdoors", r"travel|bourdain|pursuit channel|xplore|voyage|explor|adventure|outdoor|hunt|fish|boating|wild tv|backcountry|30a|"
+                          r"heritage tourism|luxury|yachts|bondi|alaska|life below zero|mountain men|"
+                          r"ice road|swamp people|wicked tuna|ax men|survive|alone by|tough jobs|dust\b|"
+                          r"jackson hole|vegas life|vegas tonight"),
+    ("Nature & Animals", r"nature|animal|wild|pets?\b|\bdog|paws|bark tv|dinos|earthday|real wild|love nature|"
+                         r"wildlife|unleashed"),
+    ("Documentary & Science", r"docu|vice\b|real disaster|history|science|space|nasa|ancient aliens|mythbusters|unxplained|"
+                              r"curiosity|ted\b|pbs|national geographic|explainer|why files|true history|"
+                              r"american stories|untold|smithsonian|byu tv|learn|edu|tony robbins"),
+    ("Movies", r"movie|film|cinema|cine\b|\bflix|miramax|hunger games|at the movies|asylum|drive in|"
+               r"icon film|shout! factory|my time|her movies|best (action|thriller|drama)|universal action|"
+               r"all action|action|\bawe\b|grit|comet|charge"),
+    ("Shows: Game Shows & Talk", r"game show|price is right|family feud|deal|wheel|jeopardy|quiz|buzzr|"
+                                 r"supermarket sweep|name game|america says|fool us|wipeout|masked singer|"
+                                 r"got talent|talk|dr\.? phil|drew barrymore|graham norton|johnny carson|"
+                                 r"ed sullivan|judge|court|hot bench|nosey|confess|doctors|paternity|"
+                                 r"hot ones|tmz|young hollywood|shade room|celebrity|tony robbins|"
+                                 r"the loop|love 2 hate|challenge accepted|impossible quiz|baggage"),
+    ("Shows: Classic TV", r"classic|retro|vintage|flashback|happy days|three's company|cheers|frasier|"
+                          r"family ties|married with|leave it to|dick van dyke|addams|stooges|nanny|"
+                          r"highway to heaven|baywatch|90210|dynasty|jag\b|mission impossible|bob ross|"
+                          r"tvs |tv land|antenna|me ?tv|catchy|buzzr|third watch|felicity|dawson|"
+                          r"party of five|wild 'n out|madtv|perry|anger management|are we there yet|"
+                          r"the conners|las vegas\b|nip/tuck|weeds|drop dead diva|jane the virgin|"
+                          r"designated survivor|chicago med|house$|doc martin|mcleod|wildfire|"
+                          r"bold and the beautiful|cw (forever|gold)|the cw"),
+    ("Shows: Reality", r"reality|chaos on cam|grind hard|real housewives|bravo|jersey shore|acapulco shore|catfish|bad girls|"
+                       r"love & hip hop|black ink|braxton|little women|dance moms|bring it|survivor|"
+                       r"big brother|amazing race|top model|project runway|love island|dating|married|"
+                       r"wedding|bride|say yes|love & marriage|four in a bed|come dine|undercover boss|"
+                       r"bar rescue|kitchen nightmares|hell's kitchen|iron chef|top chef|fear factor|"
+                       r"intervention|dog whisperer|duck dynasty|dhar mann|people are awesome|"
+                       r"ridiculousness|unscripted|nothing scripted|strangely addicting|battlebots|"
+                       r"the challenge|hills|growing up|vh1|we ?tv|mtv|celine dept|bounce|"
+                       r"forged in fire|curse of oak island|deal zone|always funny|lol!|tosh"),
+    ("Shows: Comedy", r"comedy|funny|laugh|adult swim|tim and eric|eric andre|black jesus|stand-?up|"
+                      r"retro black laughs|sitcom"),
+    ("Shows: Drama", r"drama|romance|heart|feel good|love\b|generation|stories|series|soap|novel|"
+                     r"hometown|royal|military|lives\b|herSphere|blossom|crime thrillher|thriller|"
+                     r"the walking|edgy|urban|stash|allblk|bet\b|tyler perry|tv one|thegrio|"
+                     r"in the black|tensions|feel|sweet escapes|bbc (drama|home)|filmrise|"
+                     r"amc presents|stories by amc|encore|ion\b|insp|great entertainment|"
+                     r"logo|revry|spark|xumo|samsung|local now|vice|complex|creator|fast tv|"
+                     r"awe|nbc$|the cw$|cc-tv|pixl|clarity|rvtv|tvs|ccx|"),
+]
+NAME_RULES = [(cat, rx(words.strip("|"))) for cat, words in NAME_RULES]
+
+# Checked first for every channel (except cams and local): names that are clear whatever the source group.
+OVERRIDES = [(c, rx(w)) for c, w in [
+    ("Shows: Comedy", r"adult swim|wild 'n out"),
+    ("Shows: Drama", r"^wildfire|designated survivor"),
+    ("Shows: Crime & Mystery", r"court tv|dateline|deadly women|fbi files|law & crime|on the case|sensing murder|"
+                               r"britbox mysteries|^crime 360|trublu crime|in the heat of the night"),
+    ("Shows: Horror & Paranormal", r"paranormal"),
+    ("Shows: Sci-Fi & Fantasy", r"stargate|^xena"),
+    ("Shows: Reality", r"teen mom|ink master|highway thru hell"),
+    ("Movies", r"movie hub|popcorn central|soul flix|universal westerns"),
+    ("Cars & Motors", r"^cars$|carwow|hagerty|^donut$|powernation|turbo|^rev'?n"),
+    ("Sports", r"\bwwe\b|\baew\b|\bufc\b"),
+    ("Music", r"billboard|\bvevo\b"),
+    ("Shows: Reality", r"catfish"),
+    ("Nature & Animals", r"akc tv|pet collective|dog whisperer|love nature|bbc earth|wildearth|wildest|"
+                         r"naturescape|nat geo (wild|animals)|brave wilderness|lucky dog|love pets|rovr pets|"
+                         r"dr\. pol|jack hanna|yorkshire vet|^wild nature|nature moments|inwild"),
+    ("Relax & Ambient", r"zenlife|^placid"),
+    ("Documentary & Science", r"classic arts"),
+    ("World TV", r"tortues"),
+]]
+# In the kids groups, channels that aren't for kids.
+NOT_KIDS = rx(r"fox soul|flowers tv|positiv|\bebs\b|free stuff|red apple|uctv|team liquid|amg tv|nyxt|mcn6|"
+              r"bizaar|olelo|^pbs$")
+
+# Groups whose name already says what's in them.
+DIRECT = {
+    "News": "News", "Business & Markets": "Business & Markets", "Weather": "Weather",
+    "Sports": "Sports", "Movies": "Movies", "Music": "Music", "Kids": "Kids & Family",
+    "Family": "Kids & Family", "Learning": "Kids & Family", "Food & Home": "Food & Home",
+    "Documentary": "Documentary & Science", "Comedy": "Shows: Comedy", "Classic TV": "Shows: Classic TV",
+    "Holiday": "Holiday", "Relax": "Relax & Ambient", "Cars": "Cars & Motors",
+    "Travel & Outdoors": "Travel & Outdoors", "Anime": "Kids & Family",
+}
+# Groups that get sorted by name keywords. Anything not matched lands in the fallback.
+CATCH_ALL = {"Entertainment": "More channels", "TV Shows": "Shows: Drama", "General": "More channels",
+             "30A TV": "Travel & Outdoors", "PBS": "Documentary & Science", "Other": "More channels",
+             "Undefined": "More channels", "Lifestyle": "Food & Home", "Series": "Shows: Drama",
+             "Entertainment & Shows": "Shows: Drama", "Culture": "Documentary & Science",
+             "Science": "Documentary & Science", "Animation": "Kids & Family", "Outdoor": "Travel & Outdoors",
+             "Auto": "Cars & Motors", "Classic": "Shows: Classic TV"}
+
+STATES = {"AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas", "CA": "California",
+    "CO": "Colorado", "CT": "Connecticut", "DE": "Delaware", "DC": "District of Columbia", "FL": "Florida",
+    "GA": "Georgia", "HI": "Hawaii", "ID": "Idaho", "IL": "Illinois", "IN": "Indiana", "IA": "Iowa",
+    "KS": "Kansas", "KY": "Kentucky", "LA": "Louisiana", "ME": "Maine", "MD": "Maryland",
+    "MA": "Massachusetts", "MI": "Michigan", "MN": "Minnesota", "MS": "Mississippi", "MO": "Missouri",
+    "MT": "Montana", "NE": "Nebraska", "NV": "Nevada", "NH": "New Hampshire", "NJ": "New Jersey",
+    "NM": "New Mexico", "NY": "New York", "NC": "North Carolina", "ND": "North Dakota", "OH": "Ohio",
+    "OK": "Oklahoma", "OR": "Oregon", "PA": "Pennsylvania", "RI": "Rhode Island", "SC": "South Carolina",
+    "SD": "South Dakota", "TN": "Tennessee", "TX": "Texas", "UT": "Utah", "VT": "Vermont", "VA": "Virginia",
+    "WA": "Washington", "WV": "West Virginia", "WI": "Wisconsin", "WY": "Wyoming"}
+CITIES = {"los angeles": "CA", "san diego": "CA", "san francisco": "CA", "long beach": "CA",
+    "santa monica": "CA", "buena park": "CA", "fountain valley": "CA", "gilroy": "CA", "whittier": "CA",
+    "santa maria": "CA", "peninsula": "CA", "tampa": "FL", "miami": "FL", "fort myers": "FL",
+    "fort lauderdale": "FL", "fort pierce": "FL", "pompano": "FL", "st. pete": "FL", "st johns": "FL",
+    "st. johns": "FL", "port st lucie": "FL", "fernandina": "FL", "tallahassee": "FL", "martin county": "FL",
+    "hillsborough": "FL", "west palm": "FL", "detroit": "MI", "battle creek": "MI", "monroe": "MI",
+    "philadelphia": "PA", "phl": "PA", "dallas": "TX", "houston": "TX", "central texas": "TX",
+    "washington dc": "DC", "dc.gov": "DC", "district of columbia": "DC", "denver": "CO", "omaha": "NE",
+    "kansas city": "MO", "chicago": "IL", "champaign": "IL", "new orleans": "LA", "phoenix": "AZ",
+    "phx": "AZ", "glendale 11 az": "AZ", "yuma": "AZ", "lake havasu": "AZ", "las vegas": "NV",
+    "albuquerque": "NM", "baltimore": "MD", "delmarva": "DE", "natick": "MA", "bolton": "CT",
+    "connecticut": "CT", "derry": "NH", "hastings-on-hudson": "NY", "white plains": "NY", "olelo": "HI", "kttv": "CA", "kvcr": "CA", "wbtv": "NC",
+    "orange government": "FL", "san louis obispo": "CA", "boston": "MA", "atlanta": "GA", "seattle": "WA"}
+
+CAM_KINDS = [
+    ("Cams: Beaches", r"beach|seaside|shore|coast|pier|key west"),
+    ("Cams: Harbors & Rivers", r"harbor|harbour|port |river|lock \d|bridge|cruise|marine|lighthouse"),
+    ("Cams: Airports", r"airport|airstrip"),
+    ("Cams: Trains", r"train|rail|station|treinstation"),
+    ("Cams: Animals", r"aquarium|zoo|musk ox|eagle|bird|bear|animal"),
+    ("Cams: Volcanoes", r"volcano|kilauea"),
+    ("Cams: Space", r"nasa|space|iss\b"),
+    ("Cams: Ski & Mountains", r"mount |mountain|ski|observatory|jackson hole|ruidoso|alpine"),
+    ("Cams: Parks & Nature", r"park|nature|natuur|garden|wetland|yellowstone|cherry blossom|lake|pond|"
+                             r"cabins"),
+    ("Cams: Traffic", r"traffic|i-\d+|highway"),
+    ("Cams: Weather", r"weather"),
+]
+CAM_KINDS = [(c, rx(w)) for c, w in CAM_KINDS]
+DUTCH = [(r"\btreinstation\b", "train station"), (r"\bnatuur\b", "nature"), (r"\bstraat\b", "street"),
+         (r"noordwest zicht", "northwest view"), (r"zuidwest zicht", "southwest view"), (r"\bvanaf\b", "from"),
+         (r" ?\(Vrijheidsbeeld\)", ""), (r"\bsloop\b", "view"), (r"^cam (\d)\)$", r"Las Vegas cam \1")]
+
+def state_of(name):
+    low = name.lower()
+    for city, st in CITIES.items():
+        if city in low:
+            return STATES[st]
+    m = re.search(r"(?:\s|\()([A-Z]{2})(?:\)|\s*$|\s*\()", name)
+    if m and m.group(1) in STATES:
+        return STATES[m.group(1)]
+    return None
+
+LOCAL_HINT = rx(r"^(ABC|CBS|NBC|FOX|PBS|CW)\s?\d|\b[KW][A-Z]{2,3}(-?(TV|DT|LD|CD))?\b.*\b\d+(\.\d)?\b|"
+                r"olelo|kttv|kvcr|wbtv|council|government|city tv|community|council|county|access|meeting|channel \d+$|gov ?tv|\bctv\b")
+
+def classify(name, group):
+    if group.startswith("Cams: "):
+        if DROP_CAMS.search(name):
+            return None
+        kind = group[6:]
+        if kind in ("USA",) or not any(c == group for c, _ in CAM_KINDS) and kind not in (
+                "Cities & Landmarks", "Construction", "Sports", "Underwater"):
+            for cat, r in CAM_KINDS:
+                if r.search(name):
+                    return cat
+            return "Cams: Cities & Landmarks"
+        return group
+    if group.startswith("Local: "):
+        return group
+    if group == "My channels":
+        return group
+    if DROP.search(name):
+        return None
+    if SPANISH.search(name):
+        return "En Español"
+    if group in ("Local News", "Local & Community") or (group in CATCH_ALL and LOCAL_HINT.search(name)):
+        st = state_of(name)
+        if st:
+            return "Local: " + st
+        if group in ("Local News", "Local & Community"):
+            return "Local: Community TV"
+    for cat, r in OVERRIDES:
+        if r.search(name):
+            return cat
+    if group in ("Kids", "Family", "Learning") and NOT_KIDS.search(name):
+        return "More channels"
+    if group in DIRECT:
+        # A few names are clearer than their source's group (e.g. a holiday movie channel).
+        for cat, r in NAME_RULES[:2]:
+            if r.search(name):
+                return cat
+        return DIRECT[group]
+    for cat, r in NAME_RULES:
+        if r.search(name):
+            return cat
+    return CATCH_ALL.get(group, group)
+
+def main(src, dst):
+    lines = open(src, encoding="utf-8").read().splitlines()
+    out, entries, counts, i = [], [], {}, 0
+    while i < len(lines):
+        line = lines[i]
+        if line.startswith("#EXTINF") and i + 1 < len(lines):
+            url = lines[i + 1]
+            m = re.search(r'group-title="([^"]*)"', line)
+            group = m.group(1) if m else "Other"
+            name = line.rsplit('",', 1)[-1].strip() if '",' in line else line.split(",", 1)[-1].strip()
+            cat = classify(name, group)
+            i += 2
+            if cat is None:
+                continue
+            if cat.startswith("Cams: "):
+                new = name
+                for a, b in DUTCH:
+                    new = re.sub(a, b, new, flags=re.I)
+                if new != name:
+                    line = line[: len(line) - len(name)] + new
+            if m:
+                line = line.replace(m.group(0), 'group-title="%s"' % cat.replace('"', ""), 1)
+            else:
+                line = line.replace("#EXTINF:-1", '#EXTINF:-1 group-title="%s"' % cat, 1)
+            entries.append((cat, line, url))
+            counts[cat] = counts.get(cat, 0) + 1
+        else:
+            if not line.startswith("#EXTINF"):
+                out.append(line)
+            i += 1
+    # Grouped and in A-Z order of category, so sub-groups inside a folder (Beaches, Trains...) list A-Z.
+    for cat, line, url in sorted(entries, key=lambda e: e[0].lower()):
+        out += [line, url]
+    open(dst, "w", encoding="utf-8").write("\n".join(out) + "\n")
+    for k, v in sorted(counts.items(), key=lambda kv: -kv[1]):
+        print("%5d  %s" % (v, k))
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2])

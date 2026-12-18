@@ -13,16 +13,29 @@
     "Business & Markets",
     "News",
     "Weather",
-    "Cams: USA",
-    "Local: Alabama"
+    "Local: Alabama",
+    "Sports",
+    "Movies",
+    "Shows: Classic TV",
+    "Kids & Family",
+    "Documentary & Science",
+    "Nature & Animals",
+    "Food & Home",
+    "Travel & Outdoors",
+    "Cars & Motors",
+    "Music",
+    "Cams: Airports",
+    "Holiday",
+    "Relax & Ambient",
+    "World TV",
+    "En Espa\u00f1ol",
+    "More channels"
   ],
   "hideGroups": [],
   "refreshHours": 12,
   "guideUrl": "https://raw.githubusercontent.com/danhedrick1/free-tv/guide/guide.json",
   "kidsGroups": [
-    "Kids",
-    "Family",
-    "Learning"
+    "Kids & Family"
   ],
   "profiles": [
     {
@@ -43,7 +56,9 @@
     }
   ],
   "teen": {
-    "hideGroups": [],
+    "hideGroups": [
+      "Shows: Horror & Paranormal"
+    ],
     "allowChannels": []
   }
 }
