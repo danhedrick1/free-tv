@@ -411,6 +411,55 @@
     $("search").parentNode.classList.toggle("hidden", isKids());
     show("browse");
     buildCats(true);
+    goHome(true);
+  }
+
+  // Home is the live guide: the category of this profile's last channel, with that channel playing
+  // in the preview. Discover opens the category browser.
+  function goHome(autoplay) {
+    var ok = allowedSet(), last = null;
+    load("recent_" + state.profile.id, []).some(function (u) {
+      if (u.indexOf("youtube:") === 0 || !ok[u]) return false;
+      last = u; return true;
+    });
+    var list = [], title = "";
+    if (last) {
+      state.groupNames.some(function (g) {
+        if (!groupAllowed(g)) return false;
+        var l = (state.groups[g] || []).filter(teenOk);
+        if (l.some(function (ch) { return ch.url === last; })) {
+          list = l; var f = folderFor(g); title = f ? g.slice(f.prefix.length) : g; return true;
+        }
+        return false;
+      });
+    }
+    if (!list.length) { list = urlsToChannels(favs()); title = "Favorites"; }
+    if (!list.length) {
+      state.groupNames.some(function (g) {
+        if (!groupAllowed(g)) return false;
+        list = (state.groups[g] || []).filter(teenOk); title = g; return list.length > 0;
+      });
+    }
+    if (!list.length) return;
+    var idx = 0;
+    list.forEach(function (ch, i) { if (ch.url === last) idx = i; });
+    state.home = true;
+    document.body.classList.add("home");
+    $("search").value = "";
+    state.cats.forEach(function (x) { if (x.el) x.el.classList.remove("active"); });
+    state.cat = { kind: "home", title: title, list: list };
+    state.sub = null;
+    state.guideSel = idx;
+    renderCat();
+    $("grid").parentNode.scrollTop = 0;
+    var rows = document.querySelectorAll(".guide .grow:not(.ghead)");
+    if (rows[idx] && idx > 3) rows[idx].scrollIntoView({ block: "center" });
+    if (autoplay && last && !isPlaying(last)) guidePick(list, idx);
+  }
+  function discover() {
+    state.home = false;
+    document.body.classList.remove("home");
+    buildCats(true);
   }
   function show(id) {
     ["profiles", "browse"].forEach(function (s) { $(s).classList.toggle("hidden", s !== id); });
@@ -456,9 +505,11 @@
     } else if (state.cat) {
       start = cats.filter(function (c) { return c.title === state.cat.title; })[0];
     }
+    if (state.home && !fresh) return renderCat(true);
     openCat(start || cats[0], fresh ? null : state.sub);
   }
   function openCat(c, sub) {
+    if (state.home) { state.home = false; document.body.classList.remove("home"); }
     if (c !== state.cat) state.odShelf = null;
     state.cat = c; state.sub = sub || null;
     state.cats.forEach(function (x) { if (x.el) x.el.classList.toggle("active", x === c); });
@@ -470,6 +521,7 @@
     return urls.map(function (u) { return ok[u]; }).filter(Boolean);
   }
   function channelsFor(c) {
+    if (c.kind === "home") return c.list;
     if (c.kind === "favs") return urlsToChannels(favs());
     if (c.kind === "recent") return urlsToChannels(load("recent_" + state.profile.id, []));
     if (c.kind === "mine") return state.groups["My channels"] || [];
@@ -523,7 +575,7 @@
     // On Demand rows and mixed search results stack their own grids inside this one.
     var stack = (c && c.kind === "od" && !q) || frag.childNodes.length > 0 && !!q;
     grid.classList.toggle("stack", stack);
-    var guideMode = !stack && !!list && list.length > 0 && state.view === "guide";
+    var guideMode = !stack && !!list && list.length > 0 && (state.view === "guide" || (c && c.kind === "home" && !q));
     grid.classList.toggle("guide-mode", guideMode);
     $("viewTiles").classList.toggle("on", !guideMode && state.view !== "guide");
     $("viewGuide").classList.toggle("on", state.view === "guide");
@@ -1024,6 +1076,8 @@
   $("dClose").onclick = closeDetail;
   $("detail").onclick = function (e) { if (e.target === $("detail")) closeDetail(); };
   state.view = load("view", "tiles");
+  $("discoverBtn").onclick = discover;
+  $("homeBtn").onclick = function () { goHome(false); };
   $("viewTiles").onclick = function () { setView("tiles"); };
   $("viewGuide").onclick = function () { setView("guide"); };
   $("closePlayer").onclick = function () { minimize(false); };
