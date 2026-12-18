@@ -9,7 +9,7 @@ jobs:
   merge:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - run: python3 scripts/my_channels.py
       - run: |
           git config user.name "free-tv-bot"
