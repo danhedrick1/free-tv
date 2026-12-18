@@ -7619,6 +7619,12 @@ https://jmp2.uk/stvp-US52000010Y
 https://lds-wonder-samsungau.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Tech & Science",PBS Digital Studios
 https://d1l4qxz5lz9v2h.cloudfront.net/10501/88886029/hls/master.m3u8?ads.xumo_channelId=88886029
+#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Tech & Science",PBS Science
+https://amg02333-pbs-amg02333c13-samsung-au-6858.playouts.now.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Tech & Science",Quantum Makers
+https://jmp2.uk/stvp-GB120000761
+#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Tech & Science",Robot Wars by Mech+
+https://mechtvltd-mechplus-1-gb.samsung.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="https://i.ytimg.com/vi/xyQ4lOZo4A4/hqdefault.jpg" group-title="Tech & Science",Science Channel
 youtube:xyQ4lOZo4A4
 #EXTINF:-1 tvg-id="FairgroundAICreatorTV.us" tvg-logo="https://raw.githubusercontent.com/RoqueDJ/iptv-svg/main/1792454211883.png" group-title="Tech & Science",Fairground AI Creator TV
