@@ -74,7 +74,7 @@ NAME_RULES = [
                           r"jackson hole|vegas life|vegas tonight"),
     ("Nature & Animals", r"nature|animal|wild|pets?\b|\bdog|paws|bark tv|dinos|earthday|real wild|love nature|"
                          r"wildlife|unleashed"),
-    ("Documentary & Science", r"docu|vice\b|real disaster|history|science|space|nasa|ancient aliens|mythbusters|unxplained|"
+    ("Documentary & History", r"docu|vice\b|real disaster|history|science|space|nasa|ancient aliens|mythbusters|unxplained|"
                               r"curiosity|ted\b|pbs|national geographic|explainer|why files|true history|"
                               r"american stories|untold|smithsonian|byu tv|learn|edu|tony robbins"),
     ("Movies", r"movie|film|cinema|cine\b|\bflix|miramax|hunger games|at the movies|asylum|drive in|"
@@ -119,6 +119,9 @@ NAME_RULES = [(cat, rx(words.strip("|"))) for cat, words in NAME_RULES]
 OVERRIDES = [(c, rx(w)) for c, w in [
     ("Shows: Comedy", r"adult swim|wild 'n out"),
     ("Shows: Drama", r"^wildfire|designated survivor"),
+    ("Tech & Science", r"(?<!fin)tech(?!no)|\bAI\b|computer|robot wars|esports|innovation|science(?! theater)|startalk|"
+                       r"mark rober|mythbusters|modern marvels|nasa|popular science|^ted$|smithsonian|"
+                       r"digital studios|magellantv now|inwonder|^wonder$|how to$"),
     ("Shows: Crime & Mystery", r"court tv|dateline|deadly women|fbi files|law & crime|on the case|sensing murder|"
                                r"britbox mysteries|^crime 360|trublu crime|in the heat of the night"),
     ("Shows: Horror & Paranormal", r"paranormal"),
@@ -133,7 +136,7 @@ OVERRIDES = [(c, rx(w)) for c, w in [
                          r"naturescape|nat geo (wild|animals)|brave wilderness|lucky dog|love pets|rovr pets|"
                          r"dr\. pol|jack hanna|yorkshire vet|^wild nature|nature moments|inwild"),
     ("Relax & Ambient", r"zenlife|^placid"),
-    ("Documentary & Science", r"classic arts"),
+    ("Documentary & History", r"classic arts"),
     ("World TV", r"tortues"),
 ]]
 # In the kids groups, channels that aren't for kids.
@@ -145,16 +148,16 @@ DIRECT = {
     "News": "News", "Business & Markets": "Business & Markets", "Weather": "Weather",
     "Sports": "Sports", "Movies": "Movies", "Music": "Music", "Kids": "Kids & Family",
     "Family": "Kids & Family", "Learning": "Kids & Family", "Food & Home": "Food & Home",
-    "Documentary": "Documentary & Science", "Comedy": "Shows: Comedy", "Classic TV": "Shows: Classic TV",
+    "Documentary": "Documentary & History", "Documentary & Science": "Documentary & History", "Comedy": "Shows: Comedy", "Classic TV": "Shows: Classic TV",
     "Holiday": "Holiday", "Relax": "Relax & Ambient", "Cars": "Cars & Motors",
     "Travel & Outdoors": "Travel & Outdoors", "Anime": "Kids & Family",
 }
 # Groups that get sorted by name keywords. Anything not matched lands in the fallback.
 CATCH_ALL = {"Entertainment": "More channels", "TV Shows": "Shows: Drama", "General": "More channels",
-             "30A TV": "Travel & Outdoors", "PBS": "Documentary & Science", "Other": "More channels",
+             "30A TV": "Travel & Outdoors", "PBS": "Documentary & History", "Other": "More channels",
              "Undefined": "More channels", "Lifestyle": "Food & Home", "Series": "Shows: Drama",
-             "Entertainment & Shows": "Shows: Drama", "Culture": "Documentary & Science",
-             "Science": "Documentary & Science", "Animation": "Kids & Family", "Outdoor": "Travel & Outdoors",
+             "Entertainment & Shows": "Shows: Drama", "Culture": "Documentary & History",
+             "Science": "Documentary & History", "Animation": "Kids & Family", "Outdoor": "Travel & Outdoors",
              "Auto": "Cars & Motors", "Classic": "Shows: Classic TV"}
 
 STATES = {"AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas", "CA": "California",
