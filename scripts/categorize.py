@@ -17,7 +17,7 @@ import re, sys
 def rx(words):
     return re.compile(r"(?:" + words + r")", re.I)
 
-DROP = rx(r"\bQVC|\bHSN\b|shop ?lc|jewelry|\bTBN\b|christian|his glory|world harvest|end times|his word|"
+DROP = rx(r"en fran[cç]ais|bob l.[ée]ponge|noovo|\bQVC|\bHSN\b|shop ?lc|jewelry|\bTBN\b|christian|his glory|world harvest|end times|his word|"
           r"\bdove tv|blessing|gospel|\bchurch|faith (tv|channel|network)|\bSGTN\b|^TCT$|vida cristiana")
 # Street cams of hard-hit neighborhoods: not something to put on a family TV.
 DROP_CAMS = rx(r"skid row|kensington")

@@ -5,7 +5,7 @@ on:
   workflow_dispatch: {}
   push:
     branches: [main]
-    paths: ["scripts/build.py", "scripts/merge.py", "scripts/filters.py", "scripts/famelack.py", "scripts/check.py", "scripts/hide_dead.py", "scripts/categorize.py", "sources/**", ".github/workflows/update.yml"]
+    paths: ["scripts/build.py", "scripts/merge.py", "scripts/filters.py", "scripts/famelack.py", "scripts/check.py", "scripts/hide_dead.py", "scripts/categorize.py", "scripts/region.py", "scripts/dedupe.py", "sources/**", ".github/workflows/update.yml"]
 permissions:
   contents: write
 jobs:
@@ -25,6 +25,13 @@ jobs:
           B=https://raw.githubusercontent.com/BuddyChewChew/app-m3u-generator/main/playlists
           for f in plutotv_us samsungtvplus_us roku_all tubi_all; do curl -sSfL -o fast/$f.m3u $B/$f.m3u || true; done
           curl -sSfL -o fast/freetv.m3u https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8 || true
+          # More official free (FAST) services: Xumo, LG Channels and Vizio WatchFree (US lineups).
+          for f in xumo lg vizio; do curl -sSfL -o fast/aps_$f.m3u https://www.apsattv.com/$f.m3u || true; done
+          # Samsung TV Plus and Pluto TV in the UK and Canada: extra English channels; ones that
+          # don't play from the US are dropped by the daily check.
+          for f in samsungtvplus_all plutotv_all; do
+            curl -sSfL -o fast/$f.m3u $B/$f.m3u && python scripts/region.py fast/$f.m3u fast/${f%_all}_ukca.m3u "United Kingdom,Canada" || true
+          done
           # famelack-data (MIT): US TV, YouTube-only TV and live webcams
           git clone -q --depth 1 https://github.com/famelack/famelack-data famelack && python scripts/famelack.py famelack fast sources/youtube_official.txt || true
       - name: Build list
@@ -35,6 +42,9 @@ jobs:
             f=${s%%:*}; [ -s fast/$f.m3u ] && args="$args fast/$f.m3u:${s#*:}"
           done
           [ -s fast/freetv.m3u ] && args="$args fast/freetv.m3u:FreeTV:US"
+          for s in aps_xumo:Xumo aps_lg:LG aps_vizio:Vizio samsungtvplus_ukca:SamsungUKCA plutotv_ukca:PlutoUKCA; do
+            f=${s%%:*}; [ -s fast/$f.m3u ] && args="$args fast/$f.m3u:${s#*:}"
+          done
           for s in famelack_tv:Famelack:FL famelack_tv_yt:FamelackYT:YT famelack_cams:FamelackCams:YT; do
             f=${s%%:*}; [ -s fast/$f.m3u ] && args="$args fast/$f.m3u:${s#*:}"
           done
@@ -54,6 +64,8 @@ jobs:
           if [ $((live * 10)) -ge $((total * 7)) ]; then
             python scripts/hide_dead.py new.m3u report.json check-state.json shown.m3u && mv shown.m3u new.m3u
           fi
+          # One copy of each channel in the list people see (all-channels.m3u keeps the backups).
+          python scripts/dedupe.py new.m3u deduped.m3u && mv deduped.m3u new.m3u
           # Only replace the list if the build looks healthy.
           n=$(grep -c '^#EXTINF' new.m3u)
           [ "$n" -gt 500 ] && mv new.m3u channels.m3u
