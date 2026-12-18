@@ -6,6 +6,10 @@ on:
   push:
     branches: [main]
     paths: ["scripts/build.py", "scripts/merge.py", "scripts/filters.py", "scripts/famelack.py", "scripts/check.py", "scripts/hide_dead.py", "scripts/categorize.py", "scripts/region.py", "scripts/dedupe.py", "sources/**", ".github/workflows/update.yml"]
+# Only one refresh at a time: a newer run replaces one still going.
+concurrency:
+  group: refresh-channels
+  cancel-in-progress: true
 permissions:
   contents: write
 jobs:
@@ -76,4 +80,4 @@ jobs:
           git add channels.m3u all-channels.m3u
           [ -f check-state.json ] && git add check-state.json
           git diff --cached --quiet || git commit -m "Daily channel refresh"
-          git pull --rebase -q && git push
+          git pull --rebase -X theirs -q && git push
