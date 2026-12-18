@@ -5,7 +5,7 @@ on:
   workflow_dispatch: {}
   push:
     branches: [main]
-    paths: ["scripts/build.py", "scripts/merge.py", "scripts/filters.py", "scripts/famelack.py", "scripts/check.py", "scripts/hide_dead.py", "scripts/categorize.py", "scripts/region.py", "scripts/dedupe.py", "sources/**", ".github/workflows/update.yml"]
+    paths: ["scripts/build.py", "scripts/merge.py", "scripts/filters.py", "scripts/famelack.py", "scripts/check.py", "scripts/hide_dead.py", "scripts/categorize.py", "scripts/region.py", "scripts/dedupe.py", "scripts/logos.py", "sources/**", ".github/workflows/update.yml"]
 # Only one refresh at a time: a newer run replaces one still going.
 concurrency:
   group: refresh-channels
@@ -59,6 +59,10 @@ jobs:
           IPTV_API=dl python scripts/merge.py base.m3u new.m3u $args
           # Sort every channel into the app's categories (scripts/categorize.py has the rules).
           python scripts/categorize.py new.m3u sorted.m3u && mv sorted.m3u new.m3u
+          # Station and channel logos from tv-logo/tv-logos (only fills gaps; skipped if GitHub doesn't answer).
+          if curl -sSfL -H "Authorization: Bearer ${{ github.token }}" -o logo-tree.json https://api.github.com/repos/tv-logo/tv-logos/git/trees/main?recursive=1; then
+            python scripts/logos.py new.m3u logos.m3u logo-tree.json && mv logos.m3u new.m3u || true
+          fi
           # Keep the full list in all-channels.m3u. Hide a channel only after 2 failed checks in a row;
           # it reappears as soon as it plays again. Skip hiding if something looks broken (<70% live).
           cp new.m3u all-channels.m3u
