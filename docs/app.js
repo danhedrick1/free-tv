@@ -14,6 +14,14 @@
   var TEEN_HIDE = "horror|terror|scream|fright|slasher|gore|zombie|haunt|paranormal|true crime|crime|murder|killer|homicide|forensic|cops|jail|prison|gangland|mafia|evil|thriller|adult swim|uncensored|after dark|cheaters|playboy|stoner|cannabis|\\bvice\\b|shudder|morbido|mórbido";
   var TEEN_ALLOW = "murder,? she wrote|diagnosis murder|ghost whisperer|midsomer";
   var START_TIMEOUT = 25000;
+  // Pluto TV, Samsung TV Plus and Roku links (jmp2.uk) won't hand their playlists to other websites.
+  // Our small helper on Vercel (repo folder proxy/) passes just those playlists along; video still loads directly.
+  var HELPER_URL = "https://hedricktv-helper.vercel.app/api/hls";
+  function viaHelper(url) {
+    var host = "";
+    try { host = new URL(url).hostname; } catch (e) { return url; }
+    return /^jmp2\.uk$|(^|\.)pluto\.tv$/.test(host) ? HELPER_URL + "?u=" + encodeURIComponent(url) : url;
+  }
   var BAD_DAYS = 3;
 
   var $ = function (id) { return document.getElementById(id); };
@@ -910,14 +918,14 @@
         if (data.type === Hls.ErrorTypes.MEDIA_ERROR && !recovered) { recovered = true; hls.recoverMediaError(); return; }
         // Blocked by the stream's server (CORS) or gone. Some browsers can still play it on their own.
         hls.destroy(); state.hls = null;
-        if (video.canPlayType("application/vnd.apple.mpegurl")) return playNative(url, ch);
+        if (video.canPlayType("application/vnd.apple.mpegurl")) return playNative(viaHelper(url), ch);
         clearTimeout(state.startTimer);
         markBad(ch.url, true);
         fail(what() + " won't play in a web browser", data.type === Hls.ErrorTypes.NETWORK_ERROR
           ? "The channel's owner only allows it in their own apps, or it's down right now. It may still work on the Roku."
           : "Its video format isn't supported here. It may still work on the Roku.", true);
       });
-      hls.loadSource(url);
+      hls.loadSource(viaHelper(url));
       hls.attachMedia(video);
       hls.on(Hls.Events.MANIFEST_PARSED, function () { tryPlay(); });
     } else {
