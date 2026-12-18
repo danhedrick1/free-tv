@@ -31,10 +31,6 @@ https://videoelephant-limited-blackenterprisestreamingnetwork-1-us.ohlscdn.wurl.
 https://a-cdn.klowdtv.com/live3/blackenterprise_720p/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Business & Markets",My Money
 https://d3bqd6nz14unwy.cloudfront.net/scheduler/scheduleMaster/468.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Business & Markets",Bloomberg Originals (JP) alt
-https://bloomberg-quicktake-1-jp.lg.wurl.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Business & Markets",Bloomberg TV 4K
-https://bloomberg-bloombergtv-9-ca.lg.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Business & Markets",Supermarket Sweep Geo
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00145-fremantlemedian-supermarketsweep-lgca/playlist.m3u8
 #EXTINF:-1 tvg-id="WineWatchesWhiskey.us" tvg-logo="https://i.imgur.com/MN89dfS.png" group-title="Business & Markets",Wine Watches & Whiskey
@@ -3125,8 +3121,6 @@ https://dbrb49pjoymg4.cloudfront.net/10001/99951486/hls/playlist.m3u8?ads.xumo_c
 https://amg00136-wbd-amg00136c57-vizio-us-8927.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="XUMO_99951207" tvg-logo="https://image.xumo.com/v1/channels/channel/99951207/300x300.webp?type=color_onBlack" group-title="Cars & Motors",Fifth Gear
 https://dbrb49pjoymg4.cloudfront.net/10001/99951207/hls/master.m3u8?includeAssetTags=true&ads.xumo_channelId=99951207&ads._fw_ifa_type=[IFA_TYPE]&ads._fw_did=[IFA]&ads.amznappId=[AMZN_APP_ID]&ads.lat=[LAT]&ads.lon=[LON]&ads.os=[OS]&ads.osv=[OS_VERSION]&ads.asnw=&ads.caid=All3MediaFifthGear&ads.csid=xumo_[PLATFORM]_All3MediaFifthGear_ssai&ads._fw_is_lat=[IS_LAT]&ads._fw_us_privacy=[CCPA_Value]&ads._fw_coppa=0&ads.genre=[CONTENT_IMDB_GENRE]&ads._fw_content_category=[IAB_content_category]&ads._fw_content_language=[content_language]&ads._fw_content_genre=[content_genre]&ads._fw_content_rating=[content_rating]&ads.xumo_contentId=3867&ads.xumo_contentName=All3MediaFifthGear&ads.xumo_providerId=3867&ads.xumo_providerName=All3MediaFifthGear&ads._fw_deviceMake=[device_make]&ads._fw_device_model=[device_model]&ads.channelId=99951207&ads.xumo_platform=[PLATFORM]&ads.site_id=[publica_site_id]&ads.appName=xumo&ads.appVersion=[APP_VERSION]&ads._fw_app_bundle=[app_bundle]&ads._fw_app_store_url=[app_store_url]
-#EXTINF:-1 tvg-id="XUMO_99991325" tvg-logo="https://image.xumo.com/v1/channels/channel/99991325/300x300.webp?type=color_onBlack" group-title="Cars & Motors",Motorvision
-https://dbrb49pjoymg4.cloudfront.net/10001/99991325/hls/mv.m3u8?includeAssetTags=true&ads.xumo_channelId=99991325&ads._fw_ifa_type=[IFA_TYPE]&ads._fw_did=[IFA]&ads.amznappId=[AMZN_APP_ID]&ads.lat=[LAT]&ads.lon=[LON]&ads.os=[OS]&ads.osv=[OS_VERSION]&ads.asnw=&ads.caid=Motorvision&ads.csid=xumo_[PLATFORM]_Motorvision_ssai&ads._fw_is_lat=[IS_LAT]&ads._fw_us_privacy=[CCPA_Value]&ads._fw_coppa=0&ads.genre=[CONTENT_IMDB_GENRE]&ads._fw_content_category=[IAB_content_category]&ads._fw_content_language=[content_language]&ads._fw_content_genre=[content_genre]&ads._fw_content_rating=[content_rating]&ads.xumo_contentId=266&ads.xumo_contentName=Motorvision&ads.xumo_providerId=266&ads.xumo_providerName=Motorvision&ads._fw_deviceMake=[device_make]&ads._fw_device_model=[device_model]&ads.channelId=99991325&ads.xumo_platform=[PLATFORM]&ads.site_id=[publica_site_id]&ads.appName=xumo&ads.appVersion=[APP_VERSION]&ads._fw_app_bundle=[app_bundle]&ads._fw_app_store_url=[app_store_url]
 #EXTINF:-1 tvg-id="PlutoTVCars.us" tvg-logo="https://images.pluto.tv/channels/69c592dff0f1a7d732dc6e36/colorLogoPNG_1774557827331.png" group-title="Cars & Motors",Pluto TV Cars
 https://jmp2.uk/plu-5812b3a4249444e05d09cc46.m3u8
 #EXTINF:-1 tvg-id="PowerNationTV.us" tvg-logo="https://i.imgur.com/jguTO8E.png" group-title="Cars & Motors",PowerNation TV
@@ -3183,8 +3177,6 @@ https://dbrb49pjoymg4.cloudfront.net/10001/99951345/hls/8-9-4433.m3u8?ads.xumo_c
 https://bamca-crimetime-lg.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="DangerTV.us" tvg-logo="https://i.imgur.com/4aTk45R.png" group-title="Documentary & History",Danger TV
 https://wurldangertv.global.transmit.live/hls/6862ae41cebca70ae8b8c068/v1/dangertv/vizio_us/latest/main/hls/playlist.m3u8
-#EXTINF:-1 tvg-id="XUMO_99951458" tvg-logo="https://image.xumo.com/v1/channels/channel/99951458/300x300.webp?type=color_onBlack" group-title="Documentary & History",Declassified
-https://dbrb49pjoymg4.cloudfront.net/10001/99951458/hls/playlist.m3u8?ads.xumo_channelId=99951458&ads._fw_ifa_type=[IFA_TYPE]&ads._fw_did=[IFA]&ads.amznappId=[AMZN_APP_ID]&ads.lat=[LAT]&ads.lon=[LON]&ads.os=[OS]&ads.osv=[OS_VERSION]&ads.asnw=&ads.caid=BlueAntMediaDeclassified&ads.csid=xumo_[PLATFORM]_BlueAntMediaDeclassified_ssai&ads._fw_is_lat=[IS_LAT]&ads._fw_us_privacy=[CCPA_Value]&ads._fw_coppa=0&ads.genre=[CONTENT_IMDB_GENRE]&ads._fw_content_category=[IAB_content_category]&ads._fw_content_language=[content_language]&ads._fw_content_genre=[content_genre]&ads._fw_content_rating=[content_rating]&ads.xumo_contentId=4280&ads.xumo_contentName=BlueAntMediaDeclassified&ads.xumo_providerId=4280&ads.xumo_providerName=BlueAntMediaDeclassified&ads._fw_deviceMake=[device_make]&ads._fw_device_model=[device_model]&ads.channelId=99951458&ads.xumo_platform=[PLATFORM]&ads.site_id=[publica_site_id]&ads.appName=xumo&ads.appVersion=[APP_VERSION]&ads._fw_app_bundle=[app_bundle]&ads._fw_app_store_url=[app_store_url]
 #EXTINF:-1 tvg-id="DocumentaryPlus.us" tvg-logo="https://i.imgur.com/x57klfS.png" group-title="Documentary & History",Documentary+
 https://d1kx9y4yhe8h6h.cloudfront.net/playlist.m3u8
 #EXTINF:-1 tvg-id="Getfactual.us" tvg-logo="https://i.imgur.com/4oVcjLd.png" group-title="Documentary & History",Get.factual
@@ -3269,16 +3261,10 @@ https://wingspan-airandspace-1-fi.lg.wurl.tv/playlist.m3u8
 https://autentic-autentichistory-1-au.lg.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="BYUTV.us" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/BYU_tv.jpg/960px-BYU_tv.jpg" group-title="Documentary & History",BYU TV
 https://amg02604-byutv-amg02604c2-firetv-us-4981.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Documentary & History",Docu Plus C7
-https://amg02040-lguplus-amg02040c7-tcl-us-5113.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Documentary & History",Docu Plus C9
-https://amg02040-lguplus-amg02040c9-tcl-us-6425.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Documentary & History",History Hit (FI)
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00426-littledotstudio-historyhit-lgfi/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Documentary & History",History Hit Channel Geo
 https://amg00426-lds-amg00426c5-lg-au-2370.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Documentary & History",History Time
-https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00090-blueantllc-historytime-lgca/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Documentary & History",Humanity Documentaries (FR) Geo
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/alchimieA-humanity-doc-fr-lg/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Documentary & History",PBS History (GB) Geo
@@ -3317,8 +3303,6 @@ https://jmp2.uk/rok-f668a99498363fe999f54cb097ae4163.m3u8
 https://jmp2.uk/rok-c7fa77b283b35873aa6f08cf73d75b5f.m3u8
 #EXTINF:-1 tvg-id="Investiga.us" tvg-logo="https://images.pluto.tv/channels/5cf96b8f4f1ca3f0629f4bf1/colorLogoPNG.png" group-title="En Español",Investiga
 https://jmp2.uk/plu-5cf96b8f4f1ca3f0629f4bf1.m3u8
-#EXTINF:-1 tvg-id="XUMO_99951285" tvg-logo="https://image.xumo.com/v1/channels/channel/99951285/300x300.webp?type=color_onBlack" group-title="En Español",Investigation
-https://dbrb49pjoymg4.cloudfront.net/10001/99951285/hls/master.m3u8?ads.xumo_channelId=99951285&ads._fw_ifa_type=[IFA_TYPE]&ads._fw_did=[IFA]&ads.amznappId=[AMZN_APP_ID]&ads.lat=[LAT]&ads.lon=[LON]&ads.os=[OS]&ads.osv=[OS_VERSION]&ads.asnw=&ads.caid=VIZIOInvestigation&ads.csid=xumo_[PLATFORM]_VIZIOInvestigation_ssai&ads._fw_is_lat=[IS_LAT]&ads._fw_us_privacy=[CCPA_Value]&ads._fw_coppa=0&ads.genre=Drama,Crime,GD,Entertainment,GV,SM&ads._fw_content_category=[IAB_content_category]&ads._fw_content_language=[content_language]&ads._fw_content_genre=Drama,Crime,GD,Entertainment,GV,SM&ads._fw_content_rating=[content_rating]&ads.xumo_contentId=3999&ads.xumo_contentName=VIZIOInvestigation&ads.xumo_providerId=3999&ads.xumo_providerName=VIZIOInvestigation&ads._fw_deviceMake=[device_make]&ads._fw_device_model=[device_model]&ads.channelId=99951285&ads.xumo_platform=[PLATFORM]&ads.site_id=[publica_site_id]&ads.appName=xumo&ads.appVersion=[APP_VERSION]&ads._fw_app_bundle=[app_bundle]&ads._fw_app_store_url=[app_store_url]
 #EXTINF:-1 tvg-id="b1c18b035b9f77a0cfeb169a61a8cc82" tvg-logo="https://images.sr.roku.com/idType/roku-trc/context/trc/id/b1c18b035b9f77a0cfeb169a61a8cc82/https%3A%2F%2Fimage.roku.com%2Fbh-uploads%2Fproduction%2FinfoHUDLogo%2F1787718509537_LosasesinatosdeMidsomer_HUDlogo_centered_260x147.png" group-title="En Español",Los asesinatos de Midsomer
 https://jmp2.uk/rok-b1c18b035b9f77a0cfeb169a61a8cc82.m3u8
 #EXTINF:-1 tvg-id="b55fbe1ff60e55a688fdaa35dd790083" tvg-logo="https://images.sr.roku.com/idType/roku-trc/context/trc/id/b55fbe1ff60e55a688fdaa35dd790083/https%3A%2F%2Fimage.roku.com%2Fbh-uploads%2Fproduction%2FinfoHUDLogo%2F1694639520137_1662507545593_RC_Novelisima_HUD_logo_260x147.png" group-title="En Español",Novelísima
@@ -3339,8 +3323,6 @@ https://jmp2.uk/rok-23cf98a043e9d1336c958e6b707f81dc.m3u8
 https://jmp2.uk/plu-66fedd65d7de140008dccd66.m3u8
 #EXTINF:-1 tvg-id="2bc36154da3310eaa692d0ea141ef8e0" tvg-logo="https://images.sr.roku.com/idType/roku-trc/context/trc/id/2bc36154da3310eaa692d0ea141ef8e0/https%3A%2F%2Fimage.roku.com%2Fbh-uploads%2Fproduction%2FinfoHUDLogo%2F1746832685543_PitufoTV_HUD_260x147_efefef_logo.png" group-title="En Español",Pitufo TV
 https://jmp2.uk/rok-2bc36154da3310eaa692d0ea141ef8e0.m3u8
-#EXTINF:-1 tvg-id="TastemadeenEspanol.us" tvg-logo="https://i.imgur.com/8s6aRwv.png" group-title="En Español",Tastemade En Espanol
-https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00047-tastemade-tastemadeenespanol-lgus/playlist.m3u8
 #EXTINF:-1 tvg-id="842a871b7e9a7817c72209b689e43254" tvg-logo="https://images.sr.roku.com/idType/roku-trc/context/trc/id/842a871b7e9a7817c72209b689e43254/https%3A%2F%2Fimage.roku.com%2Fbh-uploads%2Fproduction%2FinfoHUDLogo%2F1780011054969_FreeTVHitsInfo-HUD_260x147.png" group-title="En Español",FreeTV Hits
 https://jmp2.uk/rok-842a871b7e9a7817c72209b689e43254.m3u8
 #EXTINF:-1 tvg-id="MTVFlowLatino.us" tvg-logo="https://images.pluto.tv/channels/62b218fc511d4b00070ddc0c/colorLogoPNG.png" group-title="En Español",MTV Flow Latino
@@ -3417,26 +3399,6 @@ https://jmp2.uk/rok-c51c18ade0bd5b68b5e9bfa83410e372.m3u8
 https://jmp2.uk/rok-7b5699f58b2b54be9da4d23fe354fb59.m3u8
 #EXTINF:-1 tvg-id="6c1c4deca59efc32a30d32244eafffac" tvg-logo="https://images.sr.roku.com/idType/roku-trc/context/trc/id/6c1c4deca59efc32a30d32244eafffac/https%3A%2F%2Fimage.roku.com%2Fbh-uploads%2Fproduction%2FinfoHUDLogo%2F1790373300922_ZI_monochromatic_HUD-260x147.png" group-title="En Español",Zona Investigación
 https://jmp2.uk/rok-6c1c4deca59efc32a30d32244eafffac.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="En Español",AMC Espanol
-https://amc-amcespanol-1-us.lg.wurl.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="En Español",Canal Anime Onegai 1 (ES)
-https://stream.ads.ottera.tv/playlist.m3u8?network_id=10935
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="En Español",Canal Anime Onegai 1 Portuguese (BR)
-https://stream.ads.ottera.tv/playlist.m3u8?network_id=11777
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="En Español",Canal Anime Onegai 2 Portuguese (BR)
-https://stream.ads.ottera.tv/playlist.m3u8?network_id=11776
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="En Español",Canal Anime Onegai 3 Portuguese (BR)
-https://stream.ads.ottera.tv/playlist.m3u8?network_id=11775
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="En Español",Canal Anime Onegai 4 Portuguese (BR)
-https://stream.ads.ottera.tv/playlist.m3u8?network_id=11774
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="En Español",Canal Anime Onegai 5 (ES)
-https://stream.ads.ottera.tv/playlist.m3u8?network_id=10931
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="En Español",Canal Anime Onegai 5 Portuguese (BR)
-https://stream.ads.ottera.tv/playlist.m3u8?network_id=11773
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="En Español",Canal Anime Onegai Sport Portuguese (ES)
-https://stream.ads.ottera.tv/playlist.m3u8?network_id=10932
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="En Español",Canal Rural (BR)
-https://brn-crbr-lg-channels-br.otteravision.com/brn/crbr/crbr.m3u8
 #EXTINF:-1 tvg-id="CrimenesImperfectos.us" tvg-logo="https://i.imgur.com/kzUrWR5.png" group-title="En Español",Crimenes Imperfectos
 https://jmp2.uk/plu-5e94cd036cc69d0007e8a1ba.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="En Español",Electric Now En Espanol Geo
@@ -3555,8 +3517,6 @@ https://jmp2.uk/stvp-US3900006GL
 https://jmp2.uk/stvp-US4500010B0
 #EXTINF:-1 tvg-id="US2000017HT" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/US2000017HT_20260407T042323SQUARE.png" group-title="Food & Home",Epic Gardening TV
 https://jmp2.uk/stvp-US2000017HT
-#EXTINF:-1 tvg-id="XUMO_99991280" tvg-logo="https://image.xumo.com/v1/channels/channel/99991280/300x300.webp?type=color_onBlack" group-title="Food & Home",eScapes
-https://dbrb49pjoymg4.cloudfront.net/10001/99991280/hls/playlist.m3u8?ads.xumo_channelId=99991280&ads.xumo_streamId=99991280&ads.channelId=99991280&ads.channelName=eScapes_us&ads.caid=eScapes&ads.csid=xumo_[PLATFORM]_eScapes_ssai&ads._fw_coppa=0&ads.xumo_contentId=209&ads.xumo_contentName=eScapes&ads.xumo_providerId=209&ads.xumo_providerName=eScapes&ads._fw_ifa_type=[IFA_TYPE]&ads._fw_did=[IFA]&ads.amznappId=[AMZN_APP_ID]&ads.lat=[LAT]&ads.lon=[LON]&ads.os=[OS]&ads.osv=[OS_VERSION]&ads._fw_is_lat=[IS_LAT]&ads._fw_us_privacy=[CCPA_Value]&ads.genre=[CONTENT_IMDB_GENRE]&ads._fw_content_category=[IAB_content_category]&ads._fw_content_language=[content_language]&ads._fw_content_genre=[content_genre]&ads._fw_content_rating=[content_rating]&ads._fw_deviceMake=[device_make]&ads._fw_device_model=[device_model]&ads.xumo_platform=[PLATFORM]&ads.site_id=[publica_site_id]&ads.appVersion=[APP_VERSION]&ads._fw_app_bundle=[app_bundle]&ads._fw_app_store_url=[app_store_url]&ads.appName=XumoPlay
 #EXTINF:-1 tvg-id="FashionFinds.us" tvg-logo="https://i.imgur.com/GvDRZgq.png" group-title="Food & Home",Fashion Finds
 https://qvc-amd-live.akamaized.net/hls/live/2034113/lsqvc5us/master.m3u8
 #EXTINF:-1 tvg-id="USBD4200008RS" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/USBD4200008RS_20260117T020353SQUARE.png" group-title="Food & Home",Flipping Nation
@@ -3569,8 +3529,6 @@ https://amg00136-wbd-amg00136c78-vizio-us-9381.playouts.now.amagi.tv/playlist.m3
 https://amg00136-wbd-amg00136c80-vizio-us-9384.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Food & Home",Food Network: Home Cooking
 https://amg00136-wbd-amg00136c79-vizio-us-9382.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="XUMO_99951284" tvg-logo="https://image.xumo.com/v1/channels/channel/99951284/300x300.webp?type=color_onBlack" group-title="Food & Home",Fork & Flight
-https://dbrb49pjoymg4.cloudfront.net/10001/99951284/hls/master.m3u8?ads.xumo_channelId=99951284&ads._fw_ifa_type=[IFA_TYPE]&ads._fw_did=[IFA]&ads.amznappId=[AMZN_APP_ID]&ads.lat=[LAT]&ads.lon=[LON]&ads.os=[OS]&ads.osv=[OS_VERSION]&ads.asnw=&ads.caid=VIZIOForkFlight&ads.csid=xumo_[PLATFORM]_VIZIOForkFlight_ssai&ads._fw_is_lat=[IS_LAT]&ads._fw_us_privacy=[CCPA_Value]&ads._fw_coppa=0&ads.genre=[CONTENT_IMDB_GENRE]&ads._fw_content_category=[IAB_content_category]&ads._fw_content_language=[content_language]&ads._fw_content_genre=[content_genre]&ads._fw_content_rating=[content_rating]&ads.xumo_contentId=3998&ads.xumo_contentName=VIZIOForkFlight&ads.xumo_providerId=3998&ads.xumo_providerName=VIZIOForkFlight&ads._fw_deviceMake=[device_make]&ads._fw_device_model=[device_model]&ads.channelId=99951284&ads.xumo_platform=[PLATFORM]&ads.site_id=[publica_site_id]&ads.appName=xumo&ads.appVersion=[APP_VERSION]&ads._fw_app_bundle=[app_bundle]&ads._fw_app_store_url=[app_store_url]
 #EXTINF:-1 tvg-id="" tvg-logo="https://i.ytimg.com/vi/KY0gAuv8qgo/hqdefault.jpg" group-title="Food & Home",Friends of Felines Rescue Center
 youtube:KY0gAuv8qgo
 #EXTINF:-1 tvg-id="XUMO_99951212" tvg-logo="https://image.xumo.com/v1/channels/channel/99951212/300x300.webp?type=color_onBlack" group-title="Food & Home",Gardening with Monty Don
@@ -3657,8 +3615,6 @@ https://amg00047-tastemade-amg00047c3-cineverse-us-1360.playouts.now.amagi.tv/pl
 https://dbrb49pjoymg4.cloudfront.net/10001/9995118/hls/playlist.m3u8?ads.xumo_channelId=9995118&ads._fw_ifa_type=[IFA_TYPE]&ads._fw_did=[IFA]&ads.amznappId=[AMZN_APP_ID]&ads.lat=[LAT]&ads.lon=[LON]&ads.os=[OS]&ads.osv=[OS_VERSION]&ads.asnw=&ads.caid=TastemadeTravel&ads.csid=xumo_[PLATFORM]_TastemadeTravel_ssai&ads._fw_is_lat=[IS_LAT]&ads._fw_us_privacy=[CCPA_Value]&ads._fw_coppa=0&ads.genre=[CONTENT_IMDB_GENRE]&ads._fw_content_category=[IAB_content_category]&ads._fw_content_language=[content_language]&ads._fw_content_genre=[content_genre]&ads._fw_content_rating=TV-G&ads.xumo_contentId=3534&ads.xumo_contentName=TastemadeTravel&ads.xumo_providerId=3534&ads.xumo_providerName=TastemadeTravel&ads._fw_deviceMake=[device_make]&ads._fw_device_model=[device_model]&ads.channelId=9995118&ads.xumo_platform=[PLATFORM]&ads.site_id=[publica_site_id]&ads.appName=xumo&ads.appVersion=[APP_VERSION]&ads._fw_app_bundle=[app_bundle]&ads._fw_app_store_url=[app_store_url]
 #EXTINF:-1 tvg-id="TheDesignNetwork.us" tvg-logo="https://i.imgur.com/J5YJ3r3.png" group-title="Food & Home",The Design Network
 https://amg00441-amg00441c1-rakuten-us-6050.playouts.now.amagi.tv/playlist/amg00441-thedesignnetworkllcfast-thedesignnetwork-rakutenus/playlist.m3u8
-#EXTINF:-1 tvg-id="XUMO_99951514" tvg-logo="https://image.xumo.com/v1/channels/channel/99951514/300x300.webp?type=color_onBlack" group-title="Food & Home",The Emeril Lagasse Channel
-https://dbrb49pjoymg4.cloudfront.net/10001/99951514/hls/amgplt0055.m3u8?ads.xumo_channelId=99951514&ads.xumo_streamId=99951514&ads.channelId=99951514&ads.channelName=MarqueeBrandsEmerilLagassed_us&ads.caid=MarqueeBrandsEmerilLagassed&ads.csid=xumo_[PLATFORM]_MarqueeBrandsEmerilLagassed_ssai&ads.genre=Lifestyle,Cooking,Food,Cuisine,Entertainment,IA,GV&ads._fw_content_genre=Lifestyle,Cooking,Food,Cuisine,Entertainment,IA,GV&ads._fw_coppa=0&ads.xumo_contentId=4381&ads.xumo_contentName=MarqueeBrandsEmerilLagassed&ads.xumo_providerId=4381&ads.xumo_providerName=MarqueeBrandsEmerilLagassed&ads._fw_ifa_type=[IFA_TYPE]&ads._fw_did=[IFA]&ads.amznappId=[AMZN_APP_ID]&ads.lat=[LAT]&ads.lon=[LON]&ads.os=[OS]&ads.osv=[OS_VERSION]&ads._fw_is_lat=[IS_LAT]&ads._fw_us_privacy=[CCPA_Value]&ads._fw_content_category=[IAB_content_category]&ads._fw_content_language=[content_language]&ads._fw_content_rating=[content_rating]&ads._fw_deviceMake=[device_make]&ads._fw_device_model=[device_model]&ads.xumo_platform=[PLATFORM]&ads.site_id=[publica_site_id]&ads.appVersion=[APP_VERSION]&ads._fw_app_bundle=[app_bundle]&ads._fw_app_store_url=[app_store_url]&ads.appName=XumoPlay
 #EXTINF:-1 tvg-id="TheJamieOliverChannel.us" tvg-logo="https://i.imgur.com/4v93XUB.png" group-title="Food & Home",The Jamie Oliver Channel
 https://d3i68hpvh19xjd.cloudfront.net/JamieOliver_GB.m3u8
 #EXTINF:-1 tvg-id="67c62ac2095aea2ec805eb34" tvg-logo="https://images.pluto.tv/channels/67c62ac2095aea2ec805eb34/colorLogoPNG.png" group-title="Food & Home",The Martha Stewart Channel
@@ -3729,14 +3685,10 @@ https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg02333-pbsdistribution-antiquesroads
 https://service-stitcher.clusters.pluto.tv/v1/stitch/embed/hls/channel/5fb5836fe745b600070fc743/master.m3u8?deviceId=channel&deviceModel=web&deviceVersion=1.0&appVersion=1.0&deviceType=rokuChannel&deviceMake=rokuChannel&deviceDNT=1&advertisingId=channel&embedPartner=rokuChannel&appName=rokuchannel&is_lat=1&bmodel=bm1&content=channel&platform=web&tags=ROKU_CONTENT_TAGS&coppa=false&content_type=livefeed&rdid=channel&genre=ROKU_ADS_CONTENT_GENRE&content_rating=ROKU_ADS_CONTENT_RATING&studio_id=viacom&channel_id=channel
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Food & Home",Bizzare Foods Geo
 https://amg00136-wbd-amg00136c42-lg-us-5710.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Food & Home",Food
-https://food-ca.lg.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Food & Home",Hardcore Pawn Geo
 https://amg00627-banijay-amg00627c8-lg-au-4930.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Food & Home",Hells Kitchen (DK) Geo
 https://amg00654-itv-amg00654c1-lg-dk-2692.playouts.now.amagi.tv/playlist/amg00654-itvstudiosfast-hellskitchen-lgdk/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Food & Home",Hells Kitchen Germany (DE) Geo
-https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00654-itvstudios-hellskitchengermany-lgde/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Food & Home",Homeful Geo
 https://bam-homeful-usa-lg-us.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Food & Home",Homes under the Hammer (GB)
@@ -3797,8 +3749,6 @@ https://jmp2.uk/stvp-US3600006IN
 https://jmp2.uk/stvp-US1400010S0
 #EXTINF:-1 tvg-id="US3600005FR" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/US3600005FR_20261208T205202SQUARE.png" group-title="Holiday",Holiday Fireplace Vibes
 https://jmp2.uk/stvp-US3600005FR
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Holiday",Christmas Plus Geo
-https://amg02042-ottstudio-amg02042c14-lg-us-6138.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Holiday",LG Channels Holiday Showcase Geo
 https://amg00497-amg00497c10-amgplt0023.playout.now3.amagi.tv/playlist/amg00497-amg00497c10-amgplt0023/playlist.m3u8
 #EXTINF:-1 tvg-id="Degrassi.us" tvg-logo="https://i.imgur.com/vhSzfDC.png" group-title="Kids & Family",Degrassi
@@ -3937,8 +3887,6 @@ https://jmp2.uk/stvp-US2000024KD
 https://jmp2.uk/stvp-US27000062U
 #EXTINF:-1 tvg-id="KartoonChannel.us" tvg-logo="https://i.imgur.com/1luzP3T.png" group-title="Kids & Family",Kartoon Channel!
 https://lightning-fnf-samsungaus.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="KidsPangTV.us" tvg-logo="https://i.imgur.com/mhAAIa2.png" group-title="Kids & Family",Kidspang TV
-https://newidco-kidspangtv-1-ca.lg.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="LegoChannel.us" tvg-logo="https://i.imgur.com/xePwW13.png" group-title="Kids & Family",Lego Channel
 https://dltiqboxjw21d.cloudfront.net/index.m3u8
 #EXTINF:-1 tvg-id="LEGOKidsTV.us" tvg-logo="https://i.imgur.com/tMfEsVr.png" group-title="Kids & Family",LEGO Kids TV
@@ -3977,8 +3925,6 @@ https://jmp2.uk/stvp-US2200007QG
 https://playworksdigital-ninjakidztv-1-us.vizio.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="https://i.ytimg.com/vi/Hz4CQUvhj5U/hqdefault.jpg" group-title="Kids & Family",Oddbods
 youtube:Hz4CQUvhj5U
-#EXTINF:-1 tvg-id="XUMO_99951366" tvg-logo="https://image.xumo.com/v1/channels/channel/99951366/300x300.webp?type=color_onBlack" group-title="Kids & Family",OK Gamer
-https://dbrb49pjoymg4.cloudfront.net/10001/99951366/hls/master.m3u8?ads.xumo_channelId=99951366&ads._fw_ifa_type=[IFA_TYPE]&ads._fw_did=[IFA]&ads.amznappId=[AMZN_APP_ID]&ads.lat=[LAT]&ads.lon=[LON]&ads.os=[OS]&ads.osv=[OS_VERSION]&ads.asnw=&ads.caid=batteryPOPOKGamer&ads.csid=xumo_[PLATFORM]_batteryPOPOKGamer_ssai&ads._fw_is_lat=[IS_LAT]&ads._fw_us_privacy=[CCPA_Value]&ads._fw_coppa=0&ads.genre=[CONTENT_IMDB_GENRE]&ads._fw_content_category=[IAB_content_category]&ads._fw_content_language=[content_language]&ads._fw_content_genre=[content_genre]&ads._fw_content_rating=[content_rating]&ads.xumo_contentId=4137&ads.xumo_contentName=batteryPOPOKGamer&ads.xumo_providerId=4137&ads.xumo_providerName=batteryPOPOKGamer&ads._fw_deviceMake=[device_make]&ads._fw_device_model=[device_model]&ads.channelId=99951366&ads.xumo_platform=[PLATFORM]&ads.site_id=[publica_site_id]&ads.appName=xumo&ads.appVersion=[APP_VERSION]&ads._fw_app_bundle=[app_bundle]&ads._fw_app_store_url=[app_store_url]
 #EXTINF:-1 tvg-id="5f7790b3ed0c88000720b241" tvg-logo="https://images.pluto.tv/channels/5f7790b3ed0c88000720b241/colorLogoPNG_1731837233662.png" group-title="Kids & Family",One Piece
 https://jmp2.uk/plu-5f7790b3ed0c88000720b241.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="https://i.ytimg.com/vi/SICKt_uLs4g/hqdefault.jpg" group-title="Kids & Family",PAW Patrol (English)
@@ -4037,8 +3983,6 @@ https://jmp2.uk/stvp-USBD3300013KV
 https://jmp2.uk/stvp-USBD3300017XB
 #EXTINF:-1 tvg-id="US3600009PP" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/US3600009PP_20261117T052547SQUARE.png" group-title="Kids & Family",Sesame Street
 https://jmp2.uk/stvp-US3600009PP
-#EXTINF:-1 tvg-id="XUMO_99951320" tvg-logo="https://image.xumo.com/v1/channels/channel/99951320/300x300.webp?type=color_onBlack" group-title="Kids & Family",Shaun the Sheep & Friends
-https://dbrb49pjoymg4.cloudfront.net/10001/99951320/hls/shaun.m3u8?ads.xumo_channelId=99951320&ads._fw_ifa_type=[IFA_TYPE]&ads._fw_did=[IFA]&ads.amznappId=[AMZN_APP_ID]&ads.lat=[LAT]&ads.lon=[LON]&ads.os=[OS]&ads.osv=[OS_VERSION]&ads.asnw=&ads.caid=AardmanShauntheSheepandFriends&ads.csid=xumo_[PLATFORM]_AardmanShauntheSheepandFriends_ssai&ads._fw_is_lat=[IS_LAT]&ads._fw_us_privacy=[CCPA_Value]&ads._fw_coppa=1&ads.genre=[CONTENT_IMDB_GENRE]&ads._fw_content_category=[IAB_content_category]&ads._fw_content_language=[content_language]&ads._fw_content_genre=[content_genre]&ads._fw_content_rating=[content_rating]&ads.xumo_contentId=4065&ads.xumo_contentName=AardmanShauntheSheepandFriends&ads.xumo_providerId=4065&ads.xumo_providerName=AardmanShauntheSheepandFriends&ads._fw_deviceMake=[device_make]&ads._fw_device_model=[device_model]&ads.channelId=99951320&ads.xumo_platform=[PLATFORM]&ads.site_id=[publica_site_id]&ads.appName=xumo&ads.appVersion=[APP_VERSION]&ads._fw_app_bundle=[app_bundle]&ads._fw_app_store_url=[app_store_url]
 #EXTINF:-1 tvg-id="" tvg-logo="https://i.ytimg.com/vi/3GQ89jYQEkk/hqdefault.jpg" group-title="Kids & Family",Shout! Studios: Pee-wee's Playhouse
 youtube:3GQ89jYQEkk
 #EXTINF:-1 tvg-id="SkwadPlay.us" tvg-logo="https://i.imgur.com/cP56PrG.png" group-title="Kids & Family",Skwad Play
@@ -4829,8 +4773,6 @@ https://jmp2.uk/stvp-GB60000381
 https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/254b2fef-a3dd-4a6d-af18-38711e02e31c/manifest.m3u8
 #EXTINF:-1 tvg-id="AceTV.us" tvg-logo="https://www.acetelevisionnetwork.com/wp-content/uploads/2021/09/ACE_Logo_Medium_White.png" group-title="More channels",Ace TV
 https://c.streamhoster.com/link/hls/W5s3fS/inLo5pcsHjo/iqg9wps0m1x_5/playlist.m3u8
-#EXTINF:-1 tvg-id="GB2300005ML" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GB2300005ML_20261202T005540SQUARE.png" group-title="More channels",Al Jazeera
-https://jmp2.uk/stvp-GB2300005ML
 #EXTINF:-1 tvg-id="69b03041cafd86d9dc5763c3" tvg-logo="https://images.pluto.tv/channels/69b03041cafd86d9dc5763c3/colorLogoPNG_1776352106678.png" group-title="More channels",All My Children
 https://jmp2.uk/plu-69b03041cafd86d9dc5763c3.m3u8
 #EXTINF:-1 tvg-id="GB29000089Y" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GB29000089Y_20260901T102412SQUARE.png" group-title="More channels",AMC Cupid
@@ -4849,8 +4791,6 @@ https://rundle.tv/proxy5.php?src=https://onyx1.mofta001.cfd/axwhite/usergenx23rn
 https://jmp2.uk/stvp-GB1900006O6
 #EXTINF:-1 tvg-id="GBBD4100006KV" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GBBD4100006KV_20261110T044804SQUARE.png" group-title="More channels",Born to Kill
 https://jmp2.uk/stvp-GBBD4100006KV
-#EXTINF:-1 tvg-id="GB3500002R8" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GB3500002R8_20260512T060044SQUARE.png" group-title="More channels",Bundesliga
-https://jmp2.uk/stvp-GB3500002R8
 #EXTINF:-1 tvg-id="GB1200004J4" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GB1200004J4_20251013T054304SQUARE.png" group-title="More channels",Cash in the Attic
 https://jmp2.uk/stvp-GB1200004J4
 #EXTINF:-1 tvg-id="CA15000018F" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA15000018F_20250401T004701SQUARE.png" group-title="More channels",CBC News BC
@@ -4881,12 +4821,8 @@ https://jmp2.uk/stvp-CA4600002Z5
 https://jmp2.uk/stvp-CA4600005WZ
 #EXTINF:-1 tvg-id="CA46000116C" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA46000116C_20260310T031450SQUARE.png" group-title="More channels",CBC News Saskatchewan
 https://jmp2.uk/stvp-CA46000116C
-#EXTINF:-1 tvg-id="CA1500002Q4" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA1500002Q4_20261117T052614SQUARE.png" group-title="More channels",CBC News Toronto
-https://jmp2.uk/stvp-CA1500002Q4
 #EXTINF:-1 tvg-id="CA4600015MG" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA4600015MG_20261117T052623SQUARE.png" group-title="More channels",CBC News Windsor
 https://jmp2.uk/stvp-CA4600015MG
-#EXTINF:-1 tvg-id="GBBD3100005RX" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GBBD3100005RX_20260421T123846SQUARE.png" group-title="More channels",Challenge
-https://jmp2.uk/stvp-GBBD3100005RX
 #EXTINF:-1 tvg-id="GBBD1900008O3" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GBBD1900008O3_20260331T032346SQUARE.png" group-title="More channels",CNN Headlines International
 https://jmp2.uk/stvp-GBBD1900008O3
 #EXTINF:-1 tvg-id="GB2500002K0" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GB2500002K0_20261207T104328SQUARE.png" group-title="More channels",Cool Summer Channel
@@ -4899,8 +4835,6 @@ https://jmp2.uk/stvp-CA1400007U9
 https://jmp2.uk/stvp-CA35000025N
 #EXTINF:-1 tvg-id="CA14000105P" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA14000105P_20260602T091710SQUARE.png" group-title="More channels",CTV Gridlock
 https://jmp2.uk/stvp-CA14000105P
-#EXTINF:-1 tvg-id="CA1400004AE" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA1400004AE_20260421T141158SQUARE.png" group-title="More channels",CTV News
-https://jmp2.uk/stvp-CA1400004AE
 #EXTINF:-1 tvg-id="68b5a7b69ac85c428f54c441" tvg-logo="https://images.pluto.tv/channels/68b5a7b69ac85c428f54c441/colorLogoPNG_1762359402221.png" group-title="More channels",Curzon
 https://jmp2.uk/plu-68b5a7b69ac85c428f54c441.m3u8
 #EXTINF:-1 tvg-id="647f07e74cfc2c0008a2e557" tvg-logo="https://images.pluto.tv/channels/647f07e74cfc2c0008a2e557/colorLogoPNG.png" group-title="More channels",DAZN TV
@@ -4909,8 +4843,6 @@ https://jmp2.uk/plu-647f07e74cfc2c0008a2e557.m3u8
 http://video.oct.dc.gov/out/u/15_12.m3u8
 #EXTINF:-1 tvg-id="GB3900004ZS" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GB3900004ZS_20261013T054951SQUARE.png" group-title="More channels",Deadliest Roads
 https://jmp2.uk/stvp-GB3900004ZS
-#EXTINF:-1 tvg-id="GB26000118T" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GB26000118T_20251230T031136SQUARE.png" group-title="More channels",DFB Play TV
-https://jmp2.uk/stvp-GB26000118T
 #EXTINF:-1 tvg-id="69d51f98fcb9bf5e303ca0c1" tvg-logo="https://images.pluto.tv/channels/69d51f98fcb9bf5e303ca0c1/colorLogoPNG_1777472699054.png" group-title="More channels",Dinner Date
 https://jmp2.uk/plu-69d51f98fcb9bf5e303ca0c1.m3u8
 #EXTINF:-1 tvg-id="GB1300001RX" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GB1300001RX_20250902T003744SQUARE.png" group-title="More channels",DW
@@ -5009,8 +4941,6 @@ https://jmp2.uk/plu-63808f6ab313900007c5b1fa.m3u8
 https://jmp2.uk/stvp-GB3700013W3
 #EXTINF:-1 tvg-id="GB1500005UP" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GB1500005UP_20260901T102504SQUARE.png" group-title="More channels",Joe Media
 https://jmp2.uk/stvp-GB1500005UP
-#EXTINF:-1 tvg-id="GB3500003E5" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GB3500003E5_20261013T054957SQUARE.png" group-title="More channels",Keeping Up With...
-https://jmp2.uk/stvp-GB3500003E5
 #EXTINF:-1 tvg-id="GB340000289" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GB340000289_20261124T073145SQUARE.png" group-title="More channels",Ketchup Girl Power
 https://jmp2.uk/stvp-GB340000289
 #EXTINF:-1 tvg-id="GB3400003A9" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GB3400003A9_20261124T073152SQUARE.png" group-title="More channels",Ketchup Junior
@@ -5033,8 +4963,6 @@ https://jmp2.uk/stvp-GB22000040Z
 https://jmp2.uk/plu-62fb6a4feb32e8000708f4d0.m3u8
 #EXTINF:-1 tvg-id="GB2400013F6" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GB2400013F6_20261026T042419SQUARE.png" group-title="More channels",Maya The Bee
 https://jmp2.uk/stvp-GB2400013F6
-#EXTINF:-1 tvg-id="GB4400002TN" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GB4400002TN_20260609T043724SQUARE.png" group-title="More channels",Metal.Rocks
-https://jmp2.uk/stvp-GB4400002TN
 #EXTINF:-1 tvg-id="68e3c18130ee729844af1fca" tvg-logo="https://images.pluto.tv/channels/68e3c18130ee729844af1fca/colorLogoPNG_1761732782669.png" group-title="More channels",Monkey
 https://jmp2.uk/plu-68e3c18130ee729844af1fca.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",MVMT of Culture
@@ -5067,16 +4995,12 @@ https://jmp2.uk/stvp-GBBD2500002QC
 https://jmp2.uk/stvp-GB280000829
 #EXTINF:-1 tvg-id="GBBC430000128" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GBBC430000128_20250107T030729SQUARE.png" group-title="More channels",POP
 https://jmp2.uk/stvp-GBBC430000128
-#EXTINF:-1 tvg-id="GB170000351" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GB170000351_20250527T014758SQUARE.png" group-title="More channels",POP Up
-https://jmp2.uk/stvp-GB170000351
 #EXTINF:-1 tvg-id="6aa1c48cf5f14c2045c43776" tvg-logo="https://images.pluto.tv/channels/6aa1c48cf5f14c2045c43776/colorLogoPNG_1790078703073.png" group-title="More channels",Private Eyes
 https://jmp2.uk/plu-6aa1c48cf5f14c2045c43776.m3u8
 #EXTINF:-1 tvg-id="QuoVadisTV.ca" tvg-logo="https://i.imgur.com/pEqDDHl.png" group-title="More channels",Quo Vadis TV
 https://tgn.bozztv.com/qvtv/qvtv-web/playlist.m3u8
 #EXTINF:-1 tvg-id="GB4200009EC" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GB4200009EC_20260421T125755SQUARE.png" group-title="More channels",Racing TV Play
 https://jmp2.uk/stvp-GB4200009EC
-#EXTINF:-1 tvg-id="CABC2300010E4" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CABC2300010E4_20260421T141237SQUARE.png" group-title="More channels",Radio-Canada INFO
-https://jmp2.uk/stvp-CABC2300010E4
 #EXTINF:-1 tvg-id="GB51000026A" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GB51000026A_20260120T031439SQUARE.png" group-title="More channels",Rally.TV FAST+
 https://jmp2.uk/stvp-GB51000026A
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",RCM
@@ -5087,8 +5011,6 @@ https://jmp2.uk/stvp-GB2400012R9
 https://jmp2.uk/stvp-GBBD4900001RG
 #EXTINF:-1 tvg-id="Roar.us" tvg-logo="https://iili.io/FxYNwOB.md.png" group-title="More channels",Roar
 https://fast-channels.sinclairstoryline.com/TBD/index.m3u8
-#EXTINF:-1 tvg-id="GB2100005YU" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GB2100005YU_20250811T172955SQUARE.png" group-title="More channels",Rookie Blue
-https://jmp2.uk/stvp-GB2100005YU
 #EXTINF:-1 tvg-id="66275fd09e68c200089e0335" tvg-logo="https://images.pluto.tv/channels/66275fd09e68c200089e0335/colorLogoPNG.png" group-title="More channels",Rules Of Engagement
 https://jmp2.uk/plu-66275fd09e68c200089e0335.m3u8
 #EXTINF:-1 tvg-id="GB3600006ZA" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GB3600006ZA_20261215T041327SQUARE.png" group-title="More channels",Scottish Professional Football League
@@ -5097,18 +5019,12 @@ https://jmp2.uk/stvp-GB3600006ZA
 https://jmp2.uk/plu-6a8d96aa2cfd341eb5809214.m3u8
 #EXTINF:-1 tvg-id="6695294632e25300084bb61b" tvg-logo="https://images.pluto.tv/channels/6695294632e25300084bb61b/colorLogoPNG.png" group-title="More channels",Sister Sister
 https://jmp2.uk/plu-6695294632e25300084bb61b.m3u8
-#EXTINF:-1 tvg-id="GB60000197" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GB60000197_20260421T123840SQUARE.png" group-title="More channels",Sky Arts
-https://jmp2.uk/stvp-GB60000197
-#EXTINF:-1 tvg-id="GBBD3100006XM" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GBBD3100006XM_20260421T123849SQUARE.png" group-title="More channels",Sky Mix
-https://jmp2.uk/stvp-GBBD3100006XM
 #EXTINF:-1 tvg-id="GB300008I8" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GB300008I8_20260528T054008SQUARE.png" group-title="More channels",Sony One Dragons Den
 https://jmp2.uk/stvp-GB300008I8
 #EXTINF:-1 tvg-id="GB300007J7" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GB300007J7_20261026T042431SQUARE.png" group-title="More channels",Sony One FAVES
 https://jmp2.uk/stvp-GB300007J7
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Sound View Community Media Government
 https://livestream.telvue.com/soundviewcmt3/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8
-#EXTINF:-1 tvg-id="XUMO_99951211" tvg-logo="https://image.xumo.com/v1/channels/channel/99951211/300x300.webp?type=color_onBlack" group-title="More channels",STELLAR
-https://dbrb49pjoymg4.cloudfront.net/10001/99951211/hls/8-9-6993.m3u8?ads.xumo_channelId=99951211&ads._fw_ifa_type=[IFA_TYPE]&ads._fw_did=[IFA]&ads.amznappId=[AMZN_APP_ID]&ads.lat=[LAT]&ads.lon=[LON]&ads.os=[OS]&ads.osv=[OS_VERSION]&ads.asnw=&ads.caid=StellarTV&ads.csid=xumo_[PLATFORM]_StellarTV_ssai&ads._fw_is_lat=[IS_LAT]&ads._fw_us_privacy=[CCPA_Value]&ads._fw_coppa=0&ads.genre=Music,Entertainment,Drama,Family,CM,GV&ads._fw_content_category=[IAB_content_category]&ads._fw_content_language=[content_language]&ads._fw_content_genre=Music,Entertainment,Drama,Family,CM,GV&ads._fw_content_rating=[content_rating]&ads.xumo_contentId=3833&ads.xumo_contentName=StellarTV&ads.xumo_providerId=3833&ads.xumo_providerName=StellarTV&ads._fw_deviceMake=[device_make]&ads._fw_device_model=[device_model]&ads.channelId=99951211&ads.xumo_platform=[PLATFORM]&ads.site_id=[publica_site_id]&ads.appName=xumo&ads.appVersion=[APP_VERSION]&ads._fw_app_bundle=[app_bundle]&ads._fw_app_store_url=[app_store_url]
 #EXTINF:-1 tvg-id="CA290001647" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA290001647_20260421T140701SQUARE.png" group-title="More channels",Stingray Franco Pop
 https://jmp2.uk/stvp-CA290001647
 #EXTINF:-1 tvg-id="CA2900015NH" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA2900015NH_20260303T094828SQUARE.png" group-title="More channels",Stingray le Palmares
@@ -5123,8 +5039,6 @@ https://jmp2.uk/stvp-GBBD5100001HL
 https://jmp2.uk/stvp-GB1200012BV
 #EXTINF:-1 tvg-id="6850408053d981d1fdb01696" tvg-logo="https://images.pluto.tv/channels/6850408053d981d1fdb01696/colorLogoPNG_1750164585959.png" group-title="More channels",Taxi
 https://jmp2.uk/plu-6850408053d981d1fdb01696.m3u8
-#EXTINF:-1 tvg-id="GB2000010ML" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GB2000010ML_20250624T021705SQUARE.png" group-title="More channels",Tennis+
-https://jmp2.uk/stvp-GB2000010ML
 #EXTINF:-1 tvg-id="69b91797611b4a9fce103037" tvg-logo="https://images.pluto.tv/channels/69b91797611b4a9fce103037/colorLogoPNG_1776258946102.png" group-title="More channels",That Peter Crouch Podcast
 https://jmp2.uk/plu-69b91797611b4a9fce103037.m3u8
 #EXTINF:-1 tvg-id="69c3c6c912e978ee49277dc7" tvg-logo="https://images.pluto.tv/channels/69c3c6c912e978ee49277dc7/colorLogoPNG_1779185580246.png" group-title="More channels",That's 60s
@@ -5223,10 +5137,6 @@ https://agoratv-lg.amagi.tv/playlist.m3u8
 https://banijay-allreal-lg-us.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",All Real alt Geo
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/lgAAAAAAA-banijay-allreal-lg-us/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Alleskino (AT)
-https://lighthousehomeentertainment-alleskino-1-at.lg.wurl.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",AMC Portlandia
-https://amc-portlandia-1-us.lg.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="AMGATV.us" tvg-logo="https://i.imgur.com/NTlC6e7.png" group-title="More channels",AMGA TV
 https://streamer1.connectto.com/AMGA_WEB_1202/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",APB Asmita (IN) Geo
@@ -5241,30 +5151,8 @@ https://amg01043-abpnewsnetwork-amg01043c5-lg-in-2041.playouts.now.amagi.tv/play
 https://stream.ads.ottera.tv/playlist.m3u8?network_id=5468
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Artflix (AT)
 https://amogonetworx-artflix-2-at.lg.wurl.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Autentic Spiegel TV Konflikte (AT)
-https://autentic-spiegeltv-konflikte-1-at.lg.wurl.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Aventura Geo
-https://amg00136-wbd-amg00136c53-lg-us-5712.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",B4U Kadak (IN) Geo
-https://amg00877-b4unew-amg00877c4-lg-in-5452.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Beano TV (GB)
-https://beanostudios-beanotv-1-gb.lg.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Bigtjme (GB)
 https://amogonetworx-bigtjme-1-gb.lg.wurl.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Billiard TV Geo
-https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01267-triplebmedia-billiardtv-lgus/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Bodas+ Geo
-https://amg00136-wbd-amg00136c51-lg-us-5709.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",BR IN TV (BR)
-https://brn-br-lg-channels-br.otteravision.com/brn/bt/bt_h265.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Brightside English Geo
-https://amg02051-soulpublishing-amg02051c8-lg-au-343.playouts.now.amagi.tv/playlist/amg02051-admecyltd-brightsideenglish-lgau/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Brightside Spanish (AR)
-https://amg02051-soulpublishing-amg02051c16-lg-ar-561.playouts.now.amagi.tv/playlist/amg02051-admecyltd-brightsidespanish-lgar/playlist.m3u8
-#EXTINF:-1 tvg-id="CanelaTV.us" tvg-logo="https://i.imgur.com/8Hllkpk.png" group-title="More channels",Canela TV (AR)
-https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00658-canelamediainc-canelatv-lgar/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Canela.TV Hollywood Y Mas Geo
-https://amg00658-amg00658c4-lg-us-3417.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",CBC News Calgary Geo
 https://amg00788-cbc-amg00788c12-lg-ca-5921.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",CBC News Edmonton Geo
@@ -5299,8 +5187,6 @@ https://chili-chiliindimenticabili-1-it.lg.wurl.tv/playlist.m3u8
 https://chili-chilivelvet-1-it.lg.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Cinenanar
 https://zylo-cinenanar-lg.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Clubbing TV (DE) Geo
-https://clubbingtv-lg-de.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",CNN Geo
 https://amg01918-cnnus-amg01918c2-lg-us-5721.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",CNN Brasil (BR) Geo
@@ -5315,8 +5201,6 @@ https://amg00803-cnnfast-amg00803c6-lg-at-5357.playouts.now.amagi.tv/playlist.m3
 https://amg00866-amg00866c5-lg-in-3520.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Cocobi
 https://stream.ads.ottera.tv/playlist.m3u8?network_id=5476
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Competencias
-https://spt-competencias-1-us.lg.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Corner Gas Channel Geo
 https://amg00089-bellmedia-amg00089c4-lg-ca-2996.playouts.now.amagi.tv/playlist/amg00089-bellmediafast-cornergaschannel-lgca/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Culture Pub (CH) Geo
@@ -5327,18 +5211,10 @@ https://amg02232-botravail-amg02232c3-lg-fr-776.playouts.now.amagi.tv/playlist/a
 https://amg00170-amg00170c1-lg-ca-3479.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",DAZN Geo
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00451-dazn-dazntv-lgca/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",DAZN Fast (DE) Geo
-https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00451-dazn-daznfast-lgde/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",DAZN Ringside Geo
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00451-dazn-daznringside-lgus/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",DAZN Rise (DE) Geo
-https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00451-dazn-daznrise-lgde/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Defa TV (AT)
 https://wdrmediagroup-defatv-1-at.lg.wurl.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Defiance Media
-https://cdn-uw2-prod.tsv2.amagi.tv/linear/amgx0019-amagicontentplu-defiancemediaau-lgau/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Dennis and Gnasher
-https://beanostudios-dennis-and-gnasher-1-au.lg.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",DP World Tour Geo
 https://amg12058-c15studio-amg12058c6-lg-ca-5914.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",DP World Tour Live Geo
@@ -5349,8 +5225,6 @@ https://amg00353-amg00353c34-lg-us-3767.playouts.now.amagi.tv/playlist.m3u8
 https://amg02232-botravail-amg02232c1-lg-fr-774.playouts.now.amagi.tv/playlist/amg02232-botravail-echappeesbelles-lgfr/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",El Pais
 https://daiconnect.com/live/hls/tvup/lg-elpais/56f0832110a1bbaecc3a45a27ddba1d9/.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Elray Geo
-https://cdn-uw2-prod.tsv2.amagi.tv/linear/xumo-host-elrey-lg/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Emotional
 https://zylo-emotional-lg.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Emotional Geo
@@ -5359,48 +5233,26 @@ https://cdn-uw2-prod.tsv2.amagi.tv/linear/zyloAAAAA-zylo-emotional-lg/playlist.m
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01796-fastmediabackbo-enquetesdechoc-lgfr/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Fantasy Life Geo
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00497-lgelectronicsus-fantasylife-lgus/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Fitdance (IN)
-https://amg17288-offgrid-amg17288c1-lg-in-3161.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Flou Caribe (MX)
-https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01365-spanglishmovies-floucaribe-lgmx/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Fox 13 Geo
 https://amg01438-ewscripps-amg01438c10-lg-us-4342.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Fox 17 Geo
 https://amg01438-ewscripps-amg01438c37-lg-us-4316.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Free TV (CL) Geo
-https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01024-olympusat-freetvcl-lgcl/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Free TV Banda (AR) Geo
-https://amg01024-olympusat-amg01024c6-lg-ar-1129.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Fuel TV Brazil PT (BR)
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01074-fueltv-fueltvbrpt-lgbr/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Full Moon (IT)
-https://minerva-fullmoon-1-it.lg.wurl.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="FuseBeat.us" tvg-logo="https://i.imgur.com/dnvMZSS.png" group-title="More channels",Fuse Beat (GB)
-https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00375-fusemedia-fusebeatuk-lggb/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",GBN (GB) wrong c
 https://amg01076-lightning-amg01076c1-lg-gb-2020.playouts.now.amagi.tv/playlist/amg01076-lightning-gbnews-lggb/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",GBN (IE) Geo
 https://amg01076-lightning-amg01076c7-lg-ie-3963.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Go USA
-https://brandusa-gousa-1-au.lg.wurl.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Got Game (IT)
-https://gghubsrl-gotgame-1-it.lg.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="GrandPrairieTV.us" tvg-logo="https://i.imgur.com/CvDnEN0.png" group-title="More channels",GPTV (BR)
 https://amg26329-amg26329c1-amgplt0030.playout.now3.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Great British Menu (GB)
 https://all3media-great-british-menu-1-gb.lg.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Grjngo Pelculasdeloeste (ES)
 https://amogo-networx-grjngopelculasdeloeste-1-es.lg.wurl.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Gusto TV Geo
-https://amg01077-gustofast-amg01077c7-lg-ca-5297.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Himmlischeskino (AT)
 https://wdr-media-group-himmlischeskino-1-at.lg.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Historia Yvida (ES) Geo
 https://amg01821-lovetv-amg01821c22-lg-es-3264.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="HNCFree.us" tvg-logo="https://i.imgur.com/IjY4hyA.png" group-title="More channels",HNC Free (DE)
-https://cdn-uw2-prod.tsv2.amagi.tv/linear/hncAAAAAA-hncfree-lg-de/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",HNC Free (DE) Geo
-https://hncfree-lg-de.amagi.tv/master.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Homicide (FR)
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01796-fastmediabackbo-homicide-lgfr/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",House of Docs (IT) Geo
@@ -5413,8 +5265,6 @@ https://amg00136-wbd-amg00136c68-lg-us-5719.playouts.now.amagi.tv/playlist.m3u8
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01550-indiatv-indiatvlive-lg-lgin/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Infast (DE)
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00861-terninternation-lifestyle-lgde/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Infast Lifestyle HD Geo
-https://amg00861-terncloud-amg00861c9-lg-au-3098.playouts.now.amagi.tv/playlist/amg00861-terninternationalfast-lifestylehd-lgau/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Insight TV (DE)
 https://insighttv-row-lg-germany.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Insight TV alt (DE)
@@ -5425,16 +5275,8 @@ https://cdn-uw2-prod.tsv2.amagi.tv/linear/insightAA-insighttv-us-lg-mexico/playl
 https://insighttv-us-lg-spain.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Introuble HD Geo
 https://amg00861-terncloud-amg00861c6-lg-au-3099.playouts.now.amagi.tv/playlist/amg00861-terninternationalfast-introublehd-lgau/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Jelly Jammy World (IN) Geo
-https://amg01553-blueant-amg01553c1-lg-in-5431.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Juntos (AR) Geo
-https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01024-olympusat-juntosar-lgar/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Juntos (CO)
-https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01024-olympusat-juntosco-lgco/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",K-Star Golf
 https://stream.ads.ottera.tv/playlist.m3u8?network_id=5498
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",KATC 3 ABC Geo
-https://amg01438-ewscripps-amg01438c4-lg-us-4348.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",KCPQ
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00488-foxdigital-kcpq-lgus/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",KDFW
@@ -5453,20 +5295,12 @@ https://amg01438-ewscripps-amg01438c17-lg-us-4336.playouts.now.amagi.tv/playlist
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00488-foxdigital-ktvu-lgus/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Lacrosse Geo
 https://amg01267-tripleb-amg01267c2-lg-ca-4770.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Lala Life English Geo
-https://amg02051-soulpublishing-amg02051c8-lg-au-343.playouts.now.amagi.tv/playlist/amg02051-admecyltd-lalalifeenglish-lgau/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Lala Life English Geo Alt 1
-https://amg02051-soulpublishing-amg02051c9-lg-au-342.playouts.now.amagi.tv/playlist/amg02051-admecyltd-lalalifeenglish-lgau/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Lala Life English Geo Alt 2
-https://amg02051-soulpublishing-amg02051c17-lg-au-340.playouts.now.amagi.tv/playlist/amg02051-admecyltd-lalalifeenglish-lgau/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Leadstory News Geo
 https://amg02703-leadstory-amg02703c16-lg-au-3151.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Lex 18 Geo
 https://amg01438-ewscripps-amg01438c21-lg-us-4332.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Life Downunder (DK)
 https://wtfn-lifedownunder-2-dk.lg.wurl.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Life Minute TV
-https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01468-lifeminutetv-lifeminutetv-lgau/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",LocalNow - Abilene Geo
 https://amg01583-localnow-amg01583c173-lg-us-1568.playouts.now.amagi.tv/playlist/amg01583-localnowfast-localnowabilene-lgus/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",LocalNow - Albany Geo
@@ -5597,8 +5431,6 @@ https://amg01583-localnow-amg01583c99-lg-us-1495.playouts.now.amagi.tv/playlist/
 https://amg01583-localnow-amg01583c141-lg-us-1533.playouts.now.amagi.tv/playlist/amg01583-localnowfast-localnowerie-lgus/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",LocalNow - Eugene Geo
 https://amg01583-localnow-amg01583c111-lg-us-1510.playouts.now.amagi.tv/playlist/amg01583-localnowfast-localnoweugene-lgus/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",LocalNow - Eureka Geo
-https://amg01583-localnow-amg01583c204-lg-us-1644.playouts.now.amagi.tv/playlist/amg01583-localnowfast-localnoweureka-lgus/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",LocalNow - Evansville Geo
 https://amg01583-localnow-amg01583c106-lg-us-1503.playouts.now.amagi.tv/playlist/amg01583-localnowfast-localnowevansville-lgus/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",LocalNow - Fairbanks Geo
@@ -5795,8 +5627,6 @@ https://amg01583-localnow-amg01583c78-lg-us-1603.playouts.now.amagi.tv/playlist/
 https://amg01583-localnow-amg01583c218-lg-us-1574.playouts.now.amagi.tv/playlist/amg01583-localnowfast-localnowrochestermn-lgus/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",LocalNow - Rockford Geo
 https://amg01583-localnow-amg01583c143-lg-us-1536.playouts.now.amagi.tv/playlist/amg01583-localnowfast-localnowrockford-lgus/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",LocalNow - Roswell Geo
-https://amg01583-localnow-amg01583c136-lg-us-1616.playouts.now.amagi.tv/playlist/amg01583-localnowfast-localnowroswell-lgus/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",LocalNow - Roswell New Mexico Geo
 https://amg01583-localnow-amg01583c177-lg-us-1572.playouts.now.amagi.tv/playlist/amg01583-localnowfast-localnowroswellnewmexico-lgus/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",LocalNow - Sacramento Geo
@@ -5899,20 +5729,14 @@ https://amg01583-localnow-amg01583c110-lg-us-1509.playouts.now.amagi.tv/playlist
 https://amg01583-localnow-amg01583c188-lg-us-1625.playouts.now.amagi.tv/playlist/amg01583-localnowfast-localnowyuma-lgus/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",LocalNow Birmingham Geo
 https://amg01583-localnow-amg01583c42-lg-us-1447.playouts.now.amagi.tv/playlist/amg01583-localnowfast-localnowbirmingham-lgus/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Lonestar Geo Alt
-https://cdn-uw2-prod.tsv2.amagi.tv/linear/xumo-host-lonestar-lg/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Lucha Libre Geo
 https://amg17334-luchalibre-amg17334c1-lg-us-6732.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",MajorDomo TV
 https://lg-majordomo-media-channel-dc-ca.lg.wurl.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Manual do Mundo (BR)
-https://amg17288-offgrid-amg17288c2-lg-br-6103.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Mav TV Select Geo
 https://amg00378-mavtv-amg00378c4-lg-us-1984.playouts.now.amagi.tv/playlist/amg00378-mavtvfast-mavtvselectdomestic-lgus/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Mech Plus
 https://mechtvltd-mechplus-1-au.lg.wurl.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="MOBTV.us" tvg-logo="https://i.imgur.com/FyMNyWI.png" group-title="More channels",Mob TV
-https://cdn-uw2-prod.tsv2.amagi.tv/linear/amgx0019-amagicontentplu-mobtv-lgau/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Moconomy (AT)
 https://amogonetworx-moconomy-3-at.lg.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Mr Bean (GB)
@@ -5923,8 +5747,6 @@ https://amg01438-ewscripps-amg01438c36-lg-us-4317.playouts.now.amagi.tv/playlist
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg02873-kravemedia-mtrspt1-lgde/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Mtrspt 1 alt (GB)
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg02873-kravemedia-mtrspt1-lggb/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Museum TV (FR)
-https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01492-secomsasmediart-museumtv-fr-lgfr/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Mysterious Worlds Geo
 https://amg00136-wbd-amg00136c14-lg-us-1937.playouts.now.amagi.tv/playlist/amg00136-warnerbrothersdiscovery-warnerbrostvmysteriousworlds-lgus/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Nashville Geo
@@ -5961,8 +5783,6 @@ https://amg01076-lightning-amg01076c2-lg-gb-2021.playouts.now.amagi.tv/playlist/
 https://amg01076-lightning-amg01076c2-lg-ch-4078.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Oan
 https://oan-lg.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="OnDemandChina.us" tvg-logo="https://i.imgur.com/d8Y7cxA.png" group-title="More channels",Ondemand China
-https://newidco-ondemandchina-1-ca.lg.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Ondemand Korea Geo
 https://amg01923-odk-amg01923c19-lg-us-6047.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Pac 12
@@ -5973,18 +5793,6 @@ https://amg01444-amg01444c3-lg-us-3412.playouts.now.amagi.tv/playlist.m3u8
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00447-qwesttv-qwestjazz-lgbe/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Qwest Jazz
 https://qwest-jazz-lg.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Qwest Mix
-https://qwest-mix-lg.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Real Life Geo
-https://amg00426-lds-amg00426c8-lg-au-2372.playouts.now.amagi.tv/playlist/amg00426-littledotstudiofast-reallife-lgau/playlist.m3u8
-#EXTINF:-1 tvg-id="RealLife.us" tvg-logo="https://i.imgur.com/tJdE3bc.png" group-title="More channels",Real Life (FI)
-https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00426-littledotstudio-reallife-lgfi/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Real Madrid TV Geo
-https://cdn-uw2-prod.tsv2.amagi.tv/linear/xumo-host-realmadridtv-lg/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Revolt TV
-https://cdn-uw2-prod.tsv2.amagi.tv/linear/amgx0019-amagicontentplu-revolttv-lgau/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Risateallitaliana (IT)
-https://minerva-risateallitaliana-1-it.lg.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",River Monster Germany (AT) Geo
 https://amg00654-itv-amg00654c3-lg-at-956.playouts.now.amagi.tv/playlist/amg00654-itvstudiosfast-rivermonstergermany-lgat/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Robocar Poli
@@ -5999,80 +5807,36 @@ https://run-rt-ra-lgchannels.otteravision.com/run/rt_ra/rt_ra.m3u8
 https://run-rc-br-lgchannels.otteravision.com/run/rc_br/rc_br.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Runtime Familia Portuguese (BR)
 https://run-rufb-lgchannels.otteravision.com/run/rufb/rufb.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Sabermas (PE) Geo
-https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01024-olympusat-sabermaspe-lgpe/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Sabor & Arte 2 (BR) Geo
-https://amg01391-sbtinfast-amg01391c6-lg-br-6100.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",SBT International (BR) Brazil or U.S ip
-https://amg01391-sbtinfast-amg01391c1-lg-br-654.playouts.now.amagi.tv/playlist/amg01391-addigital-sbtinternational-lgbr/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",SBT International (MX) U.S ip
-https://amg01391-sbtinfast-amg01391c1-lg-mx-653.playouts.now.amagi.tv/playlist/amg01391-addigital-sbtinternational-lgmx/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",scripps news? only?
 https://amg01438-ewscripps-amg01438c35-lg-us-4318.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Serially (IT)
 https://ixmediasrl-serially-1-it.lg.wurl.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Sharkfest Geo
-https://amg00497-lgus-amg00497c1-lg-us-2229.playouts.now.amagi.tv/playlist/amg00497-lgelectronicsusafast-natgeoshark-lgus/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Shout TV Geo
-https://amg00163-shoutfactoryfast-amg00163c3-lg-us-859.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",SkillShare Geo
-https://amg02840-skillshare-amg02840c1-lg-us-5163.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Sky News Now Geo
 https://amg00663-skynewsau-amg00663c1-lg-au-4519.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Slick Sam Spanish (AR)
-https://amg02051-soulpublishing-amg02051c16-lg-ar-561.playouts.now.amagi.tv/playlist/amg02051-admecyltd-slickslimesamspanish-lgar/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Smart Healthy Green Living Geo
 https://amg16109-shgliving-amg16109c1-lg-au-2093.playouts.now.amagi.tv/playlist/amg16109-shglivingnetwork-smarthealthygreenliving-lgau/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",So...Real Geo
-https://cdn-uw2-prod.tsv2.amagi.tv/linear/xumo-host-soreal-lg/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",SONY Kal
-https://spt-sonykal-1-ca.lg.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Sony One Emoções (BR)
 https://spt-sonyoneemocoes-1-br.lg.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Sony One Shark Tank (BR)
 https://spt-sonyonesharktankbrasil-1-br.lg.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Sorrisi (IT)
 https://chili-film-sorrisi-1-it.lg.wurl.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Spannungemo (AT) Geo
-https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00627-banijaygroup-spannungemo-lgat/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Sportsgrid Geo
 https://sportsgrid-lg-ca.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Sportsgrid alt
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/sportsgri-sportsgrid-lgus/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Squash TV
-https://amg12058-c15studio-amg12058c5-lg-ca-5915.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Starkefrauen (AT)
-https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01866-mainstreammedia-starkefrauenat-lgat/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Starsingefahr (AT) Geo
-https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00627-banijaygroup-starsingefahr-lgat/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Suits Geo
-https://amg00497-amg00497c9-amgplt0023.playout.now3.amagi.tv/playlist/amg00497-amg00497c9-amgplt0023/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Super Wings
-https://jansonmedia-superwings-1-ca.lg.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Tayo Geo
 https://tayo-lyd-lg.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Team USA Geo
-https://amg01416-amg01416c4-lg-us-4203.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Teen Vee Geo
 https://amg02051-soulpublishing-amg02051c5-lg-au-305.playouts.now.amagi.tv/playlist/amg02051-amg02051c5-305/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Tennis Plus
 https://amg01935-amg01935c1-amgplt0020.playout.now3.amagi.tv/playlist/amg01935-amg01935c1-amgplt0020/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",The Biggest Loser Geo
 https://amg00627-banijay-amg00627c7-lg-au-1974.playouts.now.amagi.tv/playlist/amg00627-banijayfast-thebiggestloser-lgau/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",The Chatshow Channel Geo
-https://amg00426-lds-amg00426c11-lg-au-2010.playouts.now.amagi.tv/playlist/amg00426-littledotstudiofast-thechatshowcc-lgau/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",The Dead Files Geo
 https://amg00136-wbd-amg00136c69-lg-us-5718.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",The Ellen Channel Geo
-https://amg00136-wbd-amg00136c61-lg-us-5700.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",The Jim Rome Show Geo
-https://amg00276-aenetwork-amg00276c19-lg-us-4457.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",The Red Green Show
-https://answermedia-theredgreenshow-2-ca.lg.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Threes Company Geo
 https://amg00145-amg00145c12-lg-ca-5665.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Timber Kings (GB) Geo
-https://amg00353-amg00353c41-lg-gb-5242.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Timeline (GB)
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00426-littledotstudio-timeline-lggb/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Tobot
@@ -6085,14 +5849,6 @@ https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg02507-giantpictures-tribeca-lgus/pl
 https://amg00089-bellmedia-amg00089c11-lg-ca-3226.playouts.now.amagi.tv/playlist/amg00089-bellmediafast-tsntheocho-lgca/playlist.m3u8
 #EXTINF:-1 tvg-id="TSTV.us" tvg-logo="" group-title="More channels",TSTV
 https://reflector.watchtstv.com/hls/livestream.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Tu Discovery Geo
-https://amg00136-wbd-amg00136c59-lg-us-5702.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Tu Warner Geo
-https://amg00136-wbd-amg00136c55-lg-us-5701.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",TV ZYN (BR)
-https://amg01391-sbtinfast-amg01391c2-lg-br-651.playouts.now.amagi.tv/playlist/amg01391-addigital-tvzyn-lgbr/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",TV ZYN (MX) U.S ip
-https://amg01391-sbtinfast-amg01391c2-lg-mx-652.playouts.now.amagi.tv/playlist/amg01391-addigital-tvzyn-lgmx/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",TV9 Bangla (IN)
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01106-associatedbroad-tv9bangla-lgin/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",TV9 Bharatvarsh (IN)
@@ -6133,8 +5889,6 @@ https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00426-littledotstudio-wonder-lgdk/p
 https://amg00426-lds-amg00426c6-lg-au-2369.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",World Poker Tour Geo
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00218-wptenterprisesi-worldpokertour-lgus/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",WP (IT)
-https://minerva-wp-1-it.lg.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",WTTG
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00488-foxdigital-wttg-lgus/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",WTVT
@@ -6147,12 +5901,8 @@ https://xite-germany-lg.amagi.tv/playlist.m3u8
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/xiteAAAAA-xite-lg-de/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Xite Hits alt
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/xiteAAAAA-xite-hitsuk-lg/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Xite Rock on (EU)
-https://xite-rockoneu-lg.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="More channels",Yaquelaverite (FR)
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01796-fastmediabackbo-yaquelaverite-lgfr/playlist.m3u8
-#EXTINF:-1 tvg-id="YGTV.us" tvg-logo="https://i.imgur.com/s4C3wSM.png" group-title="More channels",YGTV
-https://newidco-ygtv-1-ca.lg.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="d32267711c6a5cf36520716c96b5b3fa" tvg-logo="https://images.sr.roku.com/idType/roku-trc/context/trc/id/d32267711c6a5cf36520716c96b5b3fa/https%3A%2F%2Fimage.roku.com%2Fbh-uploads%2Fproduction%2FinfoHUDLogo%2F1741793656039_Movie_Hub_260x147.png" group-title="Movies",Movie Hub
 https://jmp2.uk/rok-d32267711c6a5cf36520716c96b5b3fa.m3u8
 #EXTINF:-1 tvg-id="c5cbd4129753f5732d7160596440404f" tvg-logo="https://images.sr.roku.com/idType/roku-trc/context/trc/id/c5cbd4129753f5732d7160596440404f/https%3A%2F%2Fimage.roku.com%2Fbh-uploads%2Fproduction%2FinfoHUDLogo%2F1741793611093_Movie_Hub_Action_260x147.png" group-title="Movies",Movie Hub Action
@@ -6465,16 +6215,6 @@ https://a-cdn.klowdtv.com/live1/awe_720p/playlist.m3u8
 https://a-cdn.klowdtv.com/live1/aweint/playlist.m3u8
 #EXTINF:-1 tvg-id="AWEPlus.us" tvg-logo="https://i.imgur.com/hL8i7Ar.png" group-title="Movies",AWE Plus
 https://a-cdn.klowdtv.com/live1/awee/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Movies",B4U Movies (IN) Geo
-https://amg00877-b4unew-amg00877c2-lg-in-5260.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Movies",Bizzarro Movies (IT)
-https://minerva-bizzarromovies-1-it.lg.wurl.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Movies",Bref Cinema (FR)
-https://lagenceducourtmetrage-brefcinema-01-fr.lg.wurl.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Movies",Canela Cinema (AR)
-https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00658-canelamediainc-canelacinema-lgar/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Movies",Cinema Segreto (IT)
-https://minerva-cinemasegreto-1-it.lg.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Movies",Craction TV
 https://palatinmedia-cractiontv-lg.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Movies",Film Gold (CH)
@@ -6483,8 +6223,6 @@ https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01866-mainstreammedia-filmgoldch-lg
 https://amg00740-sofa-amg00740c8-lg-br-7321.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Movies",Filmzie (GB)
 https://filmzie-filmzie-1-gb.lg.wurl.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Movies",Free Movies Plus Geo
-https://amg02042-ottstudio-amg02042c6-lg-us-2808.playouts.now.amagi.tv/playlist/amg02042-ottstudiofast-freemoviesplus-lgus/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Movies",Great Movies! (GB) Geo
 https://amg01753-narrativeuk-amg01753c2-lg-gb-1832.playouts.now.amagi.tv/playlist/amg01753-narrativeuk-greatmovies-lggb/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Movies",Icon Film Classics (GB)
@@ -6501,12 +6239,8 @@ https://cdn-uw2-prod.tsv2.amagi.tv/linear/videosolu-movies4free-lg/playlist.m3u8
 https://amg00353-amg00353c42-lg-de-5243.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Movies",Mytime Movie Network alt Geo
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/xumo-host-mytime-lg/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Movies",New Movies
-https://newidco-newmovies-1-ca.lg.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Movies",Pop Flix (GB)
 https://signatureentertainment-popflix-1-gb.lg.wurl.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Movies",Rakuten Films Francais (FR)
-https://rakuten-films-francais-1-fr.lg.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="ShoutFactoryTV.us" tvg-logo="https://i.imgur.com/AgoGr6y.png" group-title="Movies",Shout! Factory TV
 https://d1s1wrpgemt9re.cloudfront.net/Shout_TV.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Movies",Sony One Cinema (BR)
@@ -6719,8 +6453,6 @@ https://jmp2.uk/stvp-GB36000101C
 https://jmp2.uk/stvp-GBBD2300001C0
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Music",30ATV Music Video Channel
 https://30a-tv.com/feeds/mwaretv/30atvmusic.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Music",B4U Music (IN) Geo
-https://amg00877-b4unew-amg00877c3-lg-in-5261.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Music",Electric Now Geo
 https://amg01705-amg01705c1-amgplt0020.playout.now3.amagi.tv/playlist/amg01705-amg01705c1-amgplt0020/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Music",The Cooks Country Channel Geo
@@ -6745,8 +6477,6 @@ https://cdn-uw2-prod.tsv2.amagi.tv/linear/tracetvAA-trace-urban-lg-de/playlist.m
 https://pb-ffpxvjshv4rxx.akamaized.net/Dog_Whisperer_with_Cesar_Millan.m3u8
 #EXTINF:-1 tvg-id="PBSNature.us" tvg-logo="https://i.imgur.com/Brry7cZ.png" group-title="Nature & Animals",PBS Nature
 https://amg02333-pbs-amg02333c11-firetv-us-4242.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="XUMO_99951315" tvg-logo="https://image.xumo.com/v1/channels/channel/99951315/300x300.webp?type=color_onBlack" group-title="Nature & Animals",World's Wildest Police Videos
-https://dbrb49pjoymg4.cloudfront.net/10001/99951315/hls/master.m3u8?ads.xumo_channelId=99951315&ads._fw_ifa_type=[IFA_TYPE]&ads._fw_did=[IFA]&ads.amznappId=[AMZN_APP_ID]&ads.lat=[LAT]&ads.lon=[LON]&ads.os=[OS]&ads.osv=[OS_VERSION]&ads.asnw=&ads.caid=worldswildestpolicevideos&ads.csid=xumo_[PLATFORM]_worldswildestpolicevideos_ssai&ads._fw_is_lat=0&ads._fw_us_privacy=[CCPA_Value]&ads._fw_coppa=0&ads.genre=Documentary,Crime,DO,Entertainment,GV,SM&ads._fw_content_category=[IAB_content_category]&ads._fw_content_language=[content_language]&ads._fw_content_genre=Documentary,Crime,DO,Entertainment,GV,SM&ads._fw_content_rating=[content_rating]&ads.xumo_contentId=260&ads.xumo_contentName=FilmRise&ads.xumo_providerId=260&ads.xumo_providerName=FilmRise&ads._fw_deviceMake=[device_make]&ads._fw_device_model=[device_model]&ads.channelId=99951315&ads.xumo_platform=[PLATFORM]&ads.site_id=[publica_site_id]&ads.appName=xumo&ads.appVersion=[APP_VERSION]&ads._fw_app_bundle=[app_bundle]&ads._fw_app_store_url=[app_store_url]
 #EXTINF:-1 tvg-id="BBCEarth.uk" tvg-logo="https://i.imgur.com/nGSsUd4.png" group-title="Nature & Animals",BBC Earth US
 https://amg00793-amg00793c6-firetv-us-4067.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="US2100010AB" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/US2100010AB_20260421T141944SQUARE.png" group-title="Nature & Animals",Brave Wilderness
@@ -6821,8 +6551,6 @@ https://jmp2.uk/plu-66289716039f940008cf20a2.m3u8
 https://amg26269-dogtv-amg26269c2-stirr-us-8504.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="GBBB5000002PL" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GBBB5000002PL_20261026T042440SQUARE.png" group-title="Nature & Animals",Wild Planet
 https://jmp2.uk/stvp-GBBB5000002PL
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Nature & Animals",Autentic Terramater Wild (AT)
-https://autentic-terramaterwild-1-at.lg.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Nature & Animals",BBC Dinos 24x7
 https://amg00793-amg00793c35-lg-us-6412.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Nature & Animals",LoveNature alt
@@ -6833,14 +6561,10 @@ https://stream.ads.ottera.tv/playlist.m3u8?network_id=5484
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01576-blueskyeenterta-naturetimeemea-lgch/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Nature & Animals",PBS Nature Geo
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01597-wnetnewyorkpubl-pbsnature-lgus/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Nature & Animals",Real Wild Geo
-https://amg00426-lds-amg00426c12-lg-au-2367.playouts.now.amagi.tv/playlist/amg00426-littledotstudiofast-realwildcc-lgau/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Nature & Animals",Real Wild (DK)
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00426-littledotstudio-realwild-lgdk/playlist.m3u8
 #EXTINF:-1 tvg-id="SamsungWildlife.us" tvg-logo="https://i.imgur.com/x06npU2.png" group-title="Nature & Animals",Samsung Wildlife
 https://pb-olm46bexcljjf.akamaized.net/Samsung_Wild_Life.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Nature & Animals",Terramatter Wild (CH)
-https://autentic-terramaterwild-1-ch.lg.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Nature & Animals",The Dog Whisperer with Cesar Millan Geo
 https://amg01201-cinedigm-amg01201c30-lg-us-5871.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="30AGeorgiaHollywoodReview.us" tvg-logo="https://images.axios.com/JiG3RuYBwpU_WZFeU6HHjt03FAU=/111x0:1191x1080/320x320/2023/11/09/1699558891265.jpg" group-title="News",30A Georgia Hollywood Review
@@ -6993,8 +6717,6 @@ https://dbrb49pjoymg4.cloudfront.net/10001/99951425/hls/playlist.m3u8?ads.xumo_c
 https://dbrb49pjoymg4.cloudfront.net/10001/99951424/hls/playlist.m3u8?ads.xumo_channelId=99951424&ads._fw_ifa_type=[IFA_TYPE]&ads._fw_did=[IFA]&ads.amznappId=[AMZN_APP_ID]&ads.lat=[LAT]&ads.lon=[LON]&ads.os=[OS]&ads.osv=[OS_VERSION]&ads.asnw=&ads.caid=FoxPhiladelphia&ads.csid=xumo_[PLATFORM]_FoxPhiladelphia_ssai&ads._fw_is_lat=[IS_LAT]&ads._fw_us_privacy=[CCPA_Value]&ads._fw_coppa=0&ads.genre=News,N,DN,Weather,Local,LocalNews,News-Local&ads._fw_content_category=[IAB_content_category]&ads._fw_content_language=[content_language]&ads._fw_content_genre=News,N,DN,Weather,Local,LocalNews,News-Local&ads._fw_content_rating=[content_rating]&ads.xumo_contentId=4159&ads.xumo_contentName=FoxPhiladelphia&ads.xumo_providerId=4159&ads.xumo_providerName=FoxPhiladelphia&ads._fw_deviceMake=[device_make]&ads._fw_device_model=[device_model]&ads.channelId=99951424&ads.xumo_platform=[PLATFORM]&ads.site_id=[publica_site_id]&ads.appName=xumo&ads.appVersion=[APP_VERSION]&ads._fw_app_bundle=[app_bundle]&ads._fw_app_store_url=[app_store_url]
 #EXTINF:-1 tvg-id="XUMO_99951419" tvg-logo="https://image.xumo.com/v1/channels/channel/99951419/300x300.webp?type=color_onBlack" group-title="News",FOX LOCAL Phoenix
 https://dbrb49pjoymg4.cloudfront.net/10001/99951419/hls/playlist.m3u8?ads.xumo_channelId=99951419&ads._fw_ifa_type=[IFA_TYPE]&ads._fw_did=[IFA]&ads.amznappId=[AMZN_APP_ID]&ads.lat=[LAT]&ads.lon=[LON]&ads.os=[OS]&ads.osv=[OS_VERSION]&ads.asnw=&ads.caid=FoxPhoenix&ads.csid=xumo_[PLATFORM]_FoxPhoenix_ssai&ads._fw_is_lat=[IS_LAT]&ads._fw_us_privacy=[CCPA_Value]&ads._fw_coppa=0&ads.genre=News,N,DN,Weather,Local,LocalNews,News-Local&ads._fw_content_category=[IAB_content_category]&ads._fw_content_language=[content_language]&ads._fw_content_genre=News,N,DN,Weather,Local,LocalNews,News-Local&ads._fw_content_rating=[content_rating]&ads.xumo_contentId=4154&ads.xumo_contentName=FoxPhoenix&ads.xumo_providerId=4154&ads.xumo_providerName=FoxPhoenix&ads._fw_deviceMake=[device_make]&ads._fw_device_model=[device_model]&ads.channelId=99951419&ads.xumo_platform=[PLATFORM]&ads.site_id=[publica_site_id]&ads.appName=xumo&ads.appVersion=[APP_VERSION]&ads._fw_app_bundle=[app_bundle]&ads._fw_app_store_url=[app_store_url]
-#EXTINF:-1 tvg-id="XUMO_99951422" tvg-logo="https://image.xumo.com/v1/channels/channel/99951422/300x300.webp?type=color_onBlack" group-title="News",FOX LOCAL San Francisco
-https://dbrb49pjoymg4.cloudfront.net/10001/99951422/hls/playlist.m3u8?ads.xumo_channelId=99951422&ads._fw_ifa_type=[IFA_TYPE]&ads._fw_did=[IFA]&ads.amznappId=[AMZN_APP_ID]&ads.lat=[LAT]&ads.lon=[LON]&ads.os=[OS]&ads.osv=[OS_VERSION]&ads.asnw=&ads.caid=FoxSanFrancisco&ads.csid=xumo_[PLATFORM]_FoxSanFrancisco_ssai&ads._fw_is_lat=[IS_LAT]&ads._fw_us_privacy=[CCPA_Value]&ads._fw_coppa=0&ads.genre=[News,N,DN,Weather,Local,LocalNews,News-Local&ads._fw_content_category=[IAB_content_category]&ads._fw_content_language=[content_language]&ads._fw_content_genre=News,N,DN,Weather,Local,LocalNews,News-Local&ads._fw_content_rating=[content_rating]&ads.xumo_contentId=4157&ads.xumo_contentName=FoxSanFrancisco&ads.xumo_providerId=4157&ads.xumo_providerName=FoxSanFrancisco&ads._fw_deviceMake=[device_make]&ads._fw_device_model=[device_model]&ads.channelId=99951422&ads.xumo_platform=[PLATFORM]&ads.site_id=[publica_site_id]&ads.appName=xumo&ads.appVersion=[APP_VERSION]&ads._fw_app_bundle=[app_bundle]&ads._fw_app_store_url=[app_store_url]
 #EXTINF:-1 tvg-id="XUMO_99951417" tvg-logo="https://image.xumo.com/v1/channels/channel/99951417/300x300.webp?type=color_onBlack" group-title="News",FOX LOCAL Seattle
 https://dbrb49pjoymg4.cloudfront.net/10001/99951417/hls/playlist.m3u8?ads.xumo_channelId=99951417&ads._fw_ifa_type=[IFA_TYPE]&ads._fw_did=[IFA]&ads.amznappId=[AMZN_APP_ID]&ads.lat=[LAT]&ads.lon=[LON]&ads.os=[OS]&ads.osv=[OS_VERSION]&ads.asnw=&ads.caid=FoxSeattle&ads.csid=xumo_[PLATFORM]_FoxSeattle_ssai&ads._fw_is_lat=[IS_LAT]&ads._fw_us_privacy=[CCPA_Value]&ads._fw_coppa=0&ads.genre=News,N,DN,Weather,Local,LocalNews,News-Local&ads._fw_content_category=[IAB_content_category]&ads._fw_content_language=[content_language]&ads._fw_content_genre=News,N,DN,Weather,Local,LocalNews,News-Local&ads._fw_content_rating=[content_rating]&ads.xumo_contentId=4151&ads.xumo_contentName=FoxSeattle&ads.xumo_providerId=4151&ads.xumo_providerName=FoxSeattle&ads._fw_deviceMake=[device_make]&ads._fw_device_model=[device_model]&ads.channelId=99951417&ads.xumo_platform=[PLATFORM]&ads.site_id=[publica_site_id]&ads.appName=xumo&ads.appVersion=[APP_VERSION]&ads._fw_app_bundle=[app_bundle]&ads._fw_app_store_url=[app_store_url]
 #EXTINF:-1 tvg-id="XUMO_99951416" tvg-logo="https://image.xumo.com/v1/channels/channel/99951416/300x300.webp?type=color_onBlack" group-title="News",FOX LOCAL Tampa Bay
@@ -7119,8 +6841,6 @@ youtube:RLYOSzBmFow
 https://d37kx062o4ii0p.cloudfront.net/master.m3u8
 #EXTINF:-1 tvg-id="TopStoriesbyNewsy.us" tvg-logo="https://i.imgur.com/UfN6aAi.png" group-title="News",Top Stories by Newsy
 https://content.uplynk.com/channel/33c48f602cfd4474b957eb4ad999caf8.m3u8
-#EXTINF:-1 tvg-id="XUMO_99991147" tvg-logo="https://image.xumo.com/v1/channels/channel/99991147/300x300.webp?type=color_onBlack" group-title="News",TYT
-https://dbrb49pjoymg4.cloudfront.net/10001/99991147/hls/playlist.m3u8?ads.xumo_channelId=99991147a&ads._fw_ifa_type=[IFA_TYPE]&ads._fw_did=[IFA]&ads.amznappId=[AMZN_APP_ID]&ads.lat=[LAT]&ads.lon=[LON]&ads.os=[OS]&ads.osv=[OS_VERSION]&ads.asnw=&ads.caid=TYT&ads.csid=xumo_[PLATFORM]_TYT_ssai&ads._fw_is_lat=[IS_LAT]&ads._fw_us_privacy=[CCPA_Value]&ads._fw_coppa=0&ads.genre=News,N,DN,Local,LocalNews,News-Local&ads._fw_content_category=[IAB_content_category]&ads._fw_content_language=[content_language]&ads._fw_content_genre=News,N,DN,Local,LocalNews,News-Local&ads._fw_content_rating=[content_rating]&ads.xumo_contentId=16&ads.xumo_contentName=TYT&ads.xumo_providerId=16&ads.xumo_providerName=TYT&ads._fw_deviceMake=[device_make]&ads._fw_device_model=[device_model]&ads.channelId=99991147&ads.xumo_platform=[PLATFORM]&ads.site_id=[publica_site_id]&ads.appName=xumo&ads.appVersion=[APP_VERSION]&ads._fw_app_bundle=[app_bundle]&ads._fw_app_store_url=[app_store_url]
 #EXTINF:-1 tvg-id="USBA30002142" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/USBA30002142_20250325T020252SQUARE.png" group-title="News",TYT Network
 https://jmp2.uk/stvp-USBA30002142
 #EXTINF:-1 tvg-id="UNWebTV.us" tvg-logo="https://i.imgur.com/UcAwBep.png" group-title="News",UN Web TV
@@ -7265,8 +6985,6 @@ https://amg00327-coxmediagroup-wsocbreakingnews-vizious-ni1pz.amagi.tv/playlist/
 https://jmp2.uk/stvp-GB2600019ON
 #EXTINF:-1 tvg-id="MeritStreet.us" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/1/1d/Merit_Street_Media_2024_1.svg/revision/latest/scale-to-width-down/512" group-title="News",Merit Street
 https://d9069ugodwkju.cloudfront.net/Merit_Street.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="News",Euronews World Geo
-https://amg00882-amg00882c2-lg-au-4259.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="NTDTVCanada.us" tvg-logo="https://i.imgur.com/iyFXcDy.png" group-title="News",NTD TV Canada
 https://live.ntdtv.com/mllive860/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Relax & Ambient",FREE Vibes Nature
@@ -7511,8 +7229,6 @@ https://rpn.bozztv.com/gusa/gusa-tvswesternmovies/index.m3u8
 https://jmp2.uk/stvp-US190000918
 #EXTINF:-1 tvg-id="USBC3200020QF" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/USBC3200020QF_20250623T224734SQUARE.png" group-title="Shows: Classic TV",Western Bound
 https://jmp2.uk/stvp-USBC3200020QF
-#EXTINF:-1 tvg-id="XUMO_99951160" tvg-logo="https://image.xumo.com/v1/channels/channel/99951160/300x300.webp?type=color_onBlack" group-title="Shows: Classic TV",Western Bound Wrangled by INSP
-https://dbrb49pjoymg4.cloudfront.net/10001/99951160/hls/cw.m3u8?ads.xumo_channelId=99951160&ads._fw_ifa_type=[IFA_TYPE]&ads._fw_did=[IFA]&ads.amznappId=[AMZN_APP_ID]&ads.lat=[LAT]&ads.lon=[LON]&ads.os=[OS]&ads.osv=[OS_VERSION]&ads.asnw=&ads.caid=ImagicommEntCowboyWay&ads.csid=xumo_[PLATFORM]_ImagicommEntCowboyWay_ssai&ads._fw_is_lat=[IS_LAT]&ads._fw_us_privacy=[CCPA_Value]&ads._fw_coppa=0&ads.genre=Western,EW,Entertainment,GV,Drama,GD,Movie,Movies,FF&ads._fw_content_category=[IAB_content_category]&ads._fw_content_language=[content_language]&ads._fw_content_genre=Western,EW,Entertainment,GV,Drama,GD,Movie,Movies,FF&ads._fw_content_rating=[content_rating]&ads.xumo_contentId=3790&ads.xumo_contentName=ImagicommEntCowboyWay&ads.xumo_providerId=3790&ads.xumo_providerName=ImagicommEntCowboyWay&ads._fw_deviceMake=[device_make]&ads._fw_device_model=[device_model]&ads.channelId=99951160&ads.xumo_platform=[PLATFORM]&ads.site_id=[publica_site_id]&ads.appName=xumo&ads.appVersion=[APP_VERSION]&ads._fw_app_bundle=[app_bundle]&ads._fw_app_store_url=[app_store_url]
 #EXTINF:-1 tvg-id="WesternTV.us" tvg-logo="https://i.imgur.com/nNy9oTx.png" group-title="Shows: Classic TV",Western TV
 https://jmp2.uk/plu-5e8df4bc16e34700077e77d3.m3u8
 #EXTINF:-1 tvg-id="US4500003B0" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/US4500003B0_20260421T133654SQUARE.png" group-title="Shows: Classic TV",Wild West TV
@@ -7551,8 +7267,6 @@ https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00145-fremantlemedian-baywatch-lgca
 https://amg00654-itv-amg00654c22-lg-gb-4066.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Classic TV",Duck Dynasty Geo
 https://amg00276-aenetwork-amg00276c2-lg-ca-3644.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Classic TV",The Bob Ross Channel alt Geo
-https://cdn-uw2-prod.tsv2.amagi.tv/linear/xumo-host-bobross-lg/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Classic TV",The Conners Geo
 https://amg00353-amg00353c36-lg-us-6064.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="TheCW.us" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/The_CW_2024.svg/960px-The_CW_2024.svg.png" group-title="Shows: Classic TV",The CW
@@ -7655,8 +7369,6 @@ https://du1gyxfing4ke.cloudfront.net/scheduler/scheduleMaster/152.m3u8
 https://jmp2.uk/plu-634f3011f4fff20007431641.m3u8
 #EXTINF:-1 tvg-id="US3500021O4" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/US3500021O4_20261208T205213SQUARE.png" group-title="Shows: Comedy",Jimmy Fallon TV
 https://jmp2.uk/stvp-US3500021O4
-#EXTINF:-1 tvg-id="XUMO_99991176" tvg-logo="https://image.xumo.com/v1/channels/channel/99991176/300x300.webp?type=color_onBlack" group-title="Shows: Comedy",Just for Laughs Comedy
-https://dbrb49pjoymg4.cloudfront.net/10001/99991176/hls/master.m3u8?includeAssetTags=true&ads.xumo_channelId=99991176&ads._fw_ifa_type=[IFA_TYPE]&ads._fw_did=[IFA]&ads.amznappId=[AMZN_APP_ID]&ads.lat=[LAT]&ads.lon=[LON]&ads.os=[OS]&ads.osv=[OS_VERSION]&ads.asnw=&ads.caid=JustForLaughs&ads.csid=xumo_[PLATFORM]_JustForLaughs_ssai&ads._fw_is_lat=0&ads._fw_us_privacy=[CCPA_Value]&ads._fw_coppa=0&ads.genre=[CONTENT_IMDB_GENRE]&ads._fw_content_category=[IAB_content_category]&ads._fw_content_language=[content_language]&ads._fw_content_genre=[content_genre]&ads._fw_content_rating=[content_rating]&ads.xumo_contentId=117&ads.xumo_contentName=JustForLaughs&ads.xumo_providerId=117&ads.xumo_providerName=JustForLaughs&ads._fw_deviceMake=[device_make]&ads._fw_device_model=[device_model]&ads.channelId=99991176&ads.xumo_platform=[PLATFORM]&ads.site_id=[publica_site_id]&ads.appName=xumo&ads.appVersion=[APP_VERSION]&ads._fw_app_bundle=[app_bundle]&ads._fw_app_store_url=[app_store_url]
 #EXTINF:-1 tvg-id="JustforLaughsGags.us" tvg-logo="https://i.imgur.com/HjVEVMJ.png" group-title="Shows: Comedy",Just for Laughs Gags
 https://streams2.sofast.tv/ptnr-yupptv/title-JUST_FOR_LAUGHS_GAGS_YUPPTV/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/2790d143-5874-4146-bf91-9063c52b2f15/manifest.m3u8
 #EXTINF:-1 tvg-id="KevinHartsLOLNetwork.us" tvg-logo="https://i.imgur.com/Tiy3Ur2.png" group-title="Shows: Comedy",Kevin Hart's LOL! Network
@@ -7743,8 +7455,6 @@ https://rpn.bozztv.com/gusa/gusa-tvscomedy/index.m3u8
 https://jmp2.uk/plu-6a8dd1d49547fd4fecc14d86.m3u8
 #EXTINF:-1 tvg-id="6ad7a97aa9b3de1ec8f609ad" tvg-logo="https://images.pluto.tv/channels/6ad7a97aa9b3de1ec8f609ad/colorLogoPNG_1793382889086.png" group-title="Shows: Comedy",Whose Line Is It Anyway
 https://jmp2.uk/plu-6ad7a97aa9b3de1ec8f609ad.m3u8
-#EXTINF:-1 tvg-id="XUMO_99951403" tvg-logo="https://image.xumo.com/v1/channels/channel/99951403/300x300.webp?type=color_onBlack" group-title="Shows: Comedy",WITZ Comedy TV
-https://dbrb49pjoymg4.cloudfront.net/10001/99951403/hls/playlist.m3u8?ads.xumo_channelId=99951403&ads._fw_ifa_type=[IFA_TYPE]&ads._fw_did=[IFA]&ads.amznappId=[AMZN_APP_ID]&ads.lat=[LAT]&ads.lon=[LON]&ads.os=[OS]&ads.osv=[OS_VERSION]&ads.asnw=&ads.caid=BestEverChannelsWITZComedyTV&ads.csid=xumo_[PLATFORM]_BestEverChannelsWITZComedyTV_ssai&ads._fw_is_lat=[IS_LAT]&ads._fw_us_privacy=[CCPA_Value]&ads._fw_coppa=0&ads.genre=[CONTENT_IMDB_GENRE]&ads._fw_content_category=[IAB_content_category]&ads._fw_content_language=[content_language]&ads._fw_content_genre=[content_genre]&ads._fw_content_rating=[content_rating]&ads.xumo_contentId=4215&ads.xumo_contentName=BestEverChannelsWITZComedyTV&ads.xumo_providerId=4215&ads.xumo_providerName=BestEverChannelsWITZComedyTV&ads._fw_deviceMake=[device_make]&ads._fw_device_model=[device_model]&ads.channelId=99951403&ads.xumo_platform=[PLATFORM]&ads.site_id=[publica_site_id]&ads.appName=xumo&ads.appVersion=[APP_VERSION]&ads._fw_app_bundle=[app_bundle]&ads._fw_app_store_url=[app_store_url]
 #EXTINF:-1 tvg-id="XUMO_99991105" tvg-logo="https://image.xumo.com/v1/channels/channel/99991105/300x300.webp?type=color_onBlack" group-title="Shows: Comedy",Xumo Free Comedy TV
 https://dbrb49pjoymg4.cloudfront.net/10001/99991105/hls/master.m3u8?includeAssetTags=true&ads.xumo_channelId=99991105&ads._fw_ifa_type=[IFA_TYPE]&ads._fw_did=[IFA]&ads.amznappId=[AMZN_APP_ID]&ads.lat=[LAT]&ads.lon=[LON]&ads.os=[OS]&ads.osv=[OS_VERSION]&ads.asnw=&ads.caid=XumoFreeComedyTV&ads.csid=xumo_[PLATFORM]_XumoFreeComedyTV_ssai&ads._fw_is_lat=[IS_LAT]&ads._fw_us_privacy=[CCPA_Value]&ads._fw_coppa=0&ads.genre=[CONTENT_IMDB_GENRE]&ads._fw_content_category=[IAB_content_category]&ads._fw_content_language=[content_language]&ads._fw_content_genre=[content_genre]&ads._fw_content_rating=[content_rating]&ads.xumo_contentId=5&ads.xumo_contentName=XumoFreeComedyTV&ads.xumo_providerId=5&ads.xumo_providerName=XumoFreeComedyTV&ads._fw_deviceMake=[device_make]&ads._fw_device_model=[device_model]&ads.channelId=99991105&ads.xumo_platform=[PLATFORM]&ads.site_id=[publica_site_id]&ads.appName=xumo&ads.appVersion=[APP_VERSION]&ads._fw_app_bundle=[app_bundle]&ads._fw_app_store_url=[app_store_url]
 #EXTINF:-1 tvg-id="AdultSwimAquaTeenHungerForce.us" tvg-logo="https://i.imgur.com/cvnniFH.png" group-title="Shows: Comedy",Adult Swim Aqua Teen Hunger Force
@@ -7799,12 +7509,6 @@ https://jmp2.uk/stvp-GB300005ZR
 https://jmp2.uk/stvp-GBBD3100003J5
 #EXTINF:-1 tvg-id="AdultSwimOffTheAir.us" tvg-logo="https://i.imgur.com/X2qhBpO.png" group-title="Shows: Comedy",Adult Swim Off The Air
 https://adultswim-vodlive.cdn.turner.com/live/off-the-air/stream.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Comedy",Comedy and Shows (AT) Geo
-https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00627-banijaygroup-comedyandshows-lgat/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Comedy",Comedy Dynamics Geo
-https://cinedigm-comedydynamics-lg-ca.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Comedy",Hit Sitcoms Geo
-https://amg00136-wbd-amg00136c46-lg-us-5707.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="108bd1c824eaca47592ec02c00f0a18a" tvg-logo="https://images.sr.roku.com/idType/roku-trc/context/trc/id/108bd1c824eaca47592ec02c00f0a18a/https%3A%2F%2Fimage.roku.com%2Fbh-uploads%2Fproduction%2FinfoHUDLogo%2F1747839494339_InTheHeatOfTheNight_HUDLogo_Centered_260x147.png" group-title="Shows: Crime & Mystery",In The Heat of the Night
 https://jmp2.uk/rok-108bd1c824eaca47592ec02c00f0a18a.m3u8
 #EXTINF:-1 tvg-id="XUMO_99951518" tvg-logo="https://image.xumo.com/v1/channels/channel/99951518/300x300.webp?type=color_onBlack" group-title="Shows: Crime & Mystery",20/20
@@ -7841,8 +7545,6 @@ https://pb-ab2qxzv3xf291.akamaized.net/Cold_Case_Files.m3u8
 https://jmp2.uk/plu-5c37d6712de254456f7ec340.m3u8
 #EXTINF:-1 tvg-id="Cops.us" tvg-logo="https://i.imgur.com/J3XO6V2.png" group-title="Shows: Crime & Mystery",Cops
 https://jmp2.uk/plu-6400bc50953da40008b94668.m3u8
-#EXTINF:-1 tvg-id="XUMO_99951233" tvg-logo="https://image.xumo.com/v1/channels/channel/99951233/300x300.webp?type=color_onBlack" group-title="Shows: Crime & Mystery",Court TV Legendary Trials
-https://dbrb49pjoymg4.cloudfront.net/10001/99951233/hls/playlist.m3u8?ads.xumo_channelId=99951233&ads._fw_ifa_type=[IFA_TYPE]&ads._fw_did=[IFA]&ads.amznappId=[AMZN_APP_ID]&ads.lat=[LAT]&ads.lon=[LON]&ads.os=[OS]&ads.osv=[OS_VERSION]&ads.asnw=&ads.caid=ScrippsCourtTVLegendaryTrials&ads.csid=xumo_[PLATFORM]_ScrippsCourtTVLegendaryTrials_ssai&ads._fw_is_lat=[IS_LAT]&ads._fw_us_privacy=[CCPA_Value]&ads._fw_coppa=0&ads.genre=Documentary,Crime,DO,Entertainment,GV,SM&ads._fw_content_category=[IAB_content_category]&ads._fw_content_language=[content_language]&ads._fw_content_genre=Documentary,Crime,DO,Entertainment,GV,SM&ads._fw_content_rating=[content_rating]&ads.xumo_contentId=3924&ads.xumo_contentName=ScrippsCourtTVLegendaryTrials&ads.xumo_providerId=3924&ads.xumo_providerName=ScrippsCourtTVLegendaryTrials&ads._fw_deviceMake=[device_make]&ads._fw_device_model=[device_model]&ads.channelId=99951233&ads.xumo_platform=[PLATFORM]&ads.site_id=[publica_site_id]&ads.appName=xumo&ads.appVersion=[APP_VERSION]&ads._fw_app_bundle=[app_bundle]&ads._fw_app_store_url=[app_store_url]
 #EXTINF:-1 tvg-id="USAK3508703A" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/USAK3508703A_20261009T160516SQUARE.png" group-title="Shows: Crime & Mystery",Crime 24/7
 https://jmp2.uk/stvp-USAK3508703A
 #EXTINF:-1 tvg-id="6ad79f775db95e3dac2ae44c" tvg-logo="https://images.pluto.tv/channels/6ad79f775db95e3dac2ae44c/colorLogoPNG_1793381685424.png" group-title="Shows: Crime & Mystery",Crime Scenes
@@ -8029,8 +7731,6 @@ https://jmp2.uk/stvp-GB4900001NW
 https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/4da91549-1762-4d60-b8b7-db07ef7ee64b/manifest.m3u8
 #EXTINF:-1 tvg-id="GB3700011PO" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GB3700011PO_20251111T012230SQUARE.png" group-title="Shows: Crime & Mystery",Evidence of Evil
 https://jmp2.uk/stvp-GB3700011PO
-#EXTINF:-1 tvg-id="GB3000370X" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GB3000370X_20260707T052040SQUARE.png" group-title="Shows: Crime & Mystery",GREAT! Mystery
-https://jmp2.uk/stvp-GB3000370X
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Crime & Mystery",I Survived… by A&E
 https://d1ewp56x5c748d.cloudfront.net/v1/aenetworks_i_survived_1/samsungheadend_us/latest/main/hls/playlist.m3u8
 #EXTINF:-1 tvg-id="IONMystery.us" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/ION_Mystery_logo.svg/960px-ION_Mystery_logo.svg.png" group-title="Shows: Crime & Mystery",ION Mystery
@@ -8079,8 +7779,6 @@ https://amg01583-localnow-amg01583c19-lg-us-1395.playouts.now.amagi.tv/playlist/
 https://amg01821-lovetv-amg01821c16-lg-fr-3211.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Crime & Mystery",Nash Bridges Channel Geo
 https://amg00353-amg00353c35-lg-us-3864.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Crime & Mystery",Real Crime Geo
-https://amg00426-lds-amg00426c7-lg-au-2371.playouts.now.amagi.tv/playlist/amg00426-littledotstudiofast-realcrimebeta-lgau/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Crime & Mystery",Runtime Crime Portuguese (BR)
 https://run-cr-br-lgchannels.otteravision.com/run/cr_br/cr_br.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Crime & Mystery",Storie Criminali (IT) Geo
@@ -8089,8 +7787,6 @@ https://amg01821-lovetv-amg01821c21-lg-it-3263.playouts.now.amagi.tv/playlist.m3
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00609-palatinmediafil-toptruecrime-lgch/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Crime & Mystery",Top True Crime (DE)
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00609-palatinmediafil-toptruecrime-lgde/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Crime & Mystery",Total Crime Geo
-https://bam-totalcrime-lg-us.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="TrueCrimeNow.us" tvg-logo="https://i.imgur.com/Y6Hix17.png" group-title="Shows: Crime & Mystery",True Crime Now
 https://amg00376-magellan-amg00376c12-samsung-au-1725.playouts.now.amagi.tv/playlist/amg00376-magellantv-truecrimenowaunzin-samsungau/playlist.m3u8
 #EXTINF:-1 tvg-id="XUMO_99991659" tvg-logo="https://image.xumo.com/v1/channels/channel/99991659/300x300.webp?type=color_onBlack" group-title="Shows: Drama",25 Words or Less
@@ -8143,8 +7839,6 @@ https://jmp2.uk/stvp-US4500001DM
 https://jmp2.uk/stvp-US300068X7
 #EXTINF:-1 tvg-id="eb1dbd690001553eacdf32d7b155b933" tvg-logo="https://images.sr.roku.com/idType/roku-trc/context/trc/id/eb1dbd690001553eacdf32d7b155b933/https%3A%2F%2Fimage.roku.com%2Fbh-uploads%2Fproduction%2FinfoHUDLogo%2F1659742235158_Whitt_Hansen_-_SparkTVLogo_HUD_2_v2.png" group-title="Shows: Drama",SPARK TV
 https://jmp2.uk/rok-eb1dbd690001553eacdf32d7b155b933.m3u8
-#EXTINF:-1 tvg-id="XUMO_99951400" tvg-logo="https://image.xumo.com/v1/channels/channel/99951400/300x300.webp?type=color_onBlack" group-title="Shows: Drama",The Ellen Channel
-https://dbrb49pjoymg4.cloudfront.net/10001/99951400/hls/playlist.m3u8?ads.xumo_channelId=99951400&ads._fw_ifa_type=[IFA_TYPE]&ads._fw_did=[IFA]&ads.amznappId=[AMZN_APP_ID]&ads.lat=[LAT]&ads.lon=[LON]&ads.os=[OS]&ads.osv=[OS_VERSION]&ads.asnw=&ads.caid=WBDTheEllenChannel&ads.csid=xumo_[PLATFORM]_WBDTheEllenChannel_ssai&ads._fw_is_lat=[IS_LAT]&ads._fw_us_privacy=[CCPA_Value]&ads._fw_coppa=0&ads.genre=[CONTENT_IMDB_GENRE]&ads._fw_content_category=[IAB_content_category]&ads._fw_content_language=[content_language]&ads._fw_content_genre=[content_genre]&ads._fw_content_rating=[content_rating]&ads.xumo_contentId=4208&ads.xumo_contentName=WBDTheEllenChannel&ads.xumo_providerId=4208&ads.xumo_providerName=WBDTheEllenChannel&ads._fw_deviceMake=[device_make]&ads._fw_device_model=[device_model]&ads.channelId=99951400&ads.xumo_platform=[PLATFORM]&ads.site_id=[publica_site_id]&ads.appName=xumo&ads.appVersion=[APP_VERSION]&ads._fw_app_bundle=[app_bundle]&ads._fw_app_store_url=[app_store_url]
 #EXTINF:-1 tvg-id="XUMO_99951408" tvg-logo="https://image.xumo.com/v1/channels/channel/99951408/300x300.webp?type=color_onBlack" group-title="Shows: Drama",The Osbournes
 https://dbrb49pjoymg4.cloudfront.net/10001/99951408/hls/master.m3u8?ads.xumo_channelId=99951408&ads._fw_ifa_type=[IFA_TYPE]&ads._fw_did=[IFA]&ads.amznappId=[AMZN_APP_ID]&ads.lat=[LAT]&ads.lon=[LON]&ads.os=[OS]&ads.osv=[OS_VERSION]&ads.asnw=&ads.caid=BanijayTheOsbournes&ads.csid=xumo_[PLATFORM]_BanijayTheOsbournes_ssai&ads._fw_is_lat=[IS_LAT]&ads._fw_us_privacy=[CCPA_Value]&ads._fw_coppa=0&ads.genre=Reality,Drama,GD,Entertainment,GV,Reality-TV,Reality+Shows&ads._fw_content_category=[IAB_content_category]&ads._fw_content_language=[content_language]&ads._fw_content_genre=Reality,Drama,GD,Entertainment,GV,Reality-TV,Reality+Shows&ads._fw_content_rating=[content_rating]&ads.xumo_contentId=4221&ads.xumo_contentName=BanijayTheOsbournes&ads.xumo_providerId=4221&ads.xumo_providerName=BanijayTheOsbournes&ads._fw_deviceMake=[device_make]&ads._fw_device_model=[device_model]&ads.channelId=99951408&ads.xumo_platform=[PLATFORM]&ads.site_id=[publica_site_id]&ads.appName=xumo&ads.appVersion=[APP_VERSION]&ads._fw_app_bundle=[app_bundle]&ads._fw_app_store_url=[app_store_url]
 #EXTINF:-1 tvg-id="XUMO_99991745" tvg-logo="https://image.xumo.com/v1/channels/channel/99991745/300x300.webp?type=color_onBlack" group-title="Shows: Drama",The Wu Tang Collection TV
@@ -8183,8 +7877,6 @@ https://live-manifest.production-public.tubi.io/live/a8250c51-f628-4936-97cb-67a
 https://a-cdn.klowdtv.com/live2/greattv_720p/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Drama",HeartFelt TV
 https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/74c455d4-625a-448a-8ba7-d086e6462245/manifest.m3u8
-#EXTINF:-1 tvg-id="CA34000033Z" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA34000033Z_20261210T171344SQUARE.png" group-title="Shows: Drama",Hearties
-https://jmp2.uk/stvp-CA34000033Z
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Drama",In The Black Network
 https://stream.ads.ottera.tv/playlist.m3u8?content_livestream=1&network_id=16206
 #EXTINF:-1 tvg-id="INSP.us" tvg-logo="https://i.imgur.com/YgOC51j.png" group-title="Shows: Drama",INSP
@@ -8239,10 +7931,6 @@ https://amg00437-amg00437c3-firetv-us-5409.playouts.now.amagi.tv/playlist.m3u8
 https://dbrb49pjoymg4.cloudfront.net/10001/99951379/hls/playlist.m3u8?ads.xumo_channelId=99951379&ads._fw_ifa_type=[IFA_TYPE]&ads._fw_did=[IFA]&ads.amznappId=[AMZN_APP_ID]&ads.lat=[LAT]&ads.lon=[LON]&ads.os=[OS]&ads.osv=[OS_VERSION]&ads.asnw=&ads.caid=TVOneStarsandStories&ads.csid=xumo_[PLATFORM]_TVOneStarsandStories_ssai&ads._fw_is_lat=[IS_LAT]&ads._fw_us_privacy=[CCPA_Value]&ads._fw_coppa=0&ads.genre=[CONTENT_IMDB_GENRE]&ads._fw_content_category=[IAB_content_category]&ads._fw_content_language=[content_language]&ads._fw_content_genre=[content_genre]&ads._fw_content_rating=[content_rating]&ads.xumo_contentId=4176&ads.xumo_contentName=TVOneStarsandStories&ads.xumo_providerId=4176&ads.xumo_providerName=TVOneStarsandStories&ads._fw_deviceMake=[device_make]&ads._fw_device_model=[device_model]&ads.channelId=99951379&ads.xumo_platform=[PLATFORM]&ads.site_id=[publica_site_id]&ads.appName=xumo&ads.appVersion=[APP_VERSION]&ads._fw_app_bundle=[app_bundle]&ads._fw_app_store_url=[app_store_url]
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Drama",AMC Stories
 https://amc-amcpresents-1-us.lg.wurl.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Drama",Bachelor Nation Geo
-https://amg00136-wbd-amg00136c28-lg-us-1932.playouts.now.amagi.tv/playlist/amg00136-warnerbrothersdiscovery-warnerbrostvbachelornation-lgus/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Drama",Canela TV Pasion Latina? to id Geo
-https://amg00658-amg00658c3-lg-us-3416.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="CCTV.us" tvg-logo="" group-title="Shows: Drama",CC-TV
 https://cdn3.wowza.com/5/cHYzekYzM2kvTVFH/charlotte/G0055_009/playlist.m3u8
 #EXTINF:-1 tvg-id="Clarity4K.us" tvg-logo="https://i.imgur.com/M87kbVk.png" group-title="Shows: Drama",Clarity 4K
@@ -8253,12 +7941,8 @@ https://amg00353-amg00353c40-lg-us-4998.playouts.now.amagi.tv/playlist.m3u8
 https://amg00276-aenetwork-amg00276c15-lg-ca-3643.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Drama",Evolution Earth (NL)
 https://amg00276-aenetwork-amg00276c15-lg-nl-3757.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Drama",Fashion TV (BE)
-https://fashiontv-fashiontv-5-be.lg.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="FastTV.us" tvg-logo="https://us1-prod-images.disco-api.com/2020/7/13/4f26aaf2-a993-480d-9675-0d501fb8d86f.png?bf=0&f=png&p=true&q=85&w=250" group-title="Shows: Drama",Fast TV
 https://live-manifest.production-public.tubi.io/live/e7be5ad5-9044-4151-95d4-a9aae10ab0a5/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Drama",Free TV Accion (AR) Geo
-https://amg01024-olympusat-amg01024c2-lg-ar-1118.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Drama",Great Romance! (GB) Geo
 https://amg01753-narrativeuk-amg01753c3-lg-gb-1833.playouts.now.amagi.tv/playlist/amg01753-narrativeuk-greatchristmas-lggb/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Drama",LocalNow - Grand Junction Geo
@@ -8269,12 +7953,6 @@ https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01821-lovetvchannels-lovewineusuk-l
 https://amg01438-amg01438c21-vizio-us-10907.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="PixLTV.us" tvg-logo="https://i.imgur.com/ysRh3Nl.png" group-title="Shows: Drama",PixL TV
 https://frndlymsl.akamaized.net/hls/live/2006426/pixlmsl/pixlmsl/playlist.m3u8?hdnts=st=1606053234~exp=3216054041~acl=*~hmac=208d261d9f98d76a5ac30aa2ce51751f88ee50cfc24812b7cbea8b0397489a07
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Drama",Rakuten Romance (DE)
-https://rakuten-romance-3-de.lg.wurl.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Drama",Rakuten Thriller (DE)
-https://rakuten-thriller-3-de.lg.wurl.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Drama",Real Stories (DK)
-https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00426-littledotstudio-realstories-lgdk/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Drama",Runtime Romance Portuguese (BR)
 https://run-ro-br-lgchannels.otteravision.com/run/ro_br/ro_br.m3u8
 #EXTINF:-1 tvg-id="RVTV.us" tvg-logo="https://i.imgur.com/pBBb0wx.png" group-title="Shows: Drama",RVTV
@@ -8289,14 +7967,8 @@ https://wurlcandlelight.global.transmit.live/hls/68714af3296cf9171b9d7de5/playli
 https://rightsboosterltd-scl-1-au.lg.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Drama",Sweet Escapes Geo
 https://amg00136-wbd-amg00136c10-lg-us-1934.playouts.now.amagi.tv/playlist/amg00136-warnerbrothersdiscovery-warnerbrostvsweetescapes-lgus/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Drama",Television Concientes (BR) Geo
-https://television-concientes-lgbr.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Drama",Television Concientes (ES)
-https://television-concientes-lgspain.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="TheGrioTV.us" tvg-logo="https://i.imgur.com/8nqbi9b.png" group-title="Shows: Drama",TheGrio TV
 https://a-cdn.klowdtv.com/live2/thegrio_720p/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Drama",True Lives (GB) Geo
-https://amg00654-itv-amg00654c18-lg-gb-2689.playouts.now.amagi.tv/playlist/amg00654-itvstudiosfast-truelives-lggb/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Drama",Wedo Big Stories (IT)
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00735-videosolutionsa-wedobigstories-lgit/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Drama",Wedo Big Stories (SE) Geo
@@ -8405,8 +8077,6 @@ https://amg00143-younghollywoodfast-amg00143c1-cineverse-us-946.playouts.now.ama
 https://rpn.bozztv.com/gusa/gusa-celebrityscene/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Game Shows & Talk",Deal Masters (GB) Geo
 https://amg00841-aeemea-amg00841c8-lg-gb-3889.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Game Shows & Talk",Deal or no Deal Geo
-https://amg00627-banijay-amg00627c2-lg-au-1972.playouts.now.amagi.tv/playlist/amg00627-banijayfast-dealornodeal-lgau/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Game Shows & Talk",Deal or no Deal alt ? Geo
 https://amg00627-banijay-amg00627c22-lg-au-3875.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Game Shows & Talk",Family Feud Classic Geo
@@ -8419,14 +8089,8 @@ https://amg00145-amg00145c22-lg-ca-5663.playouts.now.amagi.tv/playlist.m3u8
 https://amg00514-amg00514c1-lg-au-4898.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Game Shows & Talk",Nosey International Geo
 https://nosey-intl-1-lg.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Game Shows & Talk",Paternity Court Geo
-https://amg00497-amg00497c1-amgplt0023.playout.now3.amagi.tv/playlist/amg00497-amg00497c1-amgplt0023/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Game Shows & Talk",Real Nosey Geo
 https://realnosey-lg.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Game Shows & Talk",Talk TV (GB) Geo
-https://amg00738-newsuk-amg00738c1-lg-gb-3426.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Game Shows & Talk",The Graham Norton Show (AT) Geo
-https://amg00654-itv-amg00654c3-lg-at-956.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Game Shows & Talk",The Price is Right Barker Era Geo
 https://amg00145-amg00145c20-lg-ca-5661.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Game Shows & Talk",The Price is Right Drew Carey Geo
@@ -8521,10 +8185,6 @@ https://amg00353-amg00353c18-lg-ca-3370.playouts.now.amagi.tv/playlist.m3u8
 https://amg00136-wbd-amg00136c13-lg-us-1938.playouts.now.amagi.tv/playlist/amg00136-warnerbrothersdiscovery-warnerbrostvghostsarereal-lgus/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Horror & Paranormal",Haunt TV alt
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00090-blueantllc-haunttv-lgus/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Horror & Paranormal",Horrorfy (CL) Geo
-https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01024-olympusat-horrorfycl-lgcl/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Horror & Paranormal",River Monsters Germany (DE) Geo
-https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00654-itvstudios-rivermonstergermany-lgde/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Horror & Paranormal",Screamin
 https://zylo-screamin-lg.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Horror & Paranormal",Screamin Geo
@@ -8741,8 +8401,6 @@ https://jmp2.uk/stvp-GB2600013BO
 https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/a985e052-6868-4365-ac45-52afe9008b25/manifest.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Sci-Fi & Fantasy",Space Series
 https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/18d329ef-d478-413c-b68f-c123494ac434/manifest.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Sci-Fi & Fantasy",MST3k Geo
-https://amg00163-shoutfactoryfast-amg00163c4-lg-us-858.playouts.now.amagi.tv/playlist/amg00163-shoutfactory1-mst3k-lgus/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Shows: Sci-Fi & Fantasy",Nikita Geo
 https://amg00136-wbd-amg00136c29-lg-us-1933.playouts.now.amagi.tv/playlist/amg00136-warnerbrothersdiscovery-warnerbrostvnikita-lgus/playlist.m3u8
 #EXTINF:-1 tvg-id="Gunsmoke.us" tvg-logo="https://images.pluto.tv/channels/62e916affb29c60007211c8a/colorLogoPNG.png" group-title="Shows: Westerns",Gunsmoke
@@ -8817,8 +8475,6 @@ https://d3b6q2ou5kp8ke.cloudfront.net/ESPNTheOcho.m3u8
 https://amg12058-c15studio-amg12058c1-lg-us-5787.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="FanDuelRacing.us" tvg-logo="https://i.imgur.com/84lMjSj.png" group-title="Sports",FanDuel Racing
 https://d3ehq1uaxory6w.cloudfront.net/out/v1/35c05f080f4e49a4b4eb031b5a14e505/TVG2index_2.m3u8
-#EXTINF:-1 tvg-id="XUMO_99951266" tvg-logo="https://image.xumo.com/v1/channels/channel/99951266/300x300.webp?type=color_onBlack" group-title="Sports",FanDuel TV Extra
-https://dbrb49pjoymg4.cloudfront.net/10001/99951266/hls/playlist.m3u8?ads.xumo_channelId=99951266&ads._fw_ifa_type=[IFA_TYPE]&ads._fw_did=[IFA]&ads.amznappId=[AMZN_APP_ID]&ads.lat=[LAT]&ads.lon=[LON]&ads.os=[OS]&ads.osv=[OS_VERSION]&ads.asnw=&ads.caid=FanDuelTV&ads.csid=xumo_[PLATFORM]_FanDuelTV_ssai&ads._fw_is_lat=[IS_LAT]&ads._fw_us_privacy=[CCPA_Value]&ads._fw_coppa=0&ads.genre=[CONTENT_IMDB_GENRE]&ads._fw_content_category=[IAB_content_category]&ads._fw_content_language=[content_language]&ads._fw_content_genre=[content_genre]&ads._fw_content_rating=[content_rating]&ads.xumo_contentId=3971&ads.xumo_contentName=FanDuelTV&ads.xumo_providerId=3971&ads.xumo_providerName=FanDuelTV&ads._fw_deviceMake=[device_make]&ads._fw_device_model=[device_model]&ads.channelId=99951266&ads.xumo_platform=[PLATFORM]&ads.site_id=[publica_site_id]&ads.appName=xumo&ads.appVersion=[APP_VERSION]&ads._fw_app_bundle=[app_bundle]&ads._fw_app_store_url=[app_store_url]
 #EXTINF:-1 tvg-id="USBD1200020Y4" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/USBD1200020Y4_20260325T191716SQUARE.png" group-title="Sports",Field & Stream
 https://jmp2.uk/stvp-USBD1200020Y4
 #EXTINF:-1 tvg-id="USBD12000255B" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/USBD12000255B_20260714T040800SQUARE.png" group-title="Sports",FIFA+
@@ -8923,8 +8579,6 @@ https://amg00378-mavtv-amg00378c2-rakuten-us-1048.playouts.now.amagi.tv/playlist
 https://amg00378-mavtv-amg00378c2-samsung-au-1790.playouts.now.amagi.tv/playlist/amg00378-mavtvfast-motorsportsnetwork-samsungau/playlist.m3u8
 #EXTINF:-1 tvg-id="RacerSelect.us" tvg-logo="https://i.imgur.com/CurtYvn.png" group-title="Sports",Racer Select
 https://amg00378-amg00378c4-freelivesports-emea-5637.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="RacingAmerica.us" tvg-logo="https://i.imgur.com/Eufk8rl.png" group-title="Sports",Racing America
-https://racingamerica-lg.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="RallyTV.us" tvg-logo="https://i.postimg.cc/WtLq2C7c/logo-Rally-Tv1.png" group-title="Sports",Rally TV
 https://rally-tv-live.akamaized.net/hls/live/2117704/RallyTV-Pri/master.m3u8
 #EXTINF:-1 tvg-id="XUMO_99951381" tvg-logo="https://image.xumo.com/v1/channels/channel/99951381/300x300.webp?type=color_onBlack" group-title="Sports",Real Madrid TV
@@ -9095,18 +8749,10 @@ https://dpv6ceilvhyrw.cloudfront.net/playlist.m3u8
 https://linear-916.frequency.stream/mt/vizio/916/hls/master/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Sports",Xtrem Sports
 https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/e0b81a5c-6ab5-48cd-aaa9-f82de4ab5bf9/manifest.m3u8
-#EXTINF:-1 tvg-id="CA470001245" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA470001245_20261125T214819SQUARE.png" group-title="Sports",Xtreme Outdoor
-https://jmp2.uk/stvp-CA470001245
 #EXTINF:-1 tvg-id="GB2000016YM" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GB2000016YM_20260811T045355SQUARE.png" group-title="Sports",Your Sports News
 https://jmp2.uk/stvp-GB2000016YM
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Sports",Boxing Geo
 https://amg00136-wbd-amg00136c41-lg-us-3570.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Sports",BR Sports Geo
-https://amg00136-wbd-amg00136c43-lg-us-5711.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Sports",One Fighting Championship via Canela.tv Geo
-https://amg00658-amg00658c2-lg-us-3415.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Sports",Origin Sports
-https://raycomsports-originsports-lg.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Sports",Trace Sport Stars
 https://tracetv-tracesportstar-lgau.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Sports",Trace Sport Stars (CH) Geo
@@ -9231,8 +8877,6 @@ http://media4.tripsmarter.com:1935/LiveTV/KTVHD/chunklist_w363623166.m3u8
 https://a-cdn.klowdtv.com/live2/mydestinationtv_720p/playlist.m3u8
 #EXTINF:-1 tvg-id="OutdoorAmerica.us" tvg-logo="https://i.imgur.com/UKfimFD.png" group-title="Travel & Outdoors",Outdoor America
 https://d1e354daam8g5r.cloudfront.net/playlist.m3u8
-#EXTINF:-1 tvg-id="OutdoorChannel.us" tvg-logo="https://i.imgur.com/Kh4MWaY.png" group-title="Travel & Outdoors",Outdoor Channel
-https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00718-outdoorchannela-outdoorchannel-lgau/playlist.m3u8
 #EXTINF:-1 tvg-id="OutsideTV.us" tvg-logo="https://i.imgur.com/0UMmG41.png" group-title="Travel & Outdoors",Outside TV
 https://outsidetv-firetv.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="PalmBeachesTV.us" tvg-logo="https://i.imgur.com/kBol4Pf.png" group-title="Travel & Outdoors",Palm Beaches TV
@@ -9243,8 +8887,6 @@ https://dfoiz3dv1euv7.cloudfront.net/ptnlive-s3/live1.m3u8
 https://d1p1siomv3cm7b.cloudfront.net/playlist.m3u8
 #EXTINF:-1 tvg-id="SpikeOutdoors.us" tvg-logo="https://i.imgur.com/cdCD2A2.png" group-title="Travel & Outdoors",Spike Outdoors
 https://jmp2.uk/plu-5c393cad2de254456f7ef8c2.m3u8
-#EXTINF:-1 tvg-id="TheBoatShow.us" tvg-logo="https://i.imgur.com/qlhS2zw.png" group-title="Travel & Outdoors",The Boat Show (AT)
-https://vitor-theboatshow-1-at.lg.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="TVSTravelNetwork.us" tvg-logo="https://i.imgur.com/vSFf5Ce.png" group-title="Travel & Outdoors",TVS Travel Network
 https://rpn.bozztv.com/gusa/gusa-tvstravel/index.m3u8
 #EXTINF:-1 tvg-id="WaypointTV.us" tvg-logo="https://i.imgur.com/9vvlJN9.png" group-title="Travel & Outdoors",Waypoint TV
@@ -9333,32 +8975,20 @@ https://30a-tv.com/feeds/mwaretv/tottenham.m3u8
 https://autentic-adventure-earth-1-au.lg.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Travel & Outdoors",Autentic Travel
 https://autentic-autentictravel-1-au.lg.wurl.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Travel & Outdoors",BBC Bargain Hunt
-https://bbc-studios-bargainhunt-1-us.lg.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Travel & Outdoors",Bondi Vet
 https://wtfn-bondivet-1-au.lg.wurl.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Travel & Outdoors",Dust International (BE)
-https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00219-gunpowdersky-dustintlbe-lgbe/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Travel & Outdoors",Go Traveler Geo
-https://amg09501-questar-amg09501c1-lg-us-2418.playouts.now.amagi.tv/playlist/amg09501-quester-gotraveler-lgus/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Travel & Outdoors",History Hunters (GB) Geo
 https://amg00841-aeemea-amg00841c7-lg-gb-3890.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="LasVegasTonightwithDaleDavidson.us" tvg-logo="https://i.imgur.com/05Xdqa6.png" group-title="Travel & Outdoors",Las Vegas Tonight with Dale Davidson
 https://cdn.vegasplus.us/vegas/lasvegastonight/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Travel & Outdoors",LocalNow - Huntsville Geo
 https://amg01583-localnow-amg01583c61-lg-us-1466.playouts.now.amagi.tv/playlist/amg01583-localnowfast-localnowhuntsville-lgus/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Travel & Outdoors",Outdoor Channel (IN) Geo
-https://amg00718-outdoorchannelfast-amg00718c1-lg-in-2129.playouts.now.amagi.tv/playlist/amg00718-outdoorchannelfast-outdoorchannel-lgin/playlist.m3u8
 #EXTINF:-1 tvg-id="PursuitChannel.us" tvg-logo="https://upload.wikimedia.org/wikipedia/en/d/d6/Pursuit_Channel_logo.png" group-title="Travel & Outdoors",Pursuit Channel
 https://a-cdn.klowdtv.com/live3/pursuit_720p/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Travel & Outdoors",Travel Plus (BR) Geo
-https://amg24440-travelplus-amg24440c1-lg-br-6141.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Travel & Outdoors",Travel XP (AT)
 https://travelxp-travelxp-2-at.lg.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="VegasLifeTV.us" tvg-logo="https://i.imgur.com/G7lONcu.png" group-title="Travel & Outdoors",Vegas Life TV
 https://cdn.vegasplus.us/vegas/vltv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Travel & Outdoors",Wicked Tuna Geo
-https://amg00497-lgus-amg00497c2-lg-us-2230.playouts.now.amagi.tv/playlist/amg00497-lgelectronicsusafast-wickedtuna-lgus/playlist.m3u8
 #EXTINF:-1 tvg-id="Wired2FishTV.us" tvg-logo="https://i.imgur.com/zAtt7oq.png" group-title="Travel & Outdoors",Wired2FishTV
 https://wire2fish-klowdtv.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="AccuWeatherNOW.us" tvg-logo="https://i.imgur.com/M8wbVYK.png" group-title="Weather",AccuWeather NOW
