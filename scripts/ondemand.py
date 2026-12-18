@@ -17,7 +17,8 @@ Output shape (kept small for the Roku):
   {"updated": ISO time,
    "shelves": [{"name": "Tubi: Comedy", "src": "tubi", "items": [key, ...]}, ...],
    "items": {key: {"t": title, "y": year, "d": blurb, "m": minutes, "r": rating,
-                   "img": poster, "src": "tubi"|"ia"|"yt", "id": source id,
+                   "img": poster, "w": wide picture (tubi), "src": "tubi"|"ia"|"yt"|"vimeo"|"rss",
+                   "id": source id,
                    "kind": "movie"|"series", "url": MP4 (ia only), "mature": bool}}}
 """
 import concurrent.futures as cf
@@ -135,6 +136,7 @@ def tubi(items, shelves):
             tid = cid.lstrip("0") if series else cid
             rating = ((v.get("ratings") or [{}])[0] or {}).get("value") or ""
             poster = (v.get("posterarts") or (v.get("images") or {}).get("posterarts") or [""])[0]
+            wide = (v.get("landscape_images") or (v.get("images") or {}).get("landscape_images") or [""])[0]
             key = "tubi:" + tid
             items[key] = {
                 "t": v["title"].strip(),
@@ -143,6 +145,7 @@ def tubi(items, shelves):
                 "m": round((v.get("duration") or 0) / 60) or None,
                 "r": rating,
                 "img": https(poster),
+                "w": https(wide),  # 16:9 picture for the Roku's wide tiles
                 "src": "tubi",
                 "id": tid,
                 "kind": "series" if series else "movie",
