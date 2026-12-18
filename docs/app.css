@@ -149,6 +149,39 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .spinner { position: absolute; width: 54px; height: 54px; border-radius: 50%; border: 4px solid rgba(255,255,255,.15); border-top-color: var(--accent); animation: spin .9s linear infinite; pointer-events: none; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
+/* View switch */
+.view-toggle { display: flex; background: var(--panel); border-radius: 999px; padding: 3px; flex: none; }
+.vt { padding: 6px 14px; border-radius: 999px; font-weight: 600; font-size: 14px; color: var(--muted); }
+.vt.on { background: var(--accent); color: #0B1020; }
+
+/* Live guide view */
+.grid.guide-mode { display: block; }
+.guide { --chw: 250px; }
+.gtop { position: sticky; top: -18px; z-index: 2; display: flex; gap: 24px; align-items: stretch; padding: 18px 0 16px; margin-top: -18px; background: var(--bg, #0B1020); }
+.ginfo { flex: 1; min-width: 0; }
+.gname { font-size: 28px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gnow { font-size: 17px; margin-top: 6px; color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gnext { font-size: 14px; margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gabout { font-size: 14px; margin-top: 10px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; max-width: 680px; }
+.pslot { width: min(420px, 42%); aspect-ratio: 16 / 9; flex: none; background: #000; border-radius: 12px; display: grid; place-items: center; text-align: center; color: var(--muted); font-size: 14px; padding: 12px; }
+.grow { display: flex; width: 100%; text-align: left; gap: 6px; margin-bottom: 6px; min-height: 58px; }
+.grow .gch { width: var(--chw); flex: none; display: flex; align-items: center; gap: 10px; background: var(--tile); border-radius: 10px; padding: 6px 10px; font-weight: 600; font-size: 14.5px; min-width: 0; }
+.grow .gch img { width: 64px; height: 36px; object-fit: contain; flex: none; }
+.grow .gch span:not(.fav) { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.25; }
+.grow .gch .fav { color: #FFC531; margin-left: auto; }
+.gprogs { position: relative; flex: 1; min-width: 0; }
+.gp { position: absolute; top: 0; bottom: 0; background: #161D35; border-radius: 8px; padding: 0 12px; display: flex; align-items: center; font-size: 14px; color: #AEB8D0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.gp.air { background: #222B4A; color: #fff; }
+.gp.none { color: var(--muted); font-size: 13px; }
+.gline { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--accent); pointer-events: none; }
+.grow:hover .gch, .grow.sel .gch { background: var(--tile-hi); }
+.grow.sel .gp.air, .grow:hover .gp.air { background: #33407A; }
+.grow.playing .gch { box-shadow: inset 0 0 0 2px var(--accent); }
+.ghead { min-height: 26px; margin-bottom: 8px; cursor: default; }
+.ghead .gch { background: none; font-size: 13px; }
+.gtimes span { position: absolute; top: 4px; font-size: 13px; color: var(--muted); padding-left: 4px; border-left: 1px solid rgba(255,255,255,.15); }
+#player.mini.docked { inset: auto; aspect-ratio: auto; border-radius: 12px; box-shadow: 0 0 0 1px rgba(255,255,255,.08); }
+
 /* Corner player: keeps the channel going while you browse */
 #player.mini {
   inset: auto calc(18px + var(--safe-r)) calc(18px + var(--safe-b)) auto; width: min(400px, 56vw); aspect-ratio: 16 / 9; height: auto;
@@ -188,6 +221,12 @@ body.has-mini .content { padding-bottom: calc(260px + var(--safe-b)); }
   .pnow { font-size: 14px; }
   .tile .about { -webkit-line-clamp: 1; font-size: 12px; }
   #player.mini { width: min(260px, 62vw); }
+  .guide { --chw: 120px; }
+  .gtop { flex-direction: column-reverse; gap: 12px; }
+  .pslot { width: 100%; }
+  .gname { font-size: 21px; }
+  .grow .gch img { display: none; }
+  .grow .gch { font-size: 13px; }
   body.has-mini .content { padding-bottom: calc(180px + var(--safe-b)); }
   .pbtns .btn { height: 36px; padding: 0 12px; font-size: 13px; }
 }
