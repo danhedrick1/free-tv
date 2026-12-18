@@ -336,13 +336,119 @@
     }
     $("sectionTitle").textContent = title;
     $("sectionCount").textContent = count;
+    var guideMode = !!list && list.length > 0 && state.view === "guide";
+    grid.classList.toggle("guide-mode", guideMode);
+    $("viewTiles").classList.toggle("on", !guideMode && state.view !== "guide");
+    $("viewGuide").classList.toggle("on", state.view === "guide");
     if (list) {
       state.shown = list;
-      list.forEach(function (ch, i) { frag.appendChild(channelTile(ch, i)); });
+      if (guideMode) frag.appendChild(guideView(list));
+      else list.forEach(function (ch, i) { frag.appendChild(channelTile(ch, i)); });
     }
     grid.appendChild(frag);
     if (keepScroll) scroller.scrollTop = top;
+    dockMini();
   }
+
+  // ---------- Live guide view: channel rows across the next two hours, with a preview on top ----------
+  var SPAN = 7200;
+  function pct(x) { return (Math.max(0, Math.min(1, x)) * 100).toFixed(3) + "%"; }
+  function guideView(list) {
+    var now = Date.now() / 1000, ws = Math.floor(now / 1800) * 1800, we = ws + SPAN;
+    var wrap = document.createElement("div"); wrap.className = "guide";
+    var top = document.createElement("div"); top.className = "gtop";
+    top.innerHTML = '<div class="ginfo"><div id="gName" class="gname"></div><div id="gNow" class="gnow"></div>' +
+      '<div class="ptrack"><div id="gProg"></div></div><div id="gNext" class="gnext muted"></div><div id="gAbout" class="gabout muted"></div></div>' +
+      '<div id="previewSlot" class="pslot"><span id="pslotMsg"></span></div>';
+    wrap.appendChild(top);
+    var head = document.createElement("div"); head.className = "grow ghead";
+    var times = "";
+    for (var k = 0; k < 4; k++) times += '<span style="left:' + (k * 25) + '%">' + fmtTime(ws + k * 1800) + "</span>";
+    head.innerHTML = '<div class="gch muted">Channels</div><div class="gprogs gtimes">' + times + "</div>";
+    wrap.appendChild(head);
+    var playingUrl = !$("player").classList.contains("hidden") && state.playList[state.playIndex] ? state.playList[state.playIndex].url : "";
+    if (state.guideSel == null || state.guideSel >= list.length) state.guideSel = 0;
+    list.forEach(function (ch, i) {
+      var row = document.createElement("button"); row.className = "grow";
+      if (ch.url === playingUrl) { row.classList.add("playing"); state.guideSel = i; }
+      var c = document.createElement("div"); c.className = "gch";
+      if (ch.logo && /^https:/i.test(ch.logo)) {
+        var img = document.createElement("img"); img.loading = "lazy"; img.alt = ""; img.referrerPolicy = "no-referrer"; img.src = ch.logo;
+        img.onerror = function () { img.remove(); };
+        c.appendChild(img);
+      }
+      var nm = document.createElement("span"); nm.textContent = ch.name; c.appendChild(nm);
+      if (isFav(ch.url)) { var f = document.createElement("span"); f.className = "fav"; f.textContent = "★"; c.appendChild(f); }
+      row.appendChild(c);
+      var progs = document.createElement("div"); progs.className = "gprogs";
+      var shown = 0;
+      (state.guide[ch.url] || []).forEach(function (p) {
+        if (p[1] <= ws || p[0] >= we) return;
+        var a = Math.max(p[0], ws), b = Math.min(p[1], we);
+        var d = document.createElement("div"); d.className = "gp" + (p[0] <= now && p[1] > now ? " air" : "");
+        d.style.left = pct((a - ws) / SPAN); d.style.width = "calc(" + pct((b - a) / SPAN) + " - 4px)";
+        d.textContent = p[2]; d.title = fmtTime(p[0]) + " " + p[2];
+        progs.appendChild(d); shown++;
+      });
+      if (!shown) {
+        var d = document.createElement("div"); d.className = "gp none";
+        d.style.left = "0"; d.style.width = "calc(100% - 4px)";
+        d.textContent = ch.url.indexOf("youtube:") === 0 ? "Live on YouTube" : (aboutOf(ch.url) || "Live channel (no listings)");
+        progs.appendChild(d);
+      }
+      var line = document.createElement("div"); line.className = "gline"; line.style.left = pct((now - ws) / SPAN);
+      progs.appendChild(line);
+      row.appendChild(progs);
+      row.onclick = function () { guidePick(list, i); };
+      wrap.appendChild(row);
+    });
+    setTimeout(function () { showGuideInfo(list[state.guideSel]); markGuideSel(); }, 0);
+    return wrap;
+  }
+  function markGuideSel() {
+    var rows = document.querySelectorAll(".guide .grow:not(.ghead)");
+    rows.forEach(function (r, i) { r.classList.toggle("sel", i === state.guideSel); });
+  }
+  function showGuideInfo(ch) {
+    if (!ch || !$("gName")) return;
+    $("gName").textContent = ch.name;
+    var nn = nowNext(ch.url);
+    $("gNow").textContent = nn && nn.now ? nn.now[2] + "  ·  " + fmtTime(nn.now[0]) + " - " + fmtTime(nn.now[1]) : "Live";
+    $("gProg").parentNode.classList.toggle("hidden", !(nn && nn.now));
+    if (nn && nn.now) $("gProg").style.width = (progress(nn.now) * 100).toFixed(1) + "%";
+    $("gNext").textContent = nn && nn.next ? "Next: " + fmtTime(nn.next[0]) + " " + nn.next[2] : "";
+    $("gAbout").textContent = aboutOf(ch.url);
+    var msg = $("pslotMsg");
+    if (msg) msg.textContent = state.previewMsg || (isMini() ? "" : "Pick a channel to watch it here");
+  }
+  // First tap previews a channel in the box at the top; tapping the playing one goes full screen.
+  function guidePick(list, i) {
+    var ch = list[i];
+    state.guideSel = i; state.previewMsg = "";
+    markGuideSel(); showGuideInfo(ch);
+    if (isMini() && isPlaying(ch.url)) return expand();
+    if (ch.url.indexOf("youtube:") === 0) return play(list, i);
+    state.playList = list;
+    $("player").classList.remove("hidden");
+    setMini(true);
+    startChannel(i);
+    document.querySelectorAll(".guide .grow.playing").forEach(function (r) { r.classList.remove("playing"); });
+    var rows = document.querySelectorAll(".guide .grow:not(.ghead)");
+    if (rows[i]) rows[i].classList.add("playing");
+    dockMini();
+  }
+  // In the guide view the small player sits in the preview box instead of the corner.
+  function dockMini() {
+    var pl = $("player"), slot = $("previewSlot");
+    var dock = isMini() && slot && !$("browse").classList.contains("hidden");
+    pl.classList.toggle("docked", !!dock);
+    if (!dock) { pl.style.left = pl.style.top = pl.style.width = pl.style.height = ""; return; }
+    var r = slot.getBoundingClientRect();
+    pl.style.left = r.left + "px"; pl.style.top = r.top + "px"; pl.style.width = r.width + "px"; pl.style.height = r.height + "px";
+  }
+  window.addEventListener("resize", dockMini);
+  document.querySelector(".content").addEventListener("scroll", function () { if (isMini()) dockMini(); }, { passive: true });
+  function setView(v) { state.view = v; save("view", v); renderCat(true); }
   function emptyText(text, on) { $("empty").textContent = text; $("empty").classList.toggle("hidden", !on); }
 
   function searchChannels(q) {
@@ -441,6 +547,7 @@
     $("player").classList.toggle("mini", on);
     document.body.classList.toggle("has-mini", on);
     video.controls = !on;
+    if (!on) dockMini();
   }
   function minimize(fromHistory) {
     if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
@@ -590,7 +697,13 @@
 
   function fail(title, text, canRetry) {
     clearTimeout(state.startTimer);
-    if (isMini()) { closePlayer(true); renderCat(true); toast(title); return; }
+    if (isMini()) {
+      var inGuide = !!$("previewSlot");
+      if (inGuide) state.previewMsg = title + ".";
+      closePlayer(true);
+      if (!inGuide) toast(title);
+      return;
+    }
     $("spinner").classList.add("hidden");
     video.classList.add("hidden");
     $("failTitle").textContent = title;
@@ -683,6 +796,9 @@
   $("menuBtn").onclick = function () { $("cats").classList.add("open"); $("scrim").classList.remove("hidden"); };
   $("scrim").onclick = closeMenu;
   $("backBtn").onclick = function () { openCat(state.cat, null); };
+  state.view = load("view", "tiles");
+  $("viewTiles").onclick = function () { setView("tiles"); };
+  $("viewGuide").onclick = function () { setView("guide"); };
   $("closePlayer").onclick = function () { minimize(false); };
   $("miniExpand").onclick = function (e) { e.stopPropagation(); expand(); };
   $("miniClose").onclick = function (e) { e.stopPropagation(); closePlayer(true); renderCat(true); };
