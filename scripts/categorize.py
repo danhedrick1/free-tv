@@ -120,7 +120,7 @@ OVERRIDES = [(c, rx(w)) for c, w in [
     ("Shows: Comedy", r"adult swim|wild 'n out"),
     ("Shows: Drama", r"^wildfire|designated survivor"),
     ("Tech & Science", r"(?<!fin)tech(?!no)|\bAI\b|computer|robot wars|esports|innovation|science(?! theater)|startalk|"
-                       r"mark rober|mythbusters|modern marvels|nasa|popular science|^ted$|smithsonian|"
+                       r"quantum makers|mark rober|mythbusters|modern marvels|nasa|popular science|^ted$|smithsonian|"
                        r"digital studios|magellantv now|inwonder|^wonder$|how to$"),
     ("Shows: Crime & Mystery", r"court tv|dateline|deadly women|fbi files|law & crime|on the case|sensing murder|"
                                r"britbox mysteries|^crime 360|trublu crime|in the heat of the night"),
