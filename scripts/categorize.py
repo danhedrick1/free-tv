@@ -6,7 +6,8 @@ How it works:
   * Well-named groups (News, Sports, Kids...) map straight to their new name.
   * Catch-all groups (Entertainment, TV Shows, General...) are sorted by keywords in the channel name.
   * TV genres get a "Shows: " prefix; the apps show them inside one "TV shows" folder.
-  * Local stations go to "Local: <State>" when the state can be read from the name.
+  * Local stations (outside Jax) all go to one "Local" category, listed by state, with the state's
+    two-letter code added to the name (e.g. "WSB-TV · GA").
   * Cams sorted by state are moved into cams by kind (Beaches, Cities...).
   * Spanish-language channels go to "En Español"; shopping and religious channels are dropped,
     matching the rest of the build's filters.
@@ -257,6 +258,19 @@ FOREIGN = re.compile(r"\((?:AR|AT|BE|BR|CH|CL|CO|DE|DK|ES|FR|IE|IN|IT|MX|SE|NL|P
 LOCALNOW = re.compile(r"^LocalNow - ", re.I)
 CANADA_LOCAL = re.compile(r"^(CBC News|Global News|CTV News|CBC Ottawa)\b(?! National)", re.I)
 
+STATE_CODE = {"Alabama": "AL", "Alaska": "AK", "Arizona": "AZ", "Arkansas": "AR", "California": "CA", "Colorado": "CO",
+          "Connecticut": "CT", "Delaware": "DE", "District of Columbia": "DC", "Washington DC": "DC", "Florida": "FL",
+          "Georgia": "GA", "Hawaii": "HI", "Idaho": "ID", "Illinois": "IL", "Indiana": "IN", "Iowa": "IA",
+          "Kansas": "KS", "Kentucky": "KY", "Louisiana": "LA", "Maine": "ME", "Maryland": "MD", "Massachusetts": "MA",
+          "Michigan": "MI", "Minnesota": "MN", "Mississippi": "MS", "Missouri": "MO", "Montana": "MT",
+          "Nebraska": "NE", "Nevada": "NV", "New Hampshire": "NH", "New Jersey": "NJ", "New Mexico": "NM",
+          "New York": "NY", "North Carolina": "NC", "North Dakota": "ND", "Ohio": "OH", "Oklahoma": "OK",
+          "Oregon": "OR", "Pennsylvania": "PA", "Rhode Island": "RI", "South Carolina": "SC", "South Dakota": "SD",
+          "Tennessee": "TN", "Texas": "TX", "Utah": "UT", "Vermont": "VT", "Virginia": "VA", "Washington": "WA",
+          "West Virginia": "WV", "Wisconsin": "WI", "Wyoming": "WY", "Puerto Rico": "PR", "Guam": "GU",
+          "Virgin Islands": "VI"}
+LOCAL_TAG = dict(STATE_CODE, **{"Canada": "Canada"})
+
 def clean_name(name):
     old = None
     while old != name:
@@ -330,6 +344,14 @@ def main(src, dst):
                 cat = "Jax"
             if cat is None:
                 continue
+            sub = ""
+            if cat.startswith("Local: "):
+                # Dan: one "Local" category instead of a menu entry per state. The state goes on the name.
+                sub = cat[7:]
+                tag = LOCAL_TAG.get(sub, "")
+                if tag and not re.search(r"\b%s\b" % re.escape(tag), name):
+                    line = line + " · " + tag
+                cat = "Local"
             if cat.startswith("Cams: "):
                 new = name
                 for a, b in DUTCH:
@@ -340,14 +362,15 @@ def main(src, dst):
                 line = line.replace(m.group(0), 'group-title="%s"' % cat.replace('"', ""), 1)
             else:
                 line = line.replace("#EXTINF:-1", '#EXTINF:-1 group-title="%s"' % cat, 1)
-            entries.append((cat, line, url))
+            entries.append((cat, sub, line, url))
             counts[cat] = counts.get(cat, 0) + 1
         else:
             if not line.startswith("#EXTINF"):
                 out.append(line)
             i += 1
     # Grouped and in A-Z order of category, so sub-groups inside a folder (Beaches, Trains...) list A-Z.
-    for cat, line, url in sorted(entries, key=lambda e: e[0].lower()):
+    # Local channels list by state, then as they came.
+    for cat, sub, line, url in sorted(entries, key=lambda e: (e[0].lower(), e[1] in ("Community TV", "Local Now cities", "Canada"), e[1])):
         out += [line, url]
     open(dst, "w", encoding="utf-8").write("\n".join(out) + "\n")
     for k, v in sorted(counts.items(), key=lambda kv: -kv[1]):

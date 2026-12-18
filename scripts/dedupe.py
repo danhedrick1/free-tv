@@ -30,7 +30,7 @@ def kept_as_is(line, url):
     m = re.search(r'group-title="([^"]*)"', line)
     group = m.group(1) if m else ""
     name = line.rsplit('",', 1)[-1] if '",' in line else line.split(",", 1)[-1]
-    return url.startswith("youtube:") or not key(name) or group.startswith("Local: ") or group == "My channels"
+    return url.startswith("youtube:") or not key(name) or (group == "Local" or group.startswith("Local: ")) or group == "My channels"
 
 def entry_key(line):
     name = line.rsplit('",', 1)[-1] if '",' in line else line.split(",", 1)[-1]
