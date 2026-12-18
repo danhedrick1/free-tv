@@ -19,7 +19,7 @@
     cats: [], cat: null, sub: null, shown: [],
     playList: [], playIndex: -1, hls: null, startTimer: 0, rateTimer: 0,
     teenHide: new RegExp(TEEN_HIDE, "i"), teenAllow: new RegExp(TEEN_ALLOW, "i"),
-    teenHideGroups: {}, teenAllowNames: {}, kidsGroups: ["Kids", "Family", "Learning"],
+    teenHideGroups: {}, teenAllowNames: {}, kidsGroups: ["Kids & Family", "Kids", "Family", "Learning"],
     loaded: false
   };
 
