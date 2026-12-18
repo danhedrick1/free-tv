@@ -5,7 +5,7 @@ on:
   workflow_dispatch: {}
   push:
     branches: [main]
-    paths: ["scripts/guide.py", "scripts/about.py", "sources/about_extra.json", ".github/workflows/guide.yml"]
+    paths: ["scripts/guide.py", "scripts/about.py", "scripts/shows.py", "sources/about_extra.json", ".github/workflows/guide.yml"]
 permissions:
   contents: write
 jobs:
@@ -42,12 +42,24 @@ jobs:
           python scripts/guide.py channels.m3u /tmp/guide.json $(ls epg/* 2>/dev/null) $low
       - name: Build about.json (what each channel shows)
         run: python scripts/about.py channels.m3u /tmp/guide.json /tmp/about.json $(ls about/*.json 2>/dev/null)
+      # Poster, summary and genres for the shows in the guide, from TVmaze (free, no key).
+      # Earlier lookups are kept in shows-cache.json, so each run only asks about new titles.
+      - name: Build shows.json (show details from TVmaze)
+        continue-on-error: true
+        timeout-minutes: 20
+        run: |
+          curl -sSfL -o /tmp/shows-cache.json https://raw.githubusercontent.com/${{ github.repository }}/guide/shows-cache.json || echo '{}' > /tmp/shows-cache.json
+          python scripts/shows.py guide /tmp/guide.json /tmp/shows-cache.json /tmp/shows.json
       - name: Publish to the guide branch (replaced each time, so the repo stays small)
         run: |
           cd /tmp && rm -rf pub && mkdir pub && cd pub
           git init -q -b guide
           cp /tmp/guide.json /tmp/about.json .
+          # Keep the last show details if this run couldn't make new ones
+          for f in shows.json shows-cache.json; do
+            if [ -s /tmp/$f ]; then cp /tmp/$f .; else curl -sSfL -o $f https://raw.githubusercontent.com/${{ github.repository }}/guide/$f || rm -f $f; fi
+          done
           git config user.name "free-tv-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add guide.json about.json && git commit -qm "Program guide"
+          git add guide.json about.json $(ls shows.json shows-cache.json 2>/dev/null) && git commit -qm "Program guide"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" guide
