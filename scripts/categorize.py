@@ -12,12 +12,14 @@ How it works:
     matching the rest of the build's filters.
 Rules are checked top to bottom; the first match wins.
 """
-import re, sys
+import os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from filters import PAID
 
 def rx(words):
     return re.compile(r"(?:" + words + r")", re.I)
 
-DROP = rx(r"en fran[cç]ais|bob l.[ée]ponge|noovo|\bQVC|\bHSN\b|shop ?lc|jewelry|\bTBN\b|christian|his glory|world harvest|end times|his word|"
+DROP = rx(r"pluto tv (erotica|spicy)|^chili |stingray (franco|nostalgie|souvenirs|le palmares)|en fran[cç]ais|bob l.[ée]ponge|noovo|\bQVC|\bHSN\b|shop ?lc|jewelry|\bTBN\b|christian|his glory|world harvest|end times|his word|"
           r"\bdove tv|blessing|gospel|\bchurch|faith (tv|channel|network)|\bSGTN\b|^TCT$|vida cristiana")
 # Street cams of hard-hit neighborhoods: not something to put on a family TV.
 DROP_CAMS = rx(r"skid row|kensington")
@@ -26,7 +28,7 @@ SPANISH = rx(r"españ|espan|latino|latinx|latinus|telenovela|novel[aí]|\bvix\b|
              r"investigaci[oó]n|^cine |^canal |^mundo |todo familia|sure[ñn]o|estelar|grandes parejas|jajaja|villanos|"
              r"asesinatos|archivos|sangre fr|vida mejor|teve vida|mi raza|camino al cielo|cuando los angeles|"
              r"el se[ñn]or de|ideas en|mas adrenalina|venevisi|vas o no vas|^investiga|jorge ramos|curiosity |"
-             r"emoci[oó]n|infantil|deportes|estrellatv|^freetv |filmex|naturaleza|ciencia|pitufo|123go|telemundo|pop mexicano|series gratis|cine aventura|zona investig|"
+             r"emoci[oó]n|infantil|lucha libre|^tu (discovery|warner)|competencias|^el pais|canela|cinenanar|bodas|^aventura|envivo|insight tv (mexico|spain)|deportes|estrellatv|^freetv |filmex|naturaleza|ciencia|pitufo|123go|telemundo|pop mexicano|series gratis|cine aventura|zona investig|"
              r"\bgratis\b|feva tv|ES\.TV")
 
 # Name keywords for channels in catch-all groups (and a few overrides for every group).
@@ -137,7 +139,34 @@ OVERRIDES = [(c, rx(w)) for c, w in [
                          r"dr\. pol|jack hanna|yorkshire vet|^wild nature|nature moments|inwild"),
     ("Relax & Ambient", r"zenlife|^placid"),
     ("Documentary & History", r"classic arts"),
-    ("World TV", r"tortues"),
+    ("World TV", r"tortues|zee one|sony kal|nolly africa|ondemand (china|korea)|arirang|running man|weekly idol|ygtv"),
+    ("Sports", r"dazn|bundesliga|dfb play|ligue 1|real madrid|manchester city|football|golf|squash|tennis|lacrosse|"
+               r"racing|rally|poker|wrestling|pac[- ]?12|\btsn\b|sportsgrid|team usa|fifa|billiard|^si tv|mtrspt|elevn"),
+    ("News", r"al jazeera|^dw$|france 24|reuters|newsmax|^oan$|gb news|^gbn|sky news|global news national|scripps news|"
+             r"mtn news|leadstory|radio-canada"),
+    ("Kids & Family", r"^arthur$|barbie|masha|max & ruby|maya the bee|pocoyo|robocar|super wings|^tayo$|tobot|smurfs|"
+                      r"kongsuni|cocobi|ketchup (girl|junior)|h2o & friends|he-man|supertoons|tiny pop|^pop( up)?$|"
+                      r"dennis and gnasher|beano|teen vee|video game heroes"),
+    ("Shows: Comedy", r"king of queens|sister sister|rules of engagement|8 out of 10|^taxi$|threes company|red green|"
+                      r"corner gas|trevor noah|mr bean|ladbible|jamie vardy|peter crouch|therapy crouch"),
+    ("Shows: Game Shows & Talk", r"tipping point|the chase|pointless|the cube|millionaire|american idol|the voice|"
+                                 r"biggest loser|dragons den|ellen channel|chatshow|diary of a ceo"),
+    ("Shows: Crime & Mystery", r"private eyes|rookie blue|ironside|flashpoint|hawaii five|born to kill|introuble|"
+                               r"i almost got away|mob tv"),
+    ("Shows: Sci-Fi & Fantasy", r"outer limits|bionic woman|incredible hulk|earth: final|hercules|defiance"),
+    ("Shows: Westerns", r"wyatt earp|^lonestar$|red rock"),
+    ("Shows: Drama", r"^suits$|poldark|all my children|7th heaven|nashville|curzon|^emotional$|tribeca|amc cupid"),
+    ("Shows: Reality", r"geordie|keeping up|tattoo fixers|compulsive cleaners|graveyard carz|deadliest roads|"
+                       r"emergency|^real life|so\.\.\.?real|u&real heroes|a new life in the sun|trucking hell|"
+                       r"real heroes|all real|ctv gets real|ctv gridlock"),
+    ("Music", r"xite|^now \d0s|that's \d0|qwest|metal\.rocks|fuse beat|revolt|vivaldi|sky mix|artist of the year"),
+    ("Nature & Animals", r"sharkfest|earth touch|waterbear|monkey rescue"),
+    ("Documentary & History", r"world war|^timeline|mysterious worlds|u&the past|u&transport|icons unearthed|"
+                              r"curiousity now|sky arts"),
+    ("Food & Home", r"garden rescue|great british menu|dinner date|cash in the attic|fixers and flippers|gusto|"
+                    r"5-minute crafts|skillshare|smart healthy|infast lifestyle"),
+    ("Travel & Outdoors", r"no reservations|timber kings|waypoint|inside outside"),
+    ("Cars & Motors", r"mav tv"),
 ]]
 # In the kids groups, channels that aren't for kids.
 NOT_KIDS = rx(r"fox soul|flowers tv|positiv|\bebs\b|free stuff|red apple|uctv|team liquid|amg tv|nyxt|mcn6|"
@@ -155,7 +184,7 @@ DIRECT = {
 # Groups that get sorted by name keywords. Anything not matched lands in the fallback.
 CATCH_ALL = {"Entertainment": "More channels", "TV Shows": "Shows: Drama", "General": "More channels",
              "30A TV": "Travel & Outdoors", "PBS": "Documentary & History", "Other": "More channels",
-             "Undefined": "More channels", "Lifestyle": "Food & Home", "Series": "Shows: Drama",
+             "Undefined": "More channels", "More channels": "More channels", "Lifestyle": "Food & Home", "Series": "Shows: Drama",
              "Entertainment & Shows": "Shows: Drama", "Culture": "Documentary & History",
              "Science": "Documentary & History", "Animation": "Kids & Family", "Outdoor": "Travel & Outdoors",
              "Auto": "Cars & Motors", "Classic": "Shows: Classic TV"}
@@ -181,7 +210,7 @@ CITIES = {"los angeles": "CA", "san diego": "CA", "san francisco": "CA", "long b
     "kansas city": "MO", "chicago": "IL", "champaign": "IL", "new orleans": "LA", "phoenix": "AZ",
     "phx": "AZ", "glendale 11 az": "AZ", "yuma": "AZ", "lake havasu": "AZ", "las vegas": "NV",
     "albuquerque": "NM", "baltimore": "MD", "delmarva": "DE", "natick": "MA", "bolton": "CT",
-    "connecticut": "CT", "derry": "NH", "hastings-on-hudson": "NY", "white plains": "NY", "olelo": "HI", "kttv": "CA", "kvcr": "CA", "wbtv": "NC",
+    "connecticut": "CT", "derry": "NH", "hastings-on-hudson": "NY", "white plains": "NY", "olelo": "HI", "ktvu": "CA", "kdfw": "TX", "wttg": "DC", "wtvt": "FL", "wtxf": "PA", "wofl": "FL", "waga": "GA", "wjbk": "MI", "kmsp": "MN", "kcpq": "WA", "wkbw": "NY", "wcpo": "OH", "katc": "LA", "koaa": "CO", "ksby": "CA", "lex 18": "KY", "7 abc denver": "CO", "2 news oklahoma": "OK", "kttv": "CA", "kvcr": "CA", "wbtv": "NC",
     "orange government": "FL", "san louis obispo": "CA", "boston": "MA", "atlanta": "GA", "seattle": "WA"}
 
 CAM_KINDS = [
@@ -214,7 +243,20 @@ def state_of(name):
     return None
 
 LOCAL_HINT = rx(r"^(ABC|CBS|NBC|FOX|PBS|CW)\s?\d|\b[KW][A-Z]{2,3}(-?(TV|DT|LD|CD))?\b.*\b\d+(\.\d)?\b|"
-                r"olelo|kttv|kvcr|wbtv|council|government|city tv|community|council|county|access|meeting|channel \d+$|gov ?tv|\bctv\b")
+                r"olelo|ktvu|kdfw|wttg|wtvt|wtxf|wofl|waga|wjbk|kmsp|kcpq|wkbw|wcpo|katc|koaa|ksby|lex 18|7 abc|2 news|kttv|kvcr|wbtv|council|government|city tv|community|council|county|access|meeting|channel \d+$|gov ?tv|\bctv\b")
+
+# Feed labels some lists add to names ("Geo", "alt", "Alt 2") and country tags of foreign feeds.
+NAME_JUNK = re.compile(r"\s+(?:Geo|alt|Alt \d+|other|wrong c)\b", re.I)
+FOREIGN = re.compile(r"\((?:AR|AT|BE|BR|CH|CL|CO|DE|DK|ES|FR|IE|IN|IT|MX|SE|NL|PT|NO|FI|PL|JP|KR|ID|PE|EC|VE|GT|TR)\)|"
+                     r"\b(?:portuguese|brazil|brasil|portugu[eê]s|deutsch|italiano|fran[cç]ais|hindi|korean to id)\b", re.I)
+LOCALNOW = re.compile(r"^LocalNow - ", re.I)
+CANADA_LOCAL = re.compile(r"^(CBC News|Global News|CTV News|CBC Ottawa)\b(?! National)", re.I)
+
+def clean_name(name):
+    old = None
+    while old != name:
+        old, name = name, NAME_JUNK.sub("", name).strip()
+    return name
 
 def classify(name, group):
     if group.startswith("Cams: "):
@@ -232,8 +274,12 @@ def classify(name, group):
         return group
     if group == "My channels":
         return group
-    if DROP.search(name):
+    if DROP.search(name) or FOREIGN.search(name) or PAID.match(name):
         return None
+    if LOCALNOW.search(name):
+        return "Local: Local Now cities"
+    if CANADA_LOCAL.search(name):
+        return "Local: Canada"
     if SPANISH.search(name):
         return "En Español"
     if group in ("Local News", "Local & Community") or (group in CATCH_ALL and LOCAL_HINT.search(name)):
@@ -267,7 +313,10 @@ def main(src, dst):
             url = lines[i + 1]
             m = re.search(r'group-title="([^"]*)"', line)
             group = m.group(1) if m else "Other"
-            name = line.rsplit('",', 1)[-1].strip() if '",' in line else line.split(",", 1)[-1].strip()
+            raw = line.rsplit('",', 1)[-1] if '",' in line else line.split(",", 1)[-1]
+            name = clean_name(raw.strip())
+            if name != raw:
+                line = line[: len(line) - len(raw)] + name
             cat = classify(name, group)
             i += 2
             if cat is None:
