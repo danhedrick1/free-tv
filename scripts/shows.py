@@ -34,11 +34,13 @@ API = "https://api.tvmaze.com"
 UA = "HedrickTV-guide/1.0 (+https://github.com/danhedrick1/free-tv)"
 GAP = 0.6            # TVmaze allows 20 calls per 10 seconds; stay under it
 MAX_CALLS = 1200     # per run; the rest are looked up on the next run
+TIME_BUDGET = 11 * 60  # seconds of lookups per run, so the build never hits its time limit
 RETRY_DAYS = 14
 SUMMARY = 240
 
 calls = 0
 offline = False
+started = time.time()
 
 
 def key(t):
@@ -73,7 +75,7 @@ def candidates(title):
 
 def get(path, **q):
     global calls, offline
-    if offline or calls >= MAX_CALLS:
+    if offline or calls >= MAX_CALLS or time.time() - started > TIME_BUDGET:
         return None
     url = API + path + ("?" + urllib.parse.urlencode(q) if q else "")
     for attempt in range(4):
@@ -87,7 +89,7 @@ def get(path, **q):
             if e.code == 404:
                 return []
             if e.code == 429:
-                time.sleep(10 * (attempt + 1)); continue
+                time.sleep(5 * (attempt + 1)); continue
             print("tvmaze", e.code, url)
         except Exception as e:
             print("tvmaze unreachable:", e)
