@@ -32,15 +32,21 @@ export default async function handler(req) {
     return new Response("Not allowed", { status: 403, headers });
   }
 
-  // Follow redirects one hop at a time (jmp2.uk answers a plain redirect reliably), retrying once on a server error.
+  // Follow redirects one step at a time. When a link lands on a site that lets web pages in on its own
+  // (like Roku's), send the browser straight there; only Pluto's playlists need passing along.
   let res, url = target.href;
+  const get = (u) => fetch(u, { redirect: "manual", headers: { "User-Agent": "Mozilla/5.0 HedrickTV" }, signal: AbortSignal.timeout(8000) });
   try {
     for (let hop = 0; hop < 6; hop++) {
-      res = await fetch(url, { redirect: "manual", headers: { "User-Agent": "Mozilla/5.0 HedrickTV" } });
-      if (res.status >= 500 && hop === 0) res = await fetch(url, { redirect: "manual", headers: { "User-Agent": "Mozilla/5.0 HedrickTV" } });
+      res = await get(url);
+      if (res.status >= 500 && hop === 0) res = await get(url);
       const next = res.status >= 300 && res.status < 400 && res.headers.get("location");
       if (!next) break;
       url = new URL(next, url).href;
+      const host = new URL(url).hostname;
+      if (!allowed(host, PROXY_PLAYLISTS) && !allowed(host, ALLOWED) && self.searchParams.get("debug") !== "1") {
+        return new Response(null, { status: 302, headers: { ...headers, Location: url } });
+      }
     }
   } catch {
     return new Response("Channel unreachable", { status: 502, headers });
