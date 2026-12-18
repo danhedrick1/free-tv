@@ -41,6 +41,10 @@ export default async function handler(req) {
   const finalUrl = new URL(res.url || target.href);
   // A redirect may only land on a site we know (Pluto) or a normal CDN; anything goes for direct loading.
   const text = await res.text();
+  // ?debug=1 shows what the channel's server answered, to find out why a channel fails.
+  if (self.searchParams.get("debug") === "1") {
+    return new Response(JSON.stringify({ status: res.status, url: res.url, type: res.headers.get("content-type"), head: text.slice(0, 300) }, null, 1), { headers });
+  }
   if (!res.ok || !text.startsWith("#EXTM3U")) {
     return new Response("Channel unavailable", { status: res.ok ? 502 : res.status, headers });
   }
