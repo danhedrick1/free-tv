@@ -76,4 +76,4 @@ jobs:
           git add channels.m3u all-channels.m3u
           [ -f check-state.json ] && git add check-state.json
           git diff --cached --quiet || git commit -m "Daily channel refresh"
-          git push
+          git pull --rebase -q && git push
