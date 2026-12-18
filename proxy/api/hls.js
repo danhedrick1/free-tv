@@ -32,26 +32,24 @@ export default async function handler(req) {
     return new Response("Not allowed", { status: 403, headers });
   }
 
-  if (self.searchParams.get("debug") === "2") {
-    const tries = {};
-    for (const [name, h] of [["plain", {}], ["named", { "User-Agent": "Mozilla/5.0 HedrickTV" }]]) {
-      try { const r = await fetch(target.href, { redirect: "manual", headers: h }); tries[name] = [r.status, r.headers.get("location")]; }
-      catch (e) { tries[name] = String(e); }
-    }
-    return new Response(JSON.stringify({ via: req.headers.get("x-vercel-id"), tries }, null, 1), { headers });
-  }
-  let res;
+  // Follow redirects one hop at a time (jmp2.uk answers a plain redirect reliably), retrying once on a server error.
+  let res, url = target.href;
   try {
-    res = await fetch(target.href, { redirect: "follow", headers: { "User-Agent": "Mozilla/5.0 HedrickTV" } });
+    for (let hop = 0; hop < 6; hop++) {
+      res = await fetch(url, { redirect: "manual", headers: { "User-Agent": "Mozilla/5.0 HedrickTV" } });
+      if (res.status >= 500 && hop === 0) res = await fetch(url, { redirect: "manual", headers: { "User-Agent": "Mozilla/5.0 HedrickTV" } });
+      const next = res.status >= 300 && res.status < 400 && res.headers.get("location");
+      if (!next) break;
+      url = new URL(next, url).href;
+    }
   } catch {
     return new Response("Channel unreachable", { status: 502, headers });
   }
-  const finalUrl = new URL(res.url || target.href);
-  // A redirect may only land on a site we know (Pluto) or a normal CDN; anything goes for direct loading.
+  const finalUrl = new URL(url);
   const text = await res.text();
   // ?debug=1 shows what the channel's server answered, to find out why a channel fails.
   if (self.searchParams.get("debug") === "1") {
-    return new Response(JSON.stringify({ status: res.status, url: res.url, type: res.headers.get("content-type"), head: text.slice(0, 300) }, null, 1), { headers });
+    return new Response(JSON.stringify({ status: res.status, url, type: res.headers.get("content-type"), head: text.slice(0, 300) }, null, 1), { headers });
   }
   if (!res.ok || !text.startsWith("#EXTM3U")) {
     return new Response("Channel unavailable", { status: res.ok ? 502 : res.status, headers });
