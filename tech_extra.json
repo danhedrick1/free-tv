@@ -1,0 +1,10 @@
+{
+ "total": 3,
+ "live": 3,
+ "dead": [],
+ "height": {
+  "https://amg02333-pbs-amg02333c13-samsung-au-6858.playouts.now.amagi.tv/playlist.m3u8": 1080,
+  "https://mechtvltd-mechplus-1-gb.samsung.wurl.tv/playlist.m3u8": 720,
+  "https://jmp2.uk/stvp-GB120000761": 1080
+ }
+}
