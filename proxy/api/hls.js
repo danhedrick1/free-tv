@@ -32,6 +32,14 @@ export default async function handler(req) {
     return new Response("Not allowed", { status: 403, headers });
   }
 
+  if (self.searchParams.get("debug") === "2") {
+    const tries = {};
+    for (const [name, h] of [["plain", {}], ["named", { "User-Agent": "Mozilla/5.0 HedrickTV" }]]) {
+      try { const r = await fetch(target.href, { redirect: "manual", headers: h }); tries[name] = [r.status, r.headers.get("location")]; }
+      catch (e) { tries[name] = String(e); }
+    }
+    return new Response(JSON.stringify({ via: req.headers.get("x-vercel-id"), tries }, null, 1), { headers });
+  }
   let res;
   try {
     res = await fetch(target.href, { redirect: "follow", headers: { "User-Agent": "Mozilla/5.0 HedrickTV" } });
