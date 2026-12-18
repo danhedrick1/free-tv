@@ -1,0 +1,32 @@
+name: Refresh On Demand list
+on:
+  schedule:
+    - cron: "30 10 * * *"   # once a day
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ["scripts/ondemand.py", "sources/ondemand_youtube.txt", ".github/workflows/ondemand.yml"]
+concurrency:
+  group: refresh-ondemand
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      # Tubi rows, public-domain classics from the Internet Archive, and full movies from
+      # official studio YouTube channels. The script exits with an error (and the old list
+      # stays) if it finds almost nothing.
+      - run: python scripts/ondemand.py ondemand.json ondemand-yt.json sources/ondemand_youtube.txt
+      - name: Commit if changed
+        run: |
+          git config user.name "free-tv-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add ondemand.json ondemand-yt.json
+          git diff --cached --quiet || git commit -m "Daily On Demand refresh"
+          git pull --rebase -X theirs -q && git push

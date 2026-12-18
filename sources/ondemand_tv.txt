@@ -1,0 +1,18 @@
+# Classic TV series for On Demand, from the Internet Archive's Classic TV collection.
+# Only series whose episodes are widely documented as public domain in the US (lapsed or
+# unrenewed copyrights) belong here, and only archive items marked public domain are used.
+# Not here on purpose: The Twilight Zone, Andy Griffith, Alfred Hitchcock Presents and other
+# shows that are still under copyright even though some uploads are labelled public domain.
+# Format:  Series name | Internet Archive search (inside Classic TV + public domain)
+The Beverly Hillbillies | title:"Beverly Hillbillies"
+Bonanza | title:Bonanza
+The Lucy Show | identifier:TLS_*
+You Bet Your Life | title:"You Bet Your Life"
+Sherlock Holmes (1954) | title:"Sherlock Holmes" AND (year:1954 OR identifier:SherlockHolmes*)
+Dragnet | title:Dragnet
+The Lone Ranger | title:"Lone Ranger"
+The Cisco Kid | title:"Cisco Kid" OR identifier:Cisco_Kid*
+Tales of Tomorrow | title:"Tales of Tomorrow" OR identifier:Tales_Of_Tomorrow*
+One Step Beyond | title:"One Step Beyond"
+Flash Gordon (1954) | title:"Flash Gordon" AND NOT title:serial
+Topper | title:Topper
