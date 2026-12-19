@@ -6,7 +6,7 @@
       "group": "My channels"
     },
     {
-      "url": "https://raw.githubusercontent.com/danhedrick1/free-tv/main/channels.m3u"
+      "url": "https://raw.githubusercontent.com/danhedrick1/free-tv/channels/channels.m3u"
     }
   ],
   "firstGroups": [
@@ -63,5 +63,5 @@
     ],
     "allowChannels": []
   },
-  "onDemandUrl": "https://raw.githubusercontent.com/danhedrick1/free-tv/main/ondemand.json"
+  "onDemandUrl": "https://raw.githubusercontent.com/danhedrick1/free-tv/ondemand/ondemand.json"
 }
