@@ -2,7 +2,7 @@
 
 The channel list and settings my Roku "Free TV" app loads every time it opens.
 
-- `channels.m3u`: the channel list. Rebuilt every day by GitHub Actions (`.github/workflows/update.yml`) from iptv-org, The Roku Channel, Pluto TV, Samsung TV Plus, Tubi and Free-TV/IPTV, keeping only free, legitimate streams (see `scripts/`).
+- `channels.m3u` (on the `channels` branch): the channel list. Rebuilt every day by GitHub Actions (`.github/workflows/update.yml`) from iptv-org, The Roku Channel, Pluto TV, Samsung TV Plus, Tubi and Free-TV/IPTV, keeping only free, legitimate streams (see `scripts/`).
 - `my-channels.m3u`: your own channels. They show under "My channels" in the app and survive any reinstall. Edit with the pencil icon; the Roku web page has a box you can copy from.
 - `config.json`: app settings you can edit right on GitHub (pencil icon):
   - `notice`: a line of text shown at the top of the app.
@@ -23,3 +23,9 @@ https://danhedrick1.github.io/free-tv/
 - Add it to your home screen: on iPhone tap Share, then "Add to Home Screen"; on Android or Windows Chrome use the menu's "Install app" or "Add to Home screen".
 - Some channels only play on the Roku: their owners block web browsers. Those show a short message and are dimmed for a few days so channel up/down skips them.
 - The web app is hosted by GitHub Pages (repo Settings, Pages: branch `main`, folder `/docs`).
+
+## Where the daily lists live
+
+Files the robots rebuild are kept on their own branches, each replaced on every run so `main` doesn't grow:
+`channels` (channel lists), `ondemand` (On Demand), `guide` (program guide) and `reports` (stream checks).
+`config.json` and `direct.json` stay in `main` because installed Roku apps read them from there.

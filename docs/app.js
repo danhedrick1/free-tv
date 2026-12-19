@@ -6,7 +6,7 @@
 
   var CONFIG_URL = "https://raw.githubusercontent.com/danhedrick1/free-tv/main/config.json";
   var DEFAULT_GUIDE = "https://raw.githubusercontent.com/danhedrick1/free-tv/guide/guide.json";
-  var DEFAULT_ONDEMAND = "https://raw.githubusercontent.com/danhedrick1/free-tv/main/ondemand.json";
+  var DEFAULT_ONDEMAND = "https://raw.githubusercontent.com/danhedrick1/free-tv/ondemand/ondemand.json";
   // On Demand ratings: kids see only these; teens never see R, NC-17 or TV-MA titles.
   var KIDS_RATINGS = { "G": 1, "PG": 1, "TV-Y": 1, "TV-Y7": 1, "TV-G": 1, "TV-PG": 1 };
   var ADULT_RATINGS = { "R": 1, "NC-17": 1, "TV-MA": 1, "X": 1 };

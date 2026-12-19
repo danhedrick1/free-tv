@@ -17,6 +17,7 @@ jobs:
       - name: Check the channel list and extra sources
         run: |
           mkdir -p /tmp/rep
+          curl -sSfL -o channels.m3u.new https://raw.githubusercontent.com/${{ github.repository }}/channels/channels.m3u && mv channels.m3u.new channels.m3u || true
           python scripts/check.py channels.m3u /tmp/rep/channels.json
           for f in sources/*.m3u; do python scripts/check.py "$f" /tmp/rep/$(basename "$f" .m3u).json; done
       - name: Publish report to the reports branch
