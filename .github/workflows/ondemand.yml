@@ -22,6 +22,13 @@ jobs:
       # Tubi rows, public-domain classics from the Internet Archive, and full movies from
       # official studio YouTube channels. The script exits with an error (and the old list
       # stays) if it finds almost nothing.
+      # The lists live on the "ondemand" branch (replaced each run, so history stays small).
+      # Start from the last published copies, which also remember YouTube movies between runs.
+      - name: Get last published lists
+        run: |
+          for f in ondemand.json ondemand-yt.json; do
+            curl -sSfL -o $f.new https://raw.githubusercontent.com/${{ github.repository }}/ondemand/$f && mv $f.new $f || rm -f $f.new
+          done
       - run: python scripts/ondemand.py ondemand.json ondemand-yt.json sources/ondemand_youtube.txt
       # Genres, network, years and rating for TV series, from TVmaze (free, no key). Uses the
       # lookups the guide build saved; a TVmaze outage just leaves those details out.
@@ -30,10 +37,13 @@ jobs:
         run: |
           curl -sSfL -o /tmp/shows-cache.json https://raw.githubusercontent.com/${{ github.repository }}/guide/shows-cache.json || echo '{}' > /tmp/shows-cache.json
           python scripts/shows.py ondemand ondemand.json /tmp/shows-cache.json
-      - name: Commit if changed
+      - name: Publish to the ondemand branch (replaced each time, so the repo stays small)
         run: |
+          rm -rf /tmp/pub && mkdir /tmp/pub
+          cp ondemand.json ondemand-yt.json /tmp/pub/
+          cd /tmp/pub
+          git init -q -b ondemand
           git config user.name "free-tv-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add ondemand.json ondemand-yt.json
-          git diff --cached --quiet || git commit -m "Daily On Demand refresh"
-          git pull --rebase -X theirs -q && git push
+          git add . && git commit -qm "On Demand list"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ondemand

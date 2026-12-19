@@ -18,6 +18,7 @@ jobs:
           python-version: "3.12"
       - name: Download free guides
         run: |
+          curl -sSfL -o channels.m3u.new https://raw.githubusercontent.com/${{ github.repository }}/channels/channels.m3u && mv channels.m3u.new channels.m3u || true
           mkdir -p epg
           M=https://raw.githubusercontent.com/matthuisman/i.mjh.nz/master
           curl -sSfL -o epg/pluto.xml.gz $M/PlutoTV/us.xml.gz || true

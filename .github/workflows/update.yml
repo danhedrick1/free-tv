@@ -20,6 +20,13 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+      # The lists live on the "channels" branch (replaced each run, so history stays small).
+      # Start from the last published copies; fall back to the ones still in main.
+      - name: Get last published lists
+        run: |
+          for f in channels.m3u check-state.json; do
+            curl -sSfL -o $f.new https://raw.githubusercontent.com/${{ github.repository }}/channels/$f && mv $f.new $f || rm -f $f.new
+          done
       - name: Download sources
         run: |
           mkdir -p dl fast
@@ -83,12 +90,23 @@ jobs:
           [ "$n" -gt 500 ] && mv new.m3u channels.m3u
           # Where Samsung TV Plus and Roku links really go, so the web helper can skip jmp2.uk (scripts/direct.py).
           python scripts/direct.py channels.m3u direct.json || true
-      - name: Commit if changed
+      - name: Publish lists to the channels branch (replaced each time, so the repo stays small)
+        run: |
+          rm -rf /tmp/pub && mkdir /tmp/pub
+          cp channels.m3u all-channels.m3u /tmp/pub/
+          [ -f check-state.json ] && cp check-state.json /tmp/pub/
+          cd /tmp/pub
+          git init -q -b channels
+          git config user.name "free-tv-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add . && git commit -qm "Channel list"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" channels
+      # direct.json stays in main: installed Roku apps and the web helper read it from there.
+      - name: Commit direct.json if changed
+        if: github.ref == 'refs/heads/main'
         run: |
           git config user.name "free-tv-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add channels.m3u all-channels.m3u
-          [ -f check-state.json ] && git add check-state.json
           [ -f direct.json ] && git add direct.json
           git diff --cached --quiet || git commit -m "Daily channel refresh"
           git pull --rebase -X theirs -q && git push
