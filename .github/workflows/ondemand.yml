@@ -41,6 +41,9 @@ jobs:
         run: |
           rm -rf /tmp/pub && mkdir /tmp/pub
           cp ondemand.json ondemand-yt.json /tmp/pub/
+          # Vercel checks the configured root before running the ignored build command.
+          mkdir -p /tmp/pub/proxy
+          printf '%s\n' '{"git":{"deploymentEnabled":false}}' > /tmp/pub/proxy/vercel.json
           cd /tmp/pub
           git init -q -b ondemand
           git config user.name "free-tv-bot"
