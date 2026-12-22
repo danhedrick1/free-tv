@@ -10,8 +10,10 @@ when at least a quarter of its rated programs over the next day carry such a rat
 import gzip, json, re, sys, time, calendar
 import xml.etree.ElementTree as ET
 
-HOURS_AHEAD = 8
-MAX_PER_CHANNEL = 6
+# GitHub often starts the "every 3 hours" build 5 to 10 hours late, so each guide has to last well past
+# the next one, plus the 2 hours the apps show. (8 hours and 6 programs left most channels blank by then.)
+HOURS_AHEAD = 16
+MAX_PER_CHANNEL = 40
 playlist, out, guides = sys.argv[1], sys.argv[2], sys.argv[3:]
 now = int(time.time())
 horizon = now + HOURS_AHEAD * 3600

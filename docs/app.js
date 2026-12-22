@@ -953,12 +953,14 @@
       hls.attachMedia(video);
       hls.on(Hls.Events.MANIFEST_PARSED, function () { tryPlay(); });
     } else {
-      playNative(url, ch);
+      // iPhone, iPad and Safari: use the helper here too, then the plain link if that fails.
+      playNative(viaHelper(url), ch, url);
     }
   }
 
-  function playNative(url, ch) {
+  function playNative(url, ch, backup) {
     video.onerror = function () {
+      if (backup && backup !== url) return playNative(backup, ch);
       clearTimeout(state.startTimer);
       markBad(ch.url, true);
       fail(what() + " won't play in a web browser", "It may be down right now, or it may only play on the Roku.", true);

@@ -2,7 +2,12 @@ name: Refresh channel list
 on:
   schedule:
     - cron: "0 9,21 * * *"   # twice a day
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      accept_smaller:
+        description: "Publish even if the list is much smaller than the last one"
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: ["scripts/build.py", "scripts/merge.py", "scripts/filters.py", "scripts/famelack.py", "scripts/check.py", "scripts/hide_dead.py", "scripts/categorize.py", "scripts/region.py", "scripts/dedupe.py", "scripts/logos.py", "scripts/fast_extra.py", "scripts/direct.py", "sources/**", ".github/workflows/update.yml"]
@@ -50,6 +55,8 @@ jobs:
           # famelack-data (MIT): US TV, YouTube-only TV and live webcams
           git clone -q --depth 1 https://github.com/famelack/famelack-data famelack && python scripts/famelack.py famelack fast sources/youtube_official.txt || true
       - name: Build list
+        env:
+          ACCEPT_SMALLER: ${{ inputs.accept_smaller }}
         run: |
           python scripts/build.py dl base.m3u
           args=""
@@ -85,9 +92,15 @@ jobs:
           fi
           # One copy of each channel in the list people see, the sharpest one (all-channels.m3u keeps the backups).
           python scripts/dedupe.py new.m3u deduped.m3u report.json && mv deduped.m3u new.m3u
-          # Only replace the list if the build looks healthy.
-          n=$(grep -c '^#EXTINF' new.m3u)
-          [ "$n" -gt 500 ] && mv new.m3u channels.m3u
+          # Only replace the list if the build looks healthy. If a source was down and the list lost more
+          # than a fifth of its channels, stop here: the last good list stays up and GitHub reports the failure.
+          n=$(grep -c '^#EXTINF' new.m3u || true)
+          prev=$(grep -c '^#EXTINF' channels.m3u 2>/dev/null || true); prev=${prev:-0}
+          if [ "$n" -le 500 ] || { [ $((n * 5)) -lt $((prev * 4)) ] && [ "$ACCEPT_SMALLER" != "true" ]; }; then
+            echo "::error::New list has $n channels, last one had $prev. Kept the last one."
+            exit 1
+          fi
+          mv new.m3u channels.m3u
           # Where Samsung TV Plus and Roku links really go, so the web helper can skip jmp2.uk (scripts/direct.py).
           python scripts/direct.py channels.m3u direct.json || true
       - name: Publish lists to the channels branch (replaced each time, so the repo stays small)
