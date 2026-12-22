@@ -498,7 +498,12 @@
       var b = document.createElement("button");
       b.className = "cat" + (hc.title === active ? " active" : "");
       b.textContent = hc.title;
-      b.onclick = function () { closeMenu(); homeGuide(homeCatList(hc), hc.short || hc.title, 0, hc.title); };
+      b.onclick = function () {
+        closeMenu();
+        // Cams have no schedule, so they open as pictures to browse instead of an empty time grid.
+        if (hc.name && hc.name.indexOf("Cams: ") === 0) return openCams(hc.name);
+        homeGuide(homeCatList(hc), hc.short || hc.title, 0, hc.title);
+      };
       nav.appendChild(b);
       if (hc.title === active) setTimeout(function () { b.scrollIntoView({ block: "center" }); }, 0);
     });
@@ -518,6 +523,11 @@
     var rows = document.querySelectorAll(".guide .grow:not(.ghead)");
     if (rows[idx] && idx > 3) rows[idx].scrollIntoView({ block: "center" });
     renderHomeNav(state.homeKey);
+  }
+  function openCams(name) {
+    discover();
+    var folder = state.cats.filter(function (c) { return c.kind === "folder" && c.prefix === "Cams: "; })[0];
+    if (folder) openCat(folder, name);
   }
   function discover() {
     state.home = false;
