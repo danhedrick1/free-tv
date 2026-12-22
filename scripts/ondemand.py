@@ -314,6 +314,11 @@ def archive(items, shelves):
     for name, pat, test in IA_SHELVES:
         rx = re.compile(pat, re.I)
         sel = [k for k in keys if rx.search(items[k]["_s"]) or (test and test(items[k]))]
+        if name == "Horror":
+            # Teen profiles hide horror by shelf name or by tag; these films also sit on
+            # decade and other genre shelves, so they carry the tag wherever they show up.
+            for k in sel:
+                items[k]["tags"] = sorted(set(items[k].get("tags", [])) | {"Horror"})
         if len(sel) >= 6:
             shelves.append({"name": "Classics: " + name, "src": "ia", "items": sel[:150]})
     # Every film is on one decade shelf, most watched first, so all of them can be found.
