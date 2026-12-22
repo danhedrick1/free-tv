@@ -40,6 +40,6 @@ The channel is in the "Vintage Ads" category, which `teen.hideGroups` keeps out 
 
 ## Video podcast channels
 
-"Tech & AI Podcasts" and "Tech Clips (AI-made)" play the newest episodes from the publishers' own video feeds, using the same looping format.
-To add a show, put its feed in `sources/podcasts.json`. The feed's episodes must be video files (`type="video/mp4"`); most podcast feeds are sound only.
-`scripts/podcasts.py` checks that each video can be joined partway through, five times a day.
+"Tech & AI Podcasts", "Tech Clips (AI-made)" and "News & Stocks (AI-made)" play the newest episodes from the publishers' own video feeds, using the same looping format.
+To add a show, put its feed in `sources/podcasts.json`. The feed must carry video: either the episodes are video files (`type="video/mp4"`), or a sound show lists an HLS video as a `podcast:alternateEnclosure`. Many feeds have neither.
+`scripts/podcasts.py` checks that each video file can be joined partway through, or that the HLS stream is complete, five times a day.
