@@ -120,6 +120,9 @@ NAME_RULES = [(cat, rx(words.strip("|"))) for cat, words in NAME_RULES]
 
 # Checked first for every channel (except cams and local): names that are clear whatever the source group.
 OVERRIDES = [(c, rx(w)) for c, w in [
+    # Dan: international English news in its own folder (scripts/world_news.py adds the official feeds)
+    ("World News", r"^(al jazeera|dw( english)?$|euronews (english|live|world)|france ?24( english| fast)?( \\(.*\\))?$|sky news|bbc news|nhk world|cgtn$|trt world|"
+                   r"wion$|i24 ?news english|africanews|arirang tv|cna \(|cna international|abc news australia)"),
     ("Shows: Comedy", r"adult swim|wild 'n out"),
     ("Shows: Drama", r"^wildfire|designated survivor"),
     ("Tech & Science", r"(?<!fin)tech(?!no)|\bAI\b|computer|robot wars|esports|innovation|science(?! theater)|startalk|"

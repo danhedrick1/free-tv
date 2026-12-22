@@ -10,7 +10,7 @@ on:
         default: false
   push:
     branches: [main]
-    paths: ["scripts/build.py", "scripts/merge.py", "scripts/filters.py", "scripts/famelack.py", "scripts/check.py", "scripts/hide_dead.py", "scripts/categorize.py", "scripts/region.py", "scripts/dedupe.py", "scripts/logos.py", "scripts/fast_extra.py", "scripts/direct.py", "sources/**", ".github/workflows/update.yml"]
+    paths: ["scripts/build.py", "scripts/merge.py", "scripts/filters.py", "scripts/famelack.py", "scripts/check.py", "scripts/hide_dead.py", "scripts/categorize.py", "scripts/region.py", "scripts/dedupe.py", "scripts/logos.py", "scripts/fast_extra.py", "scripts/world_news.py", "scripts/direct.py", "sources/**", ".github/workflows/update.yml"]
 # Only one refresh at a time: a newer run replaces one still going.
 concurrency:
   group: refresh-channels
@@ -47,6 +47,13 @@ jobs:
           for f in tcl localnow; do
             curl -sSfL -o fast/aps_$f.m3u https://www.apsattv.com/$f.m3u && python scripts/fast_extra.py $f fast/aps_$f.m3u fast/x_$f.m3u || true
           done
+          # More free services from apsattv.com: LG Channels (US lineup), Tablo, Whale TV+, Orka and Fire TV Channels.
+          for s in uslg:uslg tablo:tablo whaletvplus_us:tidy orka:tidy firetv:tidy; do
+            f=${s%%:*}; mode=${s#*:}
+            curl -sSfL -o fast/aps_$f.m3u https://www.apsattv.com/$f.m3u && python scripts/fast_extra.py $mode fast/aps_$f.m3u fast/x_$f.m3u || true
+          done
+          # World News: English channels of broadcasters outside the US (NHK, France 24, DW...), from iptv-org's database.
+          python scripts/world_news.py dl fast/world_news.m3u || true
           # Samsung TV Plus and Pluto TV in the UK and Canada: extra English channels; ones that
           # don't play from the US are dropped by the daily check.
           for f in samsungtvplus_all plutotv_all; do
@@ -64,7 +71,7 @@ jobs:
             f=${s%%:*}; [ -s fast/$f.m3u ] && args="$args fast/$f.m3u:${s#*:}"
           done
           [ -s fast/freetv.m3u ] && args="$args fast/freetv.m3u:FreeTV:US"
-          for s in aps_xumo:Xumo aps_lg:LG aps_vizio:Vizio x_tcl:TCL x_localnow:LocalNow samsungtvplus_ukca:SamsungUKCA plutotv_ukca:PlutoUKCA; do
+          for s in aps_xumo:Xumo aps_lg:LG aps_vizio:Vizio x_tcl:TCL x_localnow:LocalNow x_uslg:LGUS x_tablo:Tablo x_whaletvplus_us:Whale x_orka:Orka x_firetv:FireTV world_news:WorldNews samsungtvplus_ukca:SamsungUKCA plutotv_ukca:PlutoUKCA; do
             f=${s%%:*}; [ -s fast/$f.m3u ] && args="$args fast/$f.m3u:${s#*:}"
           done
           for s in famelack_tv:Famelack:FL famelack_tv_yt:FamelackYT:YT famelack_cams:FamelackCams:YT; do
