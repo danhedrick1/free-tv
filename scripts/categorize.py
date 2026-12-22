@@ -294,7 +294,7 @@ def classify(name, group):
         return group
     if group.startswith("Local: "):
         return group
-    if group == "My channels":
+    if group in ("My channels", "Micro Dramas"):
         return group
     if name.startswith("WBTV: "):        # Warner Bros. TV channels, not the Charlotte station
         return classify(name[6:], "TV Shows")
