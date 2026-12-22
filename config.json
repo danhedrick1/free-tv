@@ -69,5 +69,6 @@
     ],
     "allowChannels": []
   },
+  "homeUrl": "https://raw.githubusercontent.com/danhedrick1/free-tv/play/home.json",
   "onDemandUrl": "https://raw.githubusercontent.com/danhedrick1/free-tv/ondemand/ondemand.json"
 }

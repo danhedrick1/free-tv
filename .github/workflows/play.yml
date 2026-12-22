@@ -5,7 +5,7 @@ on:
   workflow_dispatch: {}
   push:
     branches: [main, claude/project-thread-j102ac]
-    paths: ["scripts/play_check.py", ".github/workflows/play.yml"]
+    paths: ["scripts/play_check.py", "scripts/play_lists.py", "sources/home_picks.json", ".github/workflows/play.yml"]
 concurrency:
   group: play-check
 permissions:
@@ -27,9 +27,12 @@ jobs:
           code=$(curl -sSL -o play.json -w '%{http_code}' $raw/play/play.json)
           if [ "$code" = 404 ]; then rm -f play.json; elif [ "$code" != 200 ]; then echo "::error::play.json answered $code"; exit 1; fi
           python scripts/play_check.py play.json all.m3u my-channels-all.m3u
+          # Home rows and the list of channels that keep passing, for the apps.
+          curl -sSfL -o channels.m3u $raw/channels/channels.m3u
+          python scripts/play_lists.py home play.json home.json channels.m3u my-channels-all.m3u loops/loops.m3u
       - name: Publish to the play branch (replaced each time, so the repo stays small)
         run: |
-          rm -rf /tmp/pub && mkdir -p /tmp/pub/proxy && cp play.json /tmp/pub/ && cd /tmp/pub
+          rm -rf /tmp/pub && mkdir -p /tmp/pub/proxy && cp play.json home.json /tmp/pub/ && cd /tmp/pub
           # Vercel builds every branch from proxy/; this tells it to skip this data-only branch.
           printf '%s\n' '{"git":{"deploymentEnabled":false}}' > proxy/vercel.json
           git init -q -b play

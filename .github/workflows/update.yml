@@ -10,7 +10,7 @@ on:
         default: false
   push:
     branches: [main]
-    paths: ["scripts/build.py", "scripts/merge.py", "scripts/filters.py", "scripts/famelack.py", "scripts/check.py", "scripts/hide_dead.py", "scripts/categorize.py", "scripts/region.py", "scripts/dedupe.py", "scripts/logos.py", "scripts/fast_extra.py", "scripts/world_news.py", "scripts/direct.py", "sources/**", ".github/workflows/update.yml"]
+    paths: ["scripts/build.py", "scripts/merge.py", "scripts/filters.py", "scripts/famelack.py", "scripts/check.py", "scripts/hide_dead.py", "scripts/categorize.py", "scripts/region.py", "scripts/dedupe.py", "scripts/logos.py", "scripts/fast_extra.py", "scripts/world_news.py", "scripts/direct.py", "scripts/play_lists.py", "sources/**", ".github/workflows/update.yml"]
 # Only one refresh at a time: a newer run replaces one still going.
 concurrency:
   group: refresh-channels
@@ -99,6 +99,10 @@ jobs:
           fi
           # One copy of each channel in the list people see, the sharpest one (all-channels.m3u keeps the backups).
           python scripts/dedupe.py new.m3u deduped.m3u report.json && mv deduped.m3u new.m3u
+          # Channels whose video keeps failing (the "Check that channels play" job) go to More channels.
+          if curl -sSfL -o play.json https://raw.githubusercontent.com/${{ github.repository }}/play/play.json; then
+            python scripts/play_lists.py shaky play.json new.m3u steady.m3u && mv steady.m3u new.m3u || true
+          fi
           # Only replace the list if the build looks healthy. If a source was down and the list lost more
           # than a fifth of its channels, stop here: the last good list stays up and GitHub reports the failure.
           n=$(grep -c '^#EXTINF' new.m3u || true)
