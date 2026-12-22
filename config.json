@@ -9,6 +9,9 @@
       "url": "https://raw.githubusercontent.com/danhedrick1/free-tv/channels/channels.m3u"
     }
   ],
+  "loopPlaylists": [
+    "https://raw.githubusercontent.com/danhedrick1/free-tv/main/loops/loops.m3u"
+  ],
   "firstGroups": [
     "Jax",
     "Business & Markets",
@@ -19,6 +22,7 @@
     "Sports",
     "Movies",
     "Shows: Classic TV",
+    "Vintage Ads",
     "Kids & Family",
     "Tech & Science",
     "Documentary & History",
@@ -60,7 +64,8 @@
   ],
   "teen": {
     "hideGroups": [
-      "Shows: Horror & Paranormal"
+      "Shows: Horror & Paranormal",
+      "Vintage Ads"
     ],
     "allowChannels": []
   },
