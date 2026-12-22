@@ -1,0 +1,5 @@
+{
+ "title": "Always Works",
+ "CDH": ["CNBC", "Action News Jax", "Fairground AI TV", "Mark Rober TV", "Ads You Can't Air Today", "Modern Marvels", "Yahoo! Finance", "StarTalk", "Bloomberg TV", "WTLV NBC/ABC First Coast News Jacksonville FL", "TED", "Popular Science", "Mythbusters", "Space Science Now", "Quantum Makers", "LocalNow - Jacksonville", "How To", "PBS Science", "Fairground AI Creator TV", "Schwab Network", "Science Is Amazing", "NBC News NOW", "This Old House", "Top Gear"],
+ "*": ["NBC News NOW", "America's Test Kitchen", "Action News Jax", "Family Feud", "This Old House", "Mark Rober TV", "PBS Nature", "Movie Hub", "Bob Ross", "Star Trek: The Next Generation", "Antiques Roadshow PBS", "Mythbusters", "Hallmark Movies & More", "Tastemade", "The Price Is Right", "PBS Food", "The Carol Burnett Show", "Fox Weather", "Stingray Naturescape", "Dry Bar Comedy+", "Top Gear", "TED", "Gordon Ramsay's Hell's Kitchen", "Pluto TV Comedy"]
+}

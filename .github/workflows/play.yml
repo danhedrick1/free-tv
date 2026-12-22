@@ -1,0 +1,42 @@
+name: Check that channels play
+on:
+  schedule:
+    - cron: "40 1,7,13,19 * * *"   # four times a day, away from the list refresh
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ["scripts/play_check.py", "scripts/play_lists.py", "sources/home_picks.json", ".github/workflows/play.yml"]
+concurrency:
+  group: play-check
+permissions:
+  contents: write
+jobs:
+  play:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Download a piece of video from every channel
+        run: |
+          raw=https://raw.githubusercontent.com/${{ github.repository }}
+          curl -sSfL -o all.m3u $raw/channels/all-channels.m3u
+          # A missing file is fine the first time. Any other failure stops here, so the history isn't lost.
+          code=$(curl -sSL -o play.json -w '%{http_code}' $raw/play/play.json)
+          if [ "$code" = 404 ]; then rm -f play.json; elif [ "$code" != 200 ]; then echo "::error::play.json answered $code"; exit 1; fi
+          python scripts/play_check.py play.json all.m3u my-channels-all.m3u
+          # Home rows and the list of channels that keep passing, for the apps.
+          curl -sSfL -o channels.m3u $raw/channels/channels.m3u
+          python scripts/play_lists.py home play.json home.json all.m3u channels.m3u my-channels-all.m3u loops/loops.m3u
+      - name: Publish to the play branch (replaced each time, so the repo stays small)
+        run: |
+          rm -rf /tmp/pub && mkdir -p /tmp/pub/proxy && cp play.json home.json /tmp/pub/ && cd /tmp/pub
+          # Vercel builds every branch from proxy/; this tells it to skip this data-only branch.
+          printf '%s\n' '{"git":{"deploymentEnabled":false}}' > proxy/vercel.json
+          git init -q -b play
+          git config user.name "free-tv-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add . && git commit -qm "Play check"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" play
