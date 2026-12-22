@@ -16,3 +16,21 @@ Tales of Tomorrow | title:"Tales of Tomorrow" OR identifier:Tales_Of_Tomorrow*
 One Step Beyond | title:"One Step Beyond"
 Flash Gordon (1954) | title:"Flash Gordon" AND NOT title:serial
 Topper | title:Topper
+# Added 2026-12-22: American series from 1950-1963 whose episodes circulate as public domain
+# (no renewal). British series (Robin Hood, The Invisible Man, Quatermass, Steptoe and Son,
+# Fireball XL5) are left out: a 1996 law restored their US copyright.
+The Adventures of Ozzie and Harriet | title:("Ozzie" AND "Harriet")
+The Jack Benny Program | title:"Jack Benny"
+The George Burns and Gracie Allen Show | title:"Burns and Allen" OR title:"Burns & Allen"
+I Married Joan | title:"I Married Joan"
+The Life of Riley | title:"Life of Riley"
+Our Miss Brooks | title:"Our Miss Brooks"
+Petticoat Junction | title:"Petticoat Junction"
+The Colgate Comedy Hour | title:"Colgate Comedy Hour"
+Racket Squad | title:"Racket Squad"
+Decoy | title:Decoy
+Boston Blackie | title:"Boston Blackie"
+Mr. and Mrs. North | title:"Mr. and Mrs. North"
+Lock Up | title:"Lock Up"
+Climax! | title:Climax
+Diver Dan | title:"Diver Dan"

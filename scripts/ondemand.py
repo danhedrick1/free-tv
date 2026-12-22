@@ -348,7 +348,7 @@ CODE_RX = re.compile(r"\(?\b(s(eason)?\s*\d+\s*[ex]\s*\d+|\d+x\d+|ep(isode)?\.?\
                      r"^\s*\d{3}\s*-|\(\s*\d{4}[\s\d-]*\)|\b\d+\s*mbps\b|w/\s*commercials|\b(19[4-7]\d)\b", re.I)
 
 
-def tidy_episode(title, series):
+def tidy_episode(title, series, aliases=()):
     t = re.sub(r"[_]+", " ", str(title))
     t = re.sub(r"\.(mp4|mpeg|avi|mkv)$", "", t, flags=re.I)
     # SquashedCamelCaseTitles -> Squashed Camel Case Titles
@@ -361,8 +361,27 @@ def tidy_episode(title, series):
         t = re.sub(r"(?i)1950'?s television:?", "", t)
         t = CODE_RX.sub(" ", t).strip(" :;,.-|")
     t = re.sub(r"\bwith groucho marx\b|1950'?s television:?", "", t, flags=re.I)
-    t = re.sub(r"[\"'`]{1,2}", "", t)
-    t = re.sub(r"\s+", " ", t).strip(" :;,.-|")
+    t = re.sub(r"\u00e2\S*|[\u0080-\u009f]", " ", t)                      # broken characters
+    t = re.sub(r"(?i)\b(fifties|1950'?s) television\W*", "", t)
+    t = re.sub(r"(?<=[a-z])(19[4-6]\d)\b", "", t)                         # "Uplift1951"
+    t = re.sub(r"\(?\b(possibly\s+)?aired:?\s*[^)]*\)?", "", t, flags=re.I)  # "Aired 8 June"
+    t = re.sub(r"\((?:[^)]*\b(nbc|cbs|abc|dumont|tv|comedy|drama)\b[^)]*)\)", "", t, flags=re.I)
+    t = re.sub(r"\(?\b(episode\s+title|title)\s*:\s*", "", t, flags=re.I)
+    t = re.sub(r"\bseason\s*\d+\s*,?", "", t, flags=re.I)
+    t = re.sub(r"^\s*\d{1,2}[\s\-/.]\d{1,2}([\s\-/.]\d{2,4})?\s*-?", "", t)  # leading air dates
+    t = re.sub(r"\b\d{1,2}[-/]\d{1,2}[-/]\d{2,4}\b", "", t)
+    names = {series, base, re.sub(r"^the\s+", "", base, flags=re.I),
+             re.sub(r"^(the\s+)?(adventures of|george)\s+|\s+(program|show)$", "", base, flags=re.I), *aliases}
+    for name in sorted(names, key=len, reverse=True):
+        words = re.findall(r"[a-z0-9]+", name.lower())
+        if words:   # "Mr. and Mrs. North" also matches "Mr and Mrs North", "Petticoat-Junction"
+            rx = r"\W*".join(words)   # at the start, or at the end after " - " or "(": "Enter the Lone Ranger" stays
+            t = re.sub(r"^\W*" + rx + r"(?![a-z0-9])\W*|\s*[-(|:]\W*" + rx + r"\W*$", " ", t.strip(), flags=re.I)
+    t = re.sub(r"^\W*title\s+", "", t, flags=re.I)
+    t = re.sub(r"[\"`]+|''|[()]|(?<!\w)'|'(?!\w)", " ", t)              # keep "David's"
+    t = re.sub(r"\s+", " ", t).strip(" :;,.-|#&")
+    if re.fullmatch(r"(?i)(misc|tv show|tv episode|bbtv.*|title \d+|episode|\d+|.*\bmisc\b.*)", t or "x"):
+        return ""
     return t if len(t) >= 3 else ""
 
 
@@ -391,10 +410,11 @@ def classic_tv(items, shelves, list_path):
                 raw = vtitle or (d.get("title") if len(vids) == 1 else vname) or vname
                 raw = str(raw)
                 order = episode_order(raw)
-                label = tidy_episode(raw, name)
+                aliases = re.findall(r'"([^"]+)"', query)
+                label = tidy_episode(raw, name, aliases)
                 if not label and order[0] != 99:
                     label = f"Season {order[0]}, Episode {order[1]}"
-                label = label or tidy_episode(d.get("title") or "", name) or f"Episode {len(eps) + 1}"
+                label = label or tidy_episode(d.get("title") or "", name, aliases) or f"Episode {len(eps) + 1}"
                 norm = order[:2] if order[0] != 99 else re.sub(r"\W+", "", label.lower())
                 if norm in seen:
                     continue
