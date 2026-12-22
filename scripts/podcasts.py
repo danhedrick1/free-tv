@@ -2,8 +2,9 @@
 
 usage: podcasts.py outdir
 
-Reads sources/podcasts.json. Every show is the publisher's own video feed, whose episodes are plain video
-files, so they play inside HedrickTV. For each channel:
+Reads sources/podcasts.json. Every show is the publisher's own feed, whose episodes are plain video files
+or HLS streams (many sound podcasts list one as an "alternate enclosure"), so they play inside HedrickTV.
+For each channel:
   days     only episodes at most this old
   each     at most this many episodes of a show
   longest  leave out episodes longer than this many minutes (optional)
@@ -11,7 +12,7 @@ files, so they play inside HedrickTV. For each channel:
 The channels use the same .loop.json format as scripts/loops.py. Files left in outdir by the last run are
 reused: known episodes aren't checked again, and a channel with nothing new enough keeps its last list.
 """
-import datetime as dt, email.utils, html, json, os, re, struct, sys, time, urllib.request
+import datetime as dt, email.utils, html, json, os, re, struct, sys, time, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
 
 RAW = "https://raw.githubusercontent.com/danhedrick1/free-tv/podcasts/"
@@ -52,6 +53,36 @@ def mp4_seconds(url):
     raise ValueError("not an MP4 video")
 
 
+def hls_seconds(url):
+    """The exact length of an HLS stream: the sum of its pieces, once the last one is there."""
+    for _ in range(2):
+        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
+            url, text = r.url, r.read().decode("utf-8", "replace")
+        if "#EXT-X-STREAM-INF" not in text:
+            break
+        url = urllib.parse.urljoin(url, re.search(r"#EXT-X-STREAM-INF.*\n(?:#.*\n|\s*\n)*([^#\s]+)", text)[1])
+    pieces = re.findall(r"#EXTINF:([\d.]+)", text)
+    if not pieces or "#EXT-X-ENDLIST" not in text:
+        raise ValueError("not a finished HLS video")
+    return round(sum(map(float, pieces)), 1)
+
+
+def is_hls(url):
+    return url.split("?")[0].endswith(".m3u8")
+
+
+def video(item):
+    """The address of an episode's video: the main file if it is one, else a video version listed beside it."""
+    enc = item.find("enclosure")
+    if enc is not None and (enc.get("type") or "").startswith("video/"):
+        return enc.get("url").strip()
+    for alt in item.iter():
+        if alt.tag.endswith("}alternateEnclosure") and "mpegurl" in (alt.get("type") or "").lower():
+            for src in alt:
+                if is_hls(src.get("uri") or ""):
+                    return src.get("uri").strip()
+
+
 def title(text):
     """Without the show's initials and episode number: "IM 901: Silver Balls" -> "Silver Balls"."""
     text = html.unescape(text).strip()
@@ -62,15 +93,15 @@ def title(text):
 def episodes(show):
     out = []
     for it in ET.fromstring(get(show["feed"])).iter("item"):
-        enc = it.find("enclosure")
-        if enc is None or not (enc.get("type") or "").startswith("video/"):
+        url = video(it)
+        if not url:
             continue
         if (it.findtext(ITUNES + "episodeType") or "full").strip() != "full":
             continue  # trailers and promos
         when = email.utils.parsedate_to_datetime(it.findtext("pubDate").strip())
         if when.tzinfo is None:
             when = when.replace(tzinfo=dt.timezone.utc)
-        out.append({"u": enc.get("url").strip(), "t": f"{show['name']}: {title(it.findtext('title', ''))}",
+        out.append({"u": url, "t": f"{show['name']}: {title(it.findtext('title', ''))}",
                     "when": when.timestamp()})
     return sorted(out, key=lambda e: -e["when"])
 
@@ -90,7 +121,7 @@ def build(ch, old):
             if len(kept) == ch["each"]:
                 break
             try:
-                e["d"] = known.get(e["u"]) or mp4_seconds(e["u"])
+                e["d"] = known.get(e["u"]) or (hls_seconds if is_hls(e["u"]) else mp4_seconds)(e["u"])
             except Exception as err:
                 print(f"  {e['t']}: {err}", file=sys.stderr)
                 continue
