@@ -7,6 +7,7 @@ The channel list and settings my Roku "Free TV" app loads every time it opens.
 - `config.json`: app settings you can edit right on GitHub (pencil icon):
   - `notice`: a line of text shown at the top of the app.
   - `playlists`: the lists to load. Add more `{ "url": "..." }` entries; add `"group": "Name"` to put a list in one category.
+  - `loopPlaylists`: our own looping channels (needs Roku app 4.0 or later; older versions ignore it).
   - `firstGroups`: categories to show at the top, in order.
   - `hideGroups`: categories to hide, e.g. `["Kids", "Music"]`.
   - `refreshHours`: how often the app re-checks while it stays open.
@@ -29,3 +30,10 @@ https://danhedrick1.github.io/free-tv/
 Files the robots rebuild are kept on their own branches, each replaced on every run so `main` doesn't grow:
 `channels` (channel lists), `ondemand` (On Demand), `guide` (program guide) and `reports` (stream checks).
 `config.json` and `direct.json` stay in `main` because installed Roku apps read them from there.
+
+## Our own looping channels
+
+`loops/` holds channels made of a list of files that the app plays like live TV, at the same point on every TV.
+"Ads You Can't Air Today" is old TV ads marked public domain on the Internet Archive.
+To add or remove ads, edit `sources/vintage_ads.json`, then run `python scripts/loops.py --check`.
+The channel is in the "Vintage Ads" category, which `teen.hideGroups` keeps out of the teen profiles.
