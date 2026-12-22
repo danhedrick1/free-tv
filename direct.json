@@ -1,4 +1,4 @@
-{"generated":1797955791,"map":{
+{"generated":1797956730,"map":{
 "rok-004bc9ca41ae0ffb848a75f33b34ad4a":["https://aka-live1050.delivery.roku.com/417eefa0-3d94-478a-932b-5747d4fbdd4b/t2-origin/out/v1/live.m3u8", 1797906877],
 "rok-0597d2a4b388b1497a9bf48812e5d070":["https://aka-live1050.delivery.roku.com/e09f3dae-6cb5-4ce6-8640-72bc092d9d6b/t2-origin/out/v1/live.m3u8", 1797906877],
 "rok-067e6b6fa36352ad8984a8d97c9a39d4":["https://aka-live1050.delivery.roku.com/b5e7595f-7329-4820-b05a-b7e609bdfab8/t2-origin/out/v1/live.m3u8", 1797906877],
@@ -149,7 +149,6 @@
 "rok-c7825e03df4a5bf4bdc87d65b7e3cdbb":["https://aka-live1050.delivery.roku.com/02df9f86-2788-4d82-93df-8a5715849358/t2-origin/out/v1/live.m3u8", 1797906877],
 "rok-c7fa77b283b35873aa6f08cf73d75b5f":["https://aka-live1050.delivery.roku.com/a00ac0ef-df2d-4ddc-bbb8-c57447236ac5/t2-origin/out/v1/live.m3u8", 1797906877],
 "rok-ca25dfba8ba45a1bb277c8b0ca8f56c4":["https://aka-live1050.delivery.roku.com/66d4ac70-30d5-4f45-9e40-d4e1eda81dba/t2-origin/out/v1/live.m3u8", 1797906877],
-"rok-cc04d77fd589a818cd036c850b6be867":["https://aka-live1050.delivery.roku.com/b713dc24-b486-42b7-a0a7-019362eff1d2/t2-origin/out/v1/live.m3u8", 1797906877],
 "rok-cc72c25b76295e07862192d21bbff05b":["https://aka-live1050.delivery.roku.com/c895006b-2c77-41fa-9e98-c13815305e63/t2-origin/out/v1/live.m3u8", 1797906877],
 "rok-ccfcc3307fa908684a95bf9643b1b935":["https://aka-live1050.delivery.roku.com/8f00bfa8-4b22-4c78-9e34-9d2e03e68b9a/t2-origin/out/v1/live.m3u8", 1797906877],
 "rok-cdfd1ee39343a406984976d2687e894d":["https://aka-live1050.delivery.roku.com/b110a01a-ed02-4aa9-ad91-dad47da6ffca/t2-origin/out/v1/live.m3u8", 1797906877],
@@ -183,6 +182,7 @@
 "rok-fe08b9ce5c80c8a52c5253d026d9395c":["https://aka-live1050.delivery.roku.com/059d4c8f-d2ae-48cc-97a8-dbd11a5955c2/t2-origin/out/v1/live.m3u8", 1797906877],
 "rok-ffe5d9e0480d1c5e1dcead3abd966ac7":["https://aka-live1050.delivery.roku.com/ddc48aa1-1b05-4d11-b0a8-86c74ff37d29/t2-origin/out/v1/live.m3u8", 1797906877],
 "stvp-CA14000028T":["https://sis-global.prod.samsungtv.plus/v1/tvpprd/sc-c2yfxrupz9epu.m3u8?ads.device_did=%7BPSID%7D&ads.device_dnt=%7BTARGETOPT%7D&ads.app_domain=%7BAPP_DOMAIN%7D&ads.app_name=%7BAPP_NAME%7D&ads.ssai_vendor=SSSLIVE&ads.afsdk_params=%7BAFSDK_VALUE%7D&ads.privacy_values=%7BPRIVACY_VALUES%7D&ads.private1=%7BPRIVATE1%7D&ads.service_id=CA14000028T", 1797626236],
+"stvp-CA1400007U9":["https://sis-global.prod.samsungtv.plus/v1/tvpprd/sc-95rj06hjmggrh.m3u8?ads.device_did=%7BPSID%7D&ads.device_dnt=%7BTARGETOPT%7D&ads.app_domain=%7BAPP_DOMAIN%7D&ads.app_name=%7BAPP_NAME%7D&ads.ssai_vendor=SSSLIVE&ads.afsdk_params=%7BAFSDK_VALUE%7D&ads.privacy_values=%7BPRIVACY_VALUES%7D&ads.private1=%7BPRIVATE1%7D&ads.service_id=CA1400007U9", 1797956730],
 "stvp-CA1400009E5":["https://sis-global.prod.samsungtv.plus/v1/tvpprd/sc-ouqm7n1belc45.m3u8?ads.device_did=%7BPSID%7D&ads.device_dnt=%7BTARGETOPT%7D&ads.app_domain=%7BAPP_DOMAIN%7D&ads.app_name=%7BAPP_NAME%7D&ads.ssai_vendor=SSSLIVE&ads.afsdk_params=%7BAFSDK_VALUE%7D&ads.privacy_values=%7BPRIVACY_VALUES%7D&ads.private1=%7BPRIVATE1%7D&ads.service_id=CA1400009E5", 1797626236],
 "stvp-CA14000105P":["https://sis-global.prod.samsungtv.plus/v1/tvpprd/sc-jkgmm9046xb3p.m3u8?ads.device_did=%7BPSID%7D&ads.device_dnt=%7BTARGETOPT%7D&ads.app_domain=%7BAPP_DOMAIN%7D&ads.app_name=%7BAPP_NAME%7D&ads.ssai_vendor=SSSLIVE&ads.afsdk_params=%7BAFSDK_VALUE%7D&ads.privacy_values=%7BPRIVACY_VALUES%7D&ads.private1=%7BPRIVATE1%7D&ads.service_id=CA14000105P", 1797633191],
 "stvp-CA1400014EH":["https://sis-global.prod.samsungtv.plus/v1/tvpprd/sc-acmwx4hfxcjai.m3u8?ads.device_did=%7BPSID%7D&ads.device_dnt=%7BTARGETOPT%7D&ads.app_domain=%7BAPP_DOMAIN%7D&ads.app_name=%7BAPP_NAME%7D&ads.ssai_vendor=SSSLIVE&ads.afsdk_params=%7BAFSDK_VALUE%7D&ads.privacy_values=%7BPRIVACY_VALUES%7D&ads.private1=%7BPRIVATE1%7D&ads.service_id=CA1400014EH", 1797955791],
