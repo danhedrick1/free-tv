@@ -16,6 +16,7 @@ tell) is never written down, and it's the answer when:
 import collections, concurrent.futures as cf, json, os, re, sys, threading, time, urllib.error, urllib.parse, urllib.request, uuid
 
 KEEP = 12
+RULES = 2              # raise this when the check itself changes: older results are then forgotten
 AGENT = {"User-Agent": "Mozilla/5.0 HedrickTV", "Accept": "*/*"}
 ENOUGH = 8000          # bytes that count as real video
 state_path, lists = sys.argv[1], sys.argv[2:]
@@ -35,6 +36,7 @@ direct = load("direct.json", {}).get("map", {})
 gates = collections.defaultdict(lambda: threading.Semaphore(4))   # at most 4 requests at a time per server
 
 def get(url, size, timeout=12):
+    url = urllib.parse.quote(url, safe="%/:=&?~#+!$,;'@()*[]|")
     with gates[urllib.parse.urlsplit(url).hostname]:
         with urllib.request.urlopen(urllib.request.Request(url, headers=AGENT), timeout=timeout) as r:
             data = b""
@@ -55,6 +57,7 @@ def pluto_session():
         return None
 
 pluto = pluto_session()
+empty = []
 
 def address(url):
     """Where to look for a channel's video, or None when there's no way to tell without jmp2.uk."""
@@ -88,6 +91,14 @@ def play(url, timeout=12):
             text = body.decode("utf-8", "replace")
             if "#EXTM3U" not in text: return "0", "picture size is gone", None
         parts, mark = newest(at, text)
+        for wait in (3, 6):
+            if parts: break
+            time.sleep(wait)          # some servers need a moment to start a channel
+            text = get(at, 1 << 20, timeout)[1].decode("utf-8", "replace")
+            parts, mark = newest(at, text)
+        if not parts and "pluto.tv" in at:
+            empty.append(text)
+            return "?", "Pluto sent an empty list", None
         if not parts: return "0", "no video listed", None
         why = "empty video"
         for p in parts:
@@ -102,7 +113,7 @@ def play(url, timeout=12):
     except urllib.error.HTTPError as e:
         return ("?", f"refused ({e.code})", None) if e.code in (401, 403, 451, 429) else ("0", f"HTTP {e.code}", None)
     except Exception as e:
-        return "0", type(e).__name__, None
+        return "0", str(getattr(e, "reason", "") or type(e).__name__)[:60], None
 
 began = time.time()
 with cf.ThreadPoolExecutor(48) as ex: results = dict(zip(urls, ex.map(play, urls)))
@@ -130,7 +141,8 @@ for h, us in hosts.items():
         print("probably turning us away:", h, len(us), collections.Counter(results[u][1] for u in us).most_common(2))
         for u in us: results[u] = ("?", "server turns us away", None)
 
-past = load(state_path, {}).get("ch", {})
+old = load(state_path, {})
+past = old.get("ch", {}) if old.get("rules") == RULES else {}
 ch, why = {}, {}
 for u, (r, reason, _) in results.items():
     seen = (past.get(u, "") + (r if r != "?" else ""))[-KEEP:]
@@ -141,7 +153,8 @@ count = collections.Counter(r[0] for r in results.values())
 if count["0"] * 3 > count["0"] + count["1"]:
     sys.exit(f"{count['0']} failed and {count['1']} played: not trusted, so nothing was saved")
 tmp = state_path + ".new"
-json.dump({"generated": int(time.time()), "ch": ch, "why": why}, open(tmp, "w"), indent=0, sort_keys=True)
+json.dump({"generated": int(time.time()), "rules": RULES, "ch": ch, "why": why}, open(tmp, "w"), indent=0, sort_keys=True)
 os.replace(tmp, state_path)
 print(f"{count['1']} played, {count['0']} didn't, {count['?']} couldn't tell; {int(time.time() - began)} s")
 print("reasons:", collections.Counter(why.values()).most_common(15))
+if empty: print("an empty Pluto list:", re.sub(r"https?://\S+", "(address)", empty[0])[:700])
