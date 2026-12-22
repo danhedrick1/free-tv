@@ -438,6 +438,107 @@ def classic_tv(items, shelves, list_path):
         shelves.append({"name": "Classics: TV Series", "src": "ia", "items": keys})
 
 
+# ---------- Documentaries that play in the app (Internet Archive) ----------
+# (shelf, search, shortest film in minutes, most items, kind)
+#  - NASA's own films: works of the US government are public domain.
+#  - Prelinger Archives: business and industry films, released as public domain by the
+#    collection's owner, Rick Prelinger.
+#  - The Computer Chronicles (PBS, 1983-2002): the Archive hosts the series with its
+#    producer's permission; it plays from the Archive, as on archive.org.
+IA_DOCS = [
+    ("Docs: NASA & Space", "collection:nasa AND mediatype:movies AND NOT title:(hoax OR conspiracy OR eclips "
+     "OR \"sci files\" OR ksnn OR \"video series\" OR b-roll OR raw OR progress OR report OR briefing OR "
+     "taxiways OR resource OR announces OR conference OR shatner OR animation)", 10, 60, "movie"),
+    ("Docs: Business & Industry Films", "collection:prelinger AND (subject:(business OR industry OR "
+     "industrial OR corporations OR sales OR advertising OR manufacturing OR economics OR technology))", 8, 120, "movie"),
+]
+IA_DOC_SERIES = [
+    ("The Computer Chronicles", "collection:computerchronicles", "Docs: Tech & Computers"),
+]
+
+
+def ia_docs(items, shelves):
+    for shelf, query, min_mins, most, kind in IA_DOCS:
+        q = urllib.parse.urlencode([
+            ("q", query), ("fl[]", "identifier"), ("fl[]", "title"), ("fl[]", "year"), ("fl[]", "date"),
+            ("fl[]", "description"), ("sort[]", "downloads desc"), ("rows", str(most * 4)), ("output", "json")])
+        try:
+            docs = json.loads(fetch("https://archive.org/advancedsearch.php?" + q, 90))["response"]["docs"]
+        except Exception as e:
+            print(f"{shelf}: {e}", file=sys.stderr)
+            continue
+        docs = [d for d in docs if not IA_SKIP.search(str(d.get("title") or ""))]
+        with cf.ThreadPoolExecutor(12) as pool:
+            found = list(pool.map(lambda d: (d, _safe(ia_videos, d["identifier"], min_mins * 60)), docs))
+        keys, seen = [], set()
+        for d, vids in found:
+            if not vids or len(vids) != 1 or vids[0][2] > 200 * 60:
+                continue
+            title = ia_title(re.sub(r"\.(wmv|mp4|mov)$|^[a-z]{2,4}[-_]?\d{3,}\w*?[_ ]", "",
+                                    str(d.get("title") or "").replace("_", " "), flags=re.I), None)
+            letters = [c for c in title if c.isalpha()]
+            if letters and sum(c.isupper() for c in letters) > 0.7 * len(letters):   # SHOUTING TITLES
+                title = re.sub(r"\b(\d+)mm\b", r"\1mm", title.title(), flags=re.I)
+                title = re.sub(r"\b(Nasa|Iss|Sts|Tli)\b", lambda m: m.group(1).upper(), title)
+                title = re.sub(r"\b(And|Of|The|In|On|For)\b(?!$)", lambda m: m.group(1).lower(), title)
+                title = title[:1].upper() + title[1:]
+            norm = re.sub(r"[^a-z0-9]", "", title.lower())
+            if not title or norm in seen:
+                continue
+            seen.add(norm)
+            y = str(d.get("year") or d.get("date") or "")[:4]
+            desc = d.get("description")
+            desc = desc if isinstance(desc, str) else " ".join(desc or [])
+            key = "ia:" + d["identifier"]
+            items[key] = {"t": title, "y": int(y) if y.isdigit() else None, "d": blurb(desc),
+                          "m": round(vids[0][2] / 60), "r": "",
+                          "img": "https://archive.org/services/img/" + urllib.parse.quote(d["identifier"]),
+                          "src": "ia", "id": d["identifier"], "kind": kind,
+                          "url": ia_url(d["identifier"], vids[0][0]), "mature": False}
+            keys.append(key)
+            if len(keys) >= most:
+                break
+        if len(keys) >= 6:
+            shelves.append({"name": shelf, "src": "ia", "items": keys})
+            print(f"{shelf}: {len(keys)}")
+    for name, query, shelf in IA_DOC_SERIES:
+        q = urllib.parse.urlencode([
+            ("q", query), ("fl[]", "identifier"), ("fl[]", "title"), ("fl[]", "date"), ("fl[]", "description"),
+            ("sort[]", "date asc"), ("rows", "1000"), ("output", "json")])
+        try:
+            docs = json.loads(fetch("https://archive.org/advancedsearch.php?" + q, 90))["response"]["docs"]
+        except Exception as e:
+            print(f"{name}: {e}", file=sys.stderr)
+            continue
+        with cf.ThreadPoolExecutor(12) as pool:
+            found = list(pool.map(lambda d: (d, _safe(ia_videos, d["identifier"], 15 * 60)), docs))
+        eps, seen = [], set()
+        for d, vids in found:
+            if not vids:
+                continue
+            label = re.sub(r"^\W*cc\s*\d+\W*", "", str(d.get("title") or ""), flags=re.I)
+            label = tidy_episode(label, name) or f"Episode {len(eps) + 1}"
+            date = str(d.get("date") or "")[:4]
+            norm = re.sub(r"\W+", "", label.lower())
+            if norm in seen:
+                continue
+            seen.add(norm)
+            eps.append({"t": label + (f" ({date})" if date.isdigit() else ""),
+                        "url": ia_url(d["identifier"], vids[0][0]), "m": round(vids[0][2] / 60)})
+        if len(eps) < 3:
+            continue
+        key = "iatv:" + re.sub(r"\W+", "_", name.lower()).strip("_")
+        first = next((d for d, v in found if v), docs[0])
+        years = [int(str(d.get("date"))[:4]) for d in docs if str(d.get("date") or "")[:4].isdigit()]
+        items[key] = {"t": name, "y": min(years) if years else None,
+                      "d": "The PBS series that covered personal computers as they happened, from the first Macs "
+                           "and IBM PCs to the early web, with the people who built them.",
+                      "m": None, "r": "", "img": "https://archive.org/services/img/" + urllib.parse.quote(first["identifier"]),
+                      "src": "ia", "id": key[5:], "kind": "series", "eps": eps[:700], "mature": False}
+        shelves.append({"name": shelf, "src": "ia", "items": [key]})
+        print(f"{name}: {len(eps)} episodes")
+
+
 def _safe(fn, *args):
     try:
         return fn(*args)
@@ -632,6 +733,7 @@ def main():
     tubi(items, shelves)
     archive(items, shelves)
     classic_tv(items, shelves, tv_list)
+    ia_docs(items, shelves)
     feeds(items, shelves, yt_state, yt_seeds)
     if len(items) < 50:
         sys.exit(f"only {len(items)} titles; keeping the old list")
