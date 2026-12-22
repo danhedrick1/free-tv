@@ -417,9 +417,17 @@
     return ok;
   }
 
+  // Everyone shares the first grown-up profile's lists, without teen limits. "showProfiles": true in
+  // config.json brings back the "Who's watching?" screen, the other lists and the limits.
+  function askWho() { return state.cfg.showProfiles === true; }
+  function everyone() { return state.profiles.filter(function (p) { return !p.kids && !p.teen; })[0] || state.profiles[0]; }
+
   function renderProfiles() {
+    $("whoTitle").classList.toggle("hidden", !askWho());
+    $("whoBtn").classList.toggle("hidden", !askWho());
     var box = $("profileList");
     box.innerHTML = "";
+    if (!askWho()) return;
     state.profiles.forEach(function (p) {
       var b = document.createElement("button");
       b.className = "profile";
@@ -1242,6 +1250,8 @@
     var last = null;
     try { last = sessionStorage.getItem("htv.profile"); } catch (e) {}
     var p = state.profiles.filter(function (x) { return x.id === last; })[0];
+    // With no channels, stay here: the note says what went wrong.
+    if (!askWho()) p = state.total ? everyone() : null;
     if (p) pickProfile(p);
     loadOnDemand();
     return loadGuide();

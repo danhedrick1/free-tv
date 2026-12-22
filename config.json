@@ -46,6 +46,7 @@
   "kidsGroups": [
     "Kids & Family"
   ],
+  "showProfiles": false,
   "profiles": [
     {
       "name": "CDH",

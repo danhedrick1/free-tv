@@ -21,7 +21,7 @@
 <section id="profiles" class="screen">
   <div class="profiles-inner">
     <div class="wordmark big">Hedrick<span class="badge">TV</span></div>
-    <h1>Who's watching?</h1>
+    <h1 id="whoTitle" class="hidden">Who's watching?</h1>
     <div id="profileList" class="profile-list"></div>
     <p id="loadNote" class="muted small">Loading channels…</p>
   </div>
@@ -40,7 +40,7 @@
       <input id="search" type="search" placeholder="Search channels and movies" autocomplete="off" enterkeyhint="search">
     </div>
     <div id="clock" class="clock desktop-only"></div>
-    <button id="whoBtn" class="who" aria-label="Switch profile">
+    <button id="whoBtn" class="who hidden" aria-label="Switch profile">
       <span id="whoCircle" class="avatar sm"></span><span id="whoName" class="desktop-only"></span>
     </button>
   </header>
