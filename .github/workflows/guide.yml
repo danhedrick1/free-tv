@@ -65,6 +65,8 @@ jobs:
         run: |
           cd /tmp && rm -rf pub && mkdir pub && cd pub
           git init -q -b guide
+          # Vercel builds every branch from proxy/; this tells it to skip this data-only branch.
+          mkdir -p proxy && printf '%s\n' '{"git":{"deploymentEnabled":false}}' > proxy/vercel.json
           cp /tmp/guide.json /tmp/about.json .
           # Keep the last show details if this run couldn't make new ones
           for f in shows.json shows-cache.json; do
@@ -72,5 +74,5 @@ jobs:
           done
           git config user.name "free-tv-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add guide.json about.json $(ls shows.json shows-cache.json 2>/dev/null) && git commit -qm "Program guide"
+          git add guide.json about.json proxy $(ls shows.json shows-cache.json 2>/dev/null) && git commit -qm "Program guide"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" guide

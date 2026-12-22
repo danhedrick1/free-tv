@@ -24,6 +24,8 @@ jobs:
         run: |
           cd /tmp/rep
           git init -q -b reports
+          # Vercel builds every branch from proxy/; this tells it to skip this data-only branch.
+          mkdir -p proxy && printf '%s\n' '{"git":{"deploymentEnabled":false}}' > proxy/vercel.json
           git config user.name "free-tv-bot"
           git config user.email "actions@users.noreply.github.com"
           git add . && git commit -qm "Stream check report"
