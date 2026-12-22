@@ -16,7 +16,7 @@ import collections, json, re, sys, time, urllib.error, urllib.parse, urllib.requ
 
 src, out = sys.argv[1], sys.argv[2]
 MAX_PER_RUN, PAUSE, WEEK = 400, 0.7, 7 * 86400
-LINK = re.compile(r"^https://jmp2\.uk/((?:stvp|rok)-[A-Za-z0-9]+)")
+LINK = re.compile(r"^https://jmp2\.uk/((?:stvp|rok)-[A-Za-z0-9]+)(\.m3u8)?")
 PLUTO = re.compile(r"(^|\.)pluto\.tv$")
 PLUTO_CH = re.compile(r"/channel/([0-9a-f]{24})/")
 EXPIRING = re.compile(r"(^|&)(jwt|token|authToken|auth_token|hdnts|hdntl|Expires|Signature|Policy|exp)=", re.I)
@@ -26,10 +26,10 @@ try:
 except Exception:
     old = {}
 
-keys = []
+keys = {}   # link id -> the address to ask (Roku links only work with their ".m3u8" ending)
 for line in open(src, encoding="utf-8", errors="replace"):
     m = LINK.match(line.strip())
-    if m and m.group(1) not in keys: keys.append(m.group(1))
+    if m: keys.setdefault(m.group(1), "https://jmp2.uk/" + m.group(0).rsplit("/", 1)[1])
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *a, **k): return None
@@ -39,7 +39,7 @@ why = collections.Counter()   # what went wrong, for the build log
 
 def leads_to(key):
     """The address jmp2.uk sends this link to, or None if it didn't answer with one."""
-    req = urllib.request.Request("https://jmp2.uk/" + key, headers={"User-Agent": "HedrickTV-list-builder"})
+    req = urllib.request.Request(keys[key], headers={"User-Agent": "HedrickTV-list-builder"})
     for attempt in range(2):
         try:
             with opener.open(req, timeout=10) as r:

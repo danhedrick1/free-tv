@@ -1,6 +1,6 @@
 // Keeps the app itself available offline and quick to open. Channel lists are cached by app.js;
 // video streams are never cached.
-var CACHE = "htv-shell-v10";
+var CACHE = "htv-shell-v11";
 var SHELL = ["./", "index.html", "app.css", "app.js", "hls.min.js", "manifest.webmanifest",
   "fonts/Inter-Regular.ttf", "fonts/Inter-SemiBold.ttf", "fonts/Inter-Bold.ttf",
   "icons/icon-192.png", "icons/favicon.png"];
