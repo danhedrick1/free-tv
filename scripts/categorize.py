@@ -120,7 +120,7 @@ NAME_RULES = [(cat, rx(words.strip("|"))) for cat, words in NAME_RULES]
 
 # Checked first for every channel (except cams and local): names that are clear whatever the source group.
 OVERRIDES = [(c, rx(w)) for c, w in [
-    ("Micro Dramas", r"\bmicro.?dramas?\b"),   # merge.py renames the group, so go by the name
+    ("Shows: Drama", r"^vuewho$"),   # its name must not say "micro drama": Roku 4.8 gives those a category and Home tile
     # Dan: international English news in its own folder (scripts/world_news.py adds the official feeds)
     ("World News", r"^(al jazeera|dw( english)?$|euronews (english|live|world)|france ?24( english| fast)?( \\(.*\\))?$|sky news|bbc news|nhk world|cgtn$|trt world|"
                    r"wion$|i24 ?news english|africanews|arirang tv|cna \(|cna international|abc news australia)"),
