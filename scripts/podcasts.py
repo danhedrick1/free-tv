@@ -30,16 +30,14 @@ def get(url, start=None, size=None):
 
 
 def mp4_seconds(url):
-    """The exact length, from the file itself. Fails if the index comes after the picture, because a TV
-    would have to download the whole file before it could join partway through."""
+    """The exact length, from the file itself. The index may be at either end of the file: what matters is
+    that the server lets a player jump around in it, which get() insists on."""
     at = 0
     for _ in range(8):
         box = get(url, at, 16)
         size, kind = struct.unpack(">I4s", box[:8])
         if size == 1:
             size = struct.unpack(">Q", box[8:16])[0]
-        if kind == b"mdat":
-            raise ValueError("the index is at the end of the file")
         if kind == b"moov":
             head = get(url, at, 256)
             i = head.index(b"mvhd") + 4

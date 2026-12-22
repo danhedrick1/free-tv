@@ -10,7 +10,8 @@
    {"name": "This Week in Tech", "feed": "https://feeds.twit.tv/twit_video_hd.xml"},
    {"name": "Tech News Weekly", "feed": "https://feeds.twit.tv/tnw_video_hd.xml"},
    {"name": "Hands-On AI", "feed": "https://feeds.twit.tv/hoai_video_hd.xml"},
-   {"name": "Daily Tech News Show", "feed": "https://feeds.feedburner.com/daily_tech_news_show"}
+   {"name": "Security Now", "feed": "https://feeds.twit.tv/sn_video_hd.xml"},
+   {"name": "Security Weekly News", "feed": "https://rss.libsyn.com/shows/81244/destinations/376663.xml"}
   ]
  },
  {
