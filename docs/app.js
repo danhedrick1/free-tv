@@ -11,7 +11,7 @@
   var KIDS_RATINGS = { "G": 1, "PG": 1, "TV-Y": 1, "TV-Y7": 1, "TV-G": 1, "TV-PG": 1 };
   var ADULT_RATINGS = { "R": 1, "NC-17": 1, "TV-MA": 1, "X": 1 };
   var COLORS = ["#FF6B3D", "#3D8BFF", "#2DB872", "#B45CFF", "#F2B33D", "#E84A8A", "#21B5C9"];
-  var TEEN_HIDE = "horror|terror|scream|fright|slasher|gore|zombie|haunt|paranormal|true crime|crime|murder|killer|homicide|forensic|cops|jail|prison|gangland|mafia|evil|thriller|adult swim|uncensored|after dark|cheaters|playboy|stoner|cannabis|\\bvice\\b|shudder|morbido|mórbido";
+  var TEEN_HIDE = "weeds|nurse jackie|horror|terror|scream|fright|slasher|gore|zombie|haunt|paranormal|true crime|crime|murder|killer|homicide|forensic|cops|jail|prison|gangland|mafia|evil|thriller|adult swim|uncensored|after dark|cheaters|playboy|stoner|cannabis|\\bvice\\b|shudder|morbido|mórbido";
   var TEEN_ALLOW = "murder,? she wrote|diagnosis murder|ghost whisperer|midsomer";
   var START_TIMEOUT = 25000;
   // Pluto TV, Samsung TV Plus and Roku links (jmp2.uk) won't hand their playlists to other websites.
@@ -364,7 +364,15 @@
     var d = new Date(sec * 1000), h = d.getHours(), m = d.getMinutes();
     return (h % 12 || 12) + ":" + (m < 10 ? "0" : "") + m + (h < 12 ? "am" : "pm");
   }
-  function matureNow(url) { var nn = nowNext(url); return !!(nn && nn.now && nn.now.length > 3); }
+  // Rated TV-MA or R. Many programs come with no rating, so shows made for the adult pay channels count too
+  // (same rule as forAdults in the Roku app; films that share a name with a series are left alone).
+  var ADULT_NETS = ["HBO", "HBO Max", "STARZ", "Showtime", "Paramount+ with Showtime", "Cinemax", "Adult Swim"];
+  function forAdults(p) {
+    if (p.length > 3) return true;
+    var show = p[1] - p[0] < 4800 ? showFor(p[2]) : null;
+    return !!show && ADULT_NETS.indexOf(show.net) >= 0;
+  }
+  function matureNow(url) { var nn = nowNext(url); return !!(nn && nn.now && forAdults(nn.now)); }
 
   // ---------- Profiles and limits ----------
   function setProfiles(raw) {

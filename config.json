@@ -63,6 +63,7 @@
     }
   ],
   "teen": {
+    "hideNames": "weeds|nurse jackie|horror|terror|scream|fright|slasher|gore|zombie|haunt|paranormal|true crime|crime|murder|killer|homicide|forensic|cops|jail|prison|gangland|mafia|evil|thriller|adult swim|uncensored|after dark|cheaters|playboy|stoner|cannabis|\\bvice\\b|shudder|morbido|mórbido",
     "hideGroups": [
       "Shows: Horror & Paranormal",
       "Vintage Ads"
