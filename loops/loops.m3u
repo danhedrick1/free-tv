@@ -7,3 +7,5 @@ https://raw.githubusercontent.com/danhedrick1/free-tv/main/loops/ads-1950s.loop.
 https://raw.githubusercontent.com/danhedrick1/free-tv/main/loops/ads-1960s.loop.json
 #EXTINF:-1 group-title="Vintage Ads",1970s Ads
 https://raw.githubusercontent.com/danhedrick1/free-tv/main/loops/ads-1970s.loop.json
+#EXTINF:-1 group-title="Classic Movies",Classic Movies
+https://raw.githubusercontent.com/danhedrick1/free-tv/main/loops/classic-movies.loop.json
