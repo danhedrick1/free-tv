@@ -92,7 +92,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* Channel tiles */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 22px 20px; }
-.tile { text-align: left; display: block; min-width: 0; }
+.tile { text-align: left; display: block; min-width: 0; align-self: start; }
 .tile .box {
   position: relative; aspect-ratio: 16 / 9; background: var(--tile); border-radius: var(--radius);
   display: grid; place-items: center; overflow: hidden; transition: background .15s, box-shadow .15s, transform .15s;
@@ -222,7 +222,12 @@ body.has-mini .content { padding-bottom: calc(260px + var(--safe-b)); }
   }
   .cats.open { transform: none; }
   .content { padding: 14px calc(14px + var(--safe-r)) calc(24px + var(--safe-b)) calc(14px + var(--safe-l)); }
+  .section-head { flex-wrap: wrap; }
   .section-head h2 { font-size: 24px; }
+  /* On phones the title gets its own line, so the buttons can't squeeze it down to one letter. */
+  body:not(.home) .section-head h2 { flex: 1 0 calc(100% - 60px); }
+  body:not(.home) .section-head #backBtn.hidden ~ h2 { flex-basis: 100%; }
+  body:not(.home) .section-head #sectionCount { flex: 1; white-space: nowrap; }
   .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px 12px; }
   .tile .label { font-size: 15px; }
   .tile .name { font-size: 14px; }

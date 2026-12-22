@@ -12,7 +12,7 @@ Pluto TV links (plu-) need no lookup. jmp2.uk is asked gently: one link at a tim
 only for links that are new or haven't been checked for a week, and at most MAX_PER_RUN per build.
 Each entry is [where it leads, unix time it was checked].
 """
-import json, re, sys, time, urllib.error, urllib.parse, urllib.request
+import collections, json, re, sys, time, urllib.error, urllib.parse, urllib.request
 
 src, out = sys.argv[1], sys.argv[2]
 MAX_PER_RUN, PAUSE, WEEK = 400, 0.7, 7 * 86400
@@ -35,19 +35,23 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *a, **k): return None
 opener = urllib.request.build_opener(NoRedirect)
 
+why = collections.Counter()   # what went wrong, for the build log
+
 def leads_to(key):
     """The address jmp2.uk sends this link to, or None if it didn't answer with one."""
     req = urllib.request.Request("https://jmp2.uk/" + key, headers={"User-Agent": "HedrickTV-list-builder"})
     for attempt in range(2):
         try:
             with opener.open(req, timeout=10) as r:
-                return None   # answered without sending us anywhere
+                why["answered without a redirect"] += 1
+                return None
         except urllib.error.HTTPError as e:
             if 300 <= e.code < 400 and e.headers.get("Location"):
                 return urllib.parse.urljoin(req.full_url, e.headers["Location"])
+            why[f"HTTP {e.code}"] += 1
             if e.code < 500: return None
-        except Exception:
-            pass
+        except Exception as e:
+            why[type(e).__name__] += 1
         time.sleep(3)
     return None
 
@@ -68,6 +72,7 @@ new = {k: old[k] for k in keys if k in old}
 for k in due[:MAX_PER_RUN]:
     to = leads_to(k); asked += 1
     e = entry_for(to) if to else None
+    if to and not e: why["redirect not usable: " + (urllib.parse.urlsplit(to).hostname or "?")] += 1
     if e:
         new[k] = [e, now]; found += 1
     elif k in new and now - new[k][1] > 4 * WEEK:
@@ -82,3 +87,4 @@ kinds = {"pluto": sum(1 for v in new.values() if v[0].startswith("pluto:"))}
 kinds["direct"] = len(new) - kinds["pluto"]
 print(f"{len(keys)} Samsung/Roku links; asked jmp2.uk about {asked} ({found} answered usefully); "
       f"direct.json has {len(new)} ({kinds['pluto']} Pluto channels, {kinds['direct']} fixed addresses)")
+if why: print("not resolved:", dict(why.most_common(8)))

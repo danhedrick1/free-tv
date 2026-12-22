@@ -3,9 +3,17 @@ on:
   schedule:
     - cron: "20 */3 * * *"   # every 3 hours
   workflow_dispatch: {}
+  # Also after each channel refresh, so new channels get listings and a late schedule matters less.
+  workflow_run:
+    workflows: ["Refresh channel list"]
+    types: [completed]
+    branches: [main]
   push:
     branches: [main]
     paths: ["scripts/guide.py", "scripts/xumo_epg.py", "scripts/about.py", "scripts/shows.py", "sources/about_extra.json", ".github/workflows/guide.yml"]
+concurrency:
+  group: refresh-guide
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
