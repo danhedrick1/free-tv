@@ -120,6 +120,7 @@ NAME_RULES = [(cat, rx(words.strip("|"))) for cat, words in NAME_RULES]
 
 # Checked first for every channel (except cams and local): names that are clear whatever the source group.
 OVERRIDES = [(c, rx(w)) for c, w in [
+    ("Micro Dramas", r"\bmicro.?dramas?\b"),   # merge.py renames the group, so go by the name
     # Dan: international English news in its own folder (scripts/world_news.py adds the official feeds)
     ("World News", r"^(al jazeera|dw( english)?$|euronews (english|live|world)|france ?24( english| fast)?( \\(.*\\))?$|sky news|bbc news|nhk world|cgtn$|trt world|"
                    r"wion$|i24 ?news english|africanews|arirang tv|cna \(|cna international|abc news australia)"),
@@ -294,7 +295,7 @@ def classify(name, group):
         return group
     if group.startswith("Local: "):
         return group
-    if group in ("My channels", "Micro Dramas"):
+    if group == "My channels":
         return group
     if name.startswith("WBTV: "):        # Warner Bros. TV channels, not the Charlotte station
         return classify(name[6:], "TV Shows")
