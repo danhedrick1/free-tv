@@ -62,15 +62,35 @@ TUBI_ROWS = [
 ]
 
 # Internet Archive: films marked public domain by the archive's Feature Films collection.
-# Extra safety: only films from before 1978 (US works from before 1978 that are marked
-# public domain lost their copyright through no notice or no renewal; later ones rarely do).
+# The mark is set by whoever uploaded the film, so it is checked again here:
+#  - American films from 1963 or before. Those needed a copyright notice and a renewal after
+#    28 years, and the ones in this collection are the ones that missed it. From 1964 on,
+#    renewal was automatic, so only films famous for having no notice at all are kept
+#    (IA_LATE_OK).
+#  - No foreign films from after 1930. A 1996 law brought back US copyright for most of
+#    them, whatever the mark says. Films from 1930 or before are public domain in the US anyway.
+#  - IA_DOUBT lists well-known films that keep getting uploaded but are still under copyright.
 IA_QUERY = "collection:feature_films AND mediatype:movies AND licenseurl:*publicdomain*"
-IA_MAX_YEAR = 1977
-IA_CANDIDATES = 900     # most-watched candidates to look at
-IA_KEEP = 450           # films kept after checking for a playable MP4
+IA_MAX_YEAR = 1963
+IA_LATE_OK = re.compile(r"^night of the living dead$", re.I)
+IA_DOUBT = re.compile(r"^(rebecca|the killing|it'?s a wonderful life|casablanca|citizen kane|"
+                      r"the wizard of oz|king kong|gone with the wind|the maltese falcon|"
+                      r"the third man|vertigo|psycho|rear window|notorious|spellbound|"
+                      r"the 39 steps|the lady vanishes|"
+                      r"to kill a mockingbird|the great dictator|modern times|city lights)$", re.I)
+IA_FOREIGN = re.compile(r"\b(italian|german|french|spanish|mexican|brazil\w*|swedish|danish|"
+                        r"norwegian|finnish|russian|soviet|polish|czech|hungarian|japanese|"
+                        r"chinese|hong kong|korean|indian|bollywood|turkish|greek|filipino|"
+                        r"subtitle[sd]?|dubbed|peplum|giallo|kaiju|sword and sandal|"
+                        r"spaghetti western|eurospy|krimi)\b", re.I)
+IA_MIN_DOWNLOADS = 1000  # fewer than this is mostly duplicates, fragments and poor copies
+IA_CANDIDATES = 3000     # most-watched candidates to look at
+IA_KEEP = 1500           # films kept after checking for a playable MP4
 IA_MIN_SECONDS = 40 * 60
 IA_SKIP = re.compile(r"\b(sex|sexual|nudist|nude|nudity|naked|striptease|burlesque|"
-                     r"exploitation|sexploitation|erotic|adults? only|stag)\b", re.I)
+                     r"exploitation|sexploitation|erotic|adults? only|stag|perversions?|"
+                     r"porn\w*|lesbian vampire|trailers?|preview|excerpts?|clip|reel \d|"
+                     r"colou?ri[sz]ed|coloured version)\b", re.I)  # colorized copies are new, copyrighted works
 IA_SHELVES = [  # (shelf name, regex on subject + title, extra test)
     ("Comedy", r"comed|funny|slapstick|laurel|chaplin|keaton|stooges|marx", None),
     ("Drama & Romance", r"drama|romance|romantic|melodrama", None),
@@ -164,27 +184,61 @@ def tubi(items, shelves):
 def ia_search():
     q = urllib.parse.urlencode([
         ("q", IA_QUERY), ("fl[]", "identifier"), ("fl[]", "title"), ("fl[]", "year"),
-        ("fl[]", "downloads"), ("fl[]", "subject"), ("fl[]", "description"),
-        ("sort[]", "downloads desc"), ("rows", str(IA_CANDIDATES * 2)), ("output", "json"),
+        ("fl[]", "downloads"), ("fl[]", "subject"), ("fl[]", "description"), ("fl[]", "language"),
+        ("sort[]", "downloads desc"), ("rows", "10000"), ("output", "json"),
     ])
-    docs = json.loads(fetch("https://archive.org/advancedsearch.php?" + q, 90))["response"]["docs"]
-    out = []
+    docs = json.loads(fetch("https://archive.org/advancedsearch.php?" + q, 120))["response"]["docs"]
+    out, seen = [], set()
     for d in docs:
+        if (d.get("downloads") or 0) < IA_MIN_DOWNLOADS:
+            continue
         try:
             year = int(str(d.get("year", ""))[:4])
         except ValueError:
             continue  # no year: can't tell if it's really public domain
         subj = d.get("subject") or ""
         subj = "; ".join(subj) if isinstance(subj, list) else str(subj)
-        title = str(d.get("title") or "").strip()
-        if year > IA_MAX_YEAR or not title or IA_SKIP.search(title + " " + subj):
+        raw = str(d.get("title") or "").strip()
+        title = ia_title(raw, year)
+        if not title or IA_SKIP.search(raw + " " + subj) or IA_DOUBT.match(title):
             continue
-        out.append({"id": d["identifier"], "t": title, "y": year, "subj": subj,
-                    "d": blurb(d.get("description") if isinstance(d.get("description"), str)
-                               else " ".join(d.get("description") or []))})
+        late_ok = bool(IA_LATE_OK.match(title))
+        if year > IA_MAX_YEAR and not late_ok:
+            continue
+        lang = d.get("language") or ""
+        lang = " ".join(lang) if isinstance(lang, list) else str(lang)
+        foreign = (lang and not re.search(r"^\s*(en|eng|english)\b", lang, re.I)) \
+            or IA_FOREIGN.search(raw + " " + subj) or re.search(r"[^\x00-\x7f\u2018-\u201d\u2013\u2014\u00e9]", raw)
+        if foreign and year > 1930:
+            continue
+        dupe = (re.sub(r"^(the|a|an)(?=[a-z0-9])", "", re.sub(r"[^a-z0-9]", "", title.lower())), year)
+        if dupe in seen:
+            continue  # another upload of the same film; the most-watched copy comes first
+        seen.add(dupe)
+        desc = d.get("description")
+        desc = desc if isinstance(desc, str) else " ".join(desc or [])
+        out.append({"id": d["identifier"], "t": title, "y": year, "subj": subj, "d": blurb(desc)})
         if len(out) >= IA_CANDIDATES:
             break
     return out
+
+
+def ia_title(t, year):
+    """Tidy an uploaded film title: no years, quality notes or "Name, The" order."""
+    t = re.split(r"\s{2,}|\s*[\u2605\u2606]|\s+CC:", t.strip())[0]   # "Title  Actor Names", "★★★ CC: ..."
+    t = re.sub(r"\b(ipod( version)?|mp4|avi|dvd ?rip)\b", "", t, flags=re.I)
+    t = re.sub(r"\s+", " ", t).strip()
+    t = re.sub(r"\([^)]*\b(19|20)\d\d\b[^)]*\)", "", t)            # "(1941, NTA reprint ...)"
+    t = re.sub(r"\((?:[^)]*\b(?:hd|720p|1080p|restored|remaster\w*|colou?ri[sz]ed|upgrade|"
+               r"version|full movie|film noir|thriller|hitch\w*)\b[^)]*)\)|\(\s*\d{4}\s*\)", "", t, flags=re.I)
+    t = re.sub(r"\s*(--|-|\|)\s*(hd|restored|full movie).*$", "", t, flags=re.I)
+    t = re.sub(r"\s*\([^)]*$", "", t)                      # cut-off "(..." at the end
+    t = re.sub(r"\s*\(?\b(restored|hd)\b\)?\s*$", "", t, flags=re.I)
+    t = re.sub(r"\s+(19|20)\d\d\s*$", "", t).strip(" -:|")
+    m = re.match(r"^(.*), (The|A|An)(\s*[:(].*)?$", t)
+    if m:
+        t = f"{m.group(2)} {m.group(1)}{m.group(3) or ''}"
+    return t.strip()
 
 
 def ia_videos(ident, min_secs):
@@ -223,6 +277,8 @@ def ia_file(ident):
     if len(vids) != 1:
         return None
     name, _, secs = vids[0]
+    if secs > 200 * 60:
+        return None  # a serial or mini-series in one file, not a film
     return ia_url(ident, name), round(secs / 60)
 
 
@@ -259,7 +315,14 @@ def archive(items, shelves):
         rx = re.compile(pat, re.I)
         sel = [k for k in keys if rx.search(items[k]["_s"]) or (test and test(items[k]))]
         if len(sel) >= 6:
-            shelves.append({"name": "Classics: " + name, "src": "ia", "items": sel[:80]})
+            shelves.append({"name": "Classics: " + name, "src": "ia", "items": sel[:150]})
+    # Every film is on one decade shelf, most watched first, so all of them can be found.
+    decades = {}
+    for k in keys:
+        y = items[k]["y"]
+        decades.setdefault("1920s and earlier" if y < 1930 else f"{y // 10 * 10}s", []).append(k)
+    for name in sorted(decades, key=lambda n: ("0" if n.startswith("1920") else n)):
+        shelves.append({"name": "Classics: " + name, "src": "ia", "items": decades[name]})
     for k in keys:
         items[k].pop("_s", None)
     print(f"archive: {len(keys)} films")
