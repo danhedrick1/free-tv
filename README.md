@@ -20,7 +20,8 @@ The `docs/` folder is a web version of the Roku app for phones and computers (Ch
 https://danhedrick1.github.io/free-tv/
 
 - It reads the same `config.json`, channel lists and guide as the Roku, so changes here show up in both.
-- Favorites and recently watched are saved in each browser, per profile.
+- Favorites and recently watched are saved in each browser.
+- Everyone shares one set of lists. To bring back the "Who's watching?" screen, separate lists and the teen limits, set `showProfiles` to `true` in `config.json`.
 - Add it to your home screen: on iPhone tap Share, then "Add to Home Screen"; on Android or Windows Chrome use the menu's "Install app" or "Add to Home screen".
 - Some channels only play on the Roku: their owners block web browsers. Those show a short message and are dimmed for a few days so channel up/down skips them.
 - The web app is hosted by GitHub Pages (repo Settings, Pages: branch `main`, folder `/docs`).
