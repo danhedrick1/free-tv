@@ -129,7 +129,7 @@ for spec_ in extras:
             if not k or k in seen: stats[src + " duplicate"] += 1; continue
             if u in seen_urls: stats[src + " duplicate"] += 1; continue
             seen.add(k); seen_urls.add(u)
-            r = enrich_row(BQ_GROUPS.get(g, "Entertainment"), n.strip(), u, {}, free_feed)
+            r = enrich_row(BQ_GROUPS.get(g, "Entertainment"), n.strip(), u, {"tvg-logo": a.get("tvg-logo", "")}, free_feed)
             if r is None: continue
             rows.append(r)
             stats[src + " added"] += 1
