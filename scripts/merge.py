@@ -122,7 +122,7 @@ for spec_ in extras:
             # CNBC's own free feed made for Samsung TV Plus UK (official distributor, not a restream).
             free_feed = False
             if n.strip() == "CNBC" and "amagi.tv" in u:
-                n = "CNBC (free Samsung TV Plus UK feed)"; free_feed = True
+                n = "CNBC"; free_feed = True
             elif F.PAID.match(n.strip()) or re.match(r"(CNN|MSNBC|Fox News|HLN|ESPN)", n):
                 stats[src + " paid network"] += 1; continue
             k = norm(n)

@@ -3,7 +3,8 @@
 usage: play_lists.py home play.json home.json list.m3u [more.m3u ...]
        play_lists.py shaky play.json in.m3u out.m3u
 
-home:  writes home.json: the channels that keep passing ("good"), and Home rows picked from them.
+home:  writes home.json: Home rows picked from the channels that keep passing, and the channels that failed
+       lately ("bad"), so the app can leave out a favorite that is having trouble.
        sources/home_picks.json lists the picks by channel name, best first, for a profile or for everyone ("*").
        The app puts a profile's own favorites first and applies the teen limits.
 shaky: moves channels that keep failing to "More channels". Local, Jax and My channels stay where they are,
@@ -35,15 +36,17 @@ def shaky(h):
 def home(state, out, lists):
     picks = json.load(open("sources/home_picks.json"))
     title = picks.pop("title")
-    works, by_name = [], {}
+    works, bad, by_name = 0, [], {}
     for info, url in entries(lists):
         # Looping channels (.loop.json) are lists of files that skip anything broken by themselves.
         if good(state.get(url, "")) or url.endswith(".loop.json"):
-            works.append(url)
+            works += 1
             by_name.setdefault(key(name_of(info)), url)
+        elif state.get(url):
+            bad.append(url)
     row = {who: [by_name[key(n)] for n in names if key(n) in by_name] for who, names in picks.items()}
-    json.dump({"rows": [{"title": title, "for": row}], "good": list(dict.fromkeys(works))}, open(out, "w"), indent=0)
-    print(len(works), "channels keep passing; picks:", {w: f"{len(r)} of {len(picks[w])}" for w, r in row.items()})
+    json.dump({"rows": [{"title": title, "for": row}], "bad": bad}, open(out, "w"), indent=0)
+    print(works, "channels keep passing,", len(bad), "failed lately; picks:", {w: f"{len(r)} of {len(picks[w])}" for w, r in row.items()})
     for who, names in picks.items(): print(who, "without a working channel:", [n for n in names if key(n) not in by_name])
 
 def move(state, src, out):
