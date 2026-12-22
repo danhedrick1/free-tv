@@ -10,7 +10,7 @@ Run by hand after editing sources/vintage_ads.json, sources/decade_ads.json or
 sources/classic_movies.json: python scripts/loops.py
 Add --check to ask the Internet Archive whether every file is still there.
 """
-import json, random, sys, urllib.parse, urllib.request
+import json, random, re, sys, urllib.parse, urllib.request
 
 RAW = "https://raw.githubusercontent.com/danhedrick1/free-tv/main/loops/"
 START = 1790000000   # any fixed past time; changing it shifts what's on
@@ -27,6 +27,10 @@ CHANNELS = [{
     "source": "sources/classic_movies.json", "movies": True,
 }]
 BREAK_ADS = 3        # ads between two films, about three minutes
+NOT_FOR_ALL = re.compile(r"cigar|smok|tobacco|marlboro|winston|camel|lucky strike|kool|salem|newport|"
+                         r"pall mall|chesterfield|tareyton|viceroy|virginia slims|beer|budweiser|"
+                         r"schlitz|pabst|ballantine|falstaff|whisk|bourbon|scotch|vodka|liquor|"
+                         r"brandy|smirnoff|seagram|bacardi|cocktail|coors|rheingold|stroh|wine", re.I)
 
 
 def url(ad):
@@ -51,6 +55,11 @@ def build_movies(ch):
     """Every film once per pass, shuffled, with a short break of dated ads between films."""
     films = json.load(open(ch["source"], encoding="utf-8"))
     ads = json.load(open("sources/decade_ads.json", encoding="utf-8"))
+    # Every profile sees this channel, so its breaks leave out anything that is also on
+    # "Ads You Can't Air Today" and any tobacco, smoking or alcohol ad.
+    cant = {a["item"] for a in json.load(open("sources/vintage_ads.json", encoding="utf-8"))}
+    ads = [a for a in ads if a["item"] not in cant and not NOT_FOR_ALL.search(
+        " ".join((a["name"], a["item"], a["file"])))]
     rng, items, pool = random.Random(ch["id"]), [], []
     for _ in range(3):
         order = list(films)
