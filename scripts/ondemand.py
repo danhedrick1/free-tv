@@ -76,7 +76,8 @@ IA_LATE_OK = re.compile(r"^night of the living dead$", re.I)
 IA_DOUBT = re.compile(r"^(rebecca|the killing|it'?s a wonderful life|casablanca|citizen kane|"
                       r"the wizard of oz|king kong|gone with the wind|the maltese falcon|"
                       r"the third man|vertigo|psycho|rear window|notorious|spellbound|"
-                      r"the 39 steps|the lady vanishes|"
+                      r"the 39 steps|the lady vanishes|sabotage|secret agent|young and innocent|"
+                      r"jamaica inn|the man who knew too much|"  # British Hitchcock (1996 law)
                       r"to kill a mockingbird|the great dictator|modern times|city lights)$", re.I)
 IA_FOREIGN = re.compile(r"\b(italian|german|french|spanish|mexican|brazil\w*|swedish|danish|"
                         r"norwegian|finnish|russian|soviet|polish|czech|hungarian|japanese|"
