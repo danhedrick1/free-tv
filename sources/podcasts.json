@@ -1,0 +1,30 @@
+[
+ {
+  "id": "tech-ai-podcasts",
+  "name": "Tech & AI Podcasts",
+  "group": "Podcasts",
+  "days": 8,
+  "each": 1,
+  "shows": [
+   {"name": "Intelligent Machines", "feed": "https://feeds.twit.tv/twig_video_hd.xml"},
+   {"name": "This Week in Tech", "feed": "https://feeds.twit.tv/twit_video_hd.xml"},
+   {"name": "Tech News Weekly", "feed": "https://feeds.twit.tv/tnw_video_hd.xml"},
+   {"name": "Hands-On AI", "feed": "https://feeds.twit.tv/hoai_video_hd.xml"},
+   {"name": "Daily Tech News Show", "feed": "https://feeds.feedburner.com/daily_tech_news_show"}
+  ]
+ },
+ {
+  "id": "tech-clips",
+  "name": "Tech Clips (AI-made)",
+  "group": "Podcasts",
+  "days": 2,
+  "each": 3,
+  "longest": 15,
+  "shows": [
+   {"name": "Models & Agents", "feed": "https://nerranetwork.com/models_agents_podcast.video.rss"},
+   {"name": "SpaceX Daily", "feed": "https://nerranetwork.com/spacex_podcast.video.rss"},
+   {"name": "Tesla Shorts Time", "feed": "https://nerranetwork.com/podcast.video.rss"},
+   {"name": "Fascinating Frontiers", "feed": "https://nerranetwork.com/fascinating_frontiers_podcast.video.rss"}
+  ]
+ }
+]

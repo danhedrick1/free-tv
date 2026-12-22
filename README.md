@@ -28,7 +28,7 @@ https://danhedrick1.github.io/free-tv/
 ## Where the daily lists live
 
 Files the robots rebuild are kept on their own branches, each replaced on every run so `main` doesn't grow:
-`channels` (channel lists), `ondemand` (On Demand), `guide` (program guide) and `reports` (stream checks).
+`channels` (channel lists), `ondemand` (On Demand), `guide` (program guide), `podcasts` (video podcast channels) and `reports` (stream checks).
 `config.json` and `direct.json` stay in `main` because installed Roku apps read them from there.
 
 ## Our own looping channels
@@ -37,3 +37,9 @@ Files the robots rebuild are kept on their own branches, each replaced on every 
 "Ads You Can't Air Today" is old TV ads marked public domain on the Internet Archive.
 To add or remove ads, edit `sources/vintage_ads.json`, then run `python scripts/loops.py --check`.
 The channel is in the "Vintage Ads" category, which `teen.hideGroups` keeps out of the teen profiles.
+
+## Video podcast channels
+
+"Tech & AI Podcasts" and "Tech Clips (AI-made)" play the newest episodes from the publishers' own video feeds, using the same looping format.
+To add a show, put its feed in `sources/podcasts.json`. The feed's episodes must be video files (`type="video/mp4"`); most podcast feeds are sound only.
+`scripts/podcasts.py` checks that each video can be joined partway through, five times a day.

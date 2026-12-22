@@ -1,0 +1,42 @@
+name: Refresh video podcasts
+on:
+  schedule:
+    - cron: "15 2,8,12,16,22 * * *"   # five times a day, so new episodes show up within hours
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ["scripts/podcasts.py", "sources/podcasts.json", ".github/workflows/podcasts.yml"]
+  # On a pull request, build and check the videos without publishing.
+  pull_request:
+    paths: ["scripts/podcasts.py", "sources/podcasts.json", ".github/workflows/podcasts.yml"]
+concurrency:
+  group: refresh-podcasts-${{ github.event_name == 'pull_request' }}
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      # Start from the last published lists. A missing file is fine (a new channel, or the first run).
+      - run: |
+          mkdir -p /tmp/pub/proxy
+          for id in $(python -c "import json; print(*[c['id'] for c in json.load(open('sources/podcasts.json'))])"); do
+            curl -sSfL -o /tmp/pub/$id.loop.json https://raw.githubusercontent.com/${{ github.repository }}/podcasts/$id.loop.json || rm -f /tmp/pub/$id.loop.json
+          done
+          python scripts/podcasts.py /tmp/pub
+      - name: Publish to the podcasts branch (replaced each time, so the repo stays small)
+        if: github.event_name != 'pull_request'
+        run: |
+          cd /tmp/pub
+          # Vercel builds every branch from proxy/; this tells it to skip this data-only branch.
+          printf '%s\n' '{"git":{"deploymentEnabled":false}}' > proxy/vercel.json
+          git init -q -b podcasts
+          git config user.name "free-tv-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add . && git commit -qm "Video podcasts"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" podcasts

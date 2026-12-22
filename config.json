@@ -10,13 +10,15 @@
     }
   ],
   "loopPlaylists": [
-    "https://raw.githubusercontent.com/danhedrick1/free-tv/main/loops/loops.m3u"
+    "https://raw.githubusercontent.com/danhedrick1/free-tv/main/loops/loops.m3u",
+    "https://raw.githubusercontent.com/danhedrick1/free-tv/podcasts/podcasts.m3u"
   ],
   "firstGroups": [
     "Jax",
     "Business & Markets",
     "News",
     "World News",
+    "Podcasts",
     "Weather",
     "Local",
     "Sports",
