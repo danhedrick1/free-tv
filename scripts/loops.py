@@ -6,7 +6,7 @@ shows the same thing and nothing has to run at home:
 
   {"v":1,"start":<unix seconds>,"items":[{"u":url,"d":seconds,"t":title,"s":offset}]}
 
-Run by hand after editing sources/vintage_ads.json: python scripts/loops.py
+Run by hand after editing sources/vintage_ads.json or sources/decade_ads.json: python scripts/loops.py
 Add --check to ask the Internet Archive whether every file is still there.
 """
 import json, random, sys, urllib.parse, urllib.request
@@ -17,7 +17,10 @@ PASSES = 8           # differently shuffled runs, so a day doesn't repeat one or
 CHANNELS = [{
     "id": "vintage-ads", "name": "Ads You Can't Air Today", "group": "Vintage Ads",
     "source": "sources/vintage_ads.json",
-}]
+}] + [{
+    # Dated ads, one channel for each decade. The Roku app finds them by these names for its Decades page.
+    "id": f"ads-{d}0s", "name": f"{d}0s Ads", "group": "Vintage Ads", "source": "sources/decade_ads.json", "decade": d,
+} for d in ("195", "196", "197")]
 
 
 def url(ad):
@@ -40,12 +43,15 @@ def shuffled(ads, rng, last):
 
 def build(ch):
     ads = json.load(open(ch["source"], encoding="utf-8"))
+    if "decade" in ch:
+        ads = [{**a, "brand": a["name"].split(" with ")[0], "smoke": False, "words": f"{a['name']} ({a['year']})"}
+               for a in ads if a["year"].startswith(ch["decade"])]
     rng, order = random.Random(ch["id"]), []
     for _ in range(PASSES):
         order += shuffled(ads, rng, order[-2:])
     items = []
     for a in order:
-        it = {"u": url(a), "d": a["seconds"], "t": f"{a['brand']}: {a['title']}"}
+        it = {"u": url(a), "d": a["seconds"], "t": a.get("words") or f"{a['brand']}: {a['title']}"}
         if a["start"]:
             it["s"] = a["start"]
         items.append(it)
