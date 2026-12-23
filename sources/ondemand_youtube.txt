@@ -36,3 +36,11 @@ youtube-channel | UCAxW1XT0iEJo0TYlRfn6rYQ | Workouts: Cardio & Strength | joe w
 youtube-channel | UCpQ34afVgk8cRQBjSJ1xuJQ | Workouts: Cardio & Strength | \d+ ?min.*(workout\|strength\|stretch\|cardio) |
 youtube-channel | UCiP6wD_tYlYLYh3agzbByWQ | Workouts: Cardio & Strength | workout\|cardio\|hiit\|core strength |
 youtube-channel | UCsLF0qPTpkYKq81HsjgzhwQ | Workouts: Cardio & Strength | \d+ ?min.*(workout\|hiit\|strength) |
+#
+# Micro dramas (added 2026-12-23): the apps' own official YouTube channels. They post long cuts
+# that join several short episodes (ShortMax and NetShort mark whole dramas "FULL"; ReelShort posts
+# "EP1-N" batches; DramaBox posts the opening of a drama). Clips and teasers are left out.
+youtube-channel | UC1agiDBwuxrjoMNrwDOfNdA | Micro dramas | full |
+youtube-channel | UCL9SAkX2fqjOMqMiUVzQd2g | Micro dramas | full |
+youtube-channel | UCTP044C5E93eiI0xFM6eVUQ | Micro dramas | \bEP ?\d |
+youtube-channel | UC23wOTsr0ZZrZoyU2jWk6Kw | Micro dramas | \| DramaBox$ |
