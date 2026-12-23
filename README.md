@@ -39,6 +39,11 @@ Files the robots rebuild are kept on their own branches, each replaced on every 
 To add or remove ads, edit `sources/vintage_ads.json`, then run `python scripts/loops.py --check`.
 The channel is in the "Vintage Ads" category, which `teen.hideGroups` keeps out of the teen profiles.
 
+## Workouts
+
+On Demand starts with three "Workouts" rows: Pilates, Yoga & Stretching, and Cardio & Strength. They are follow-along videos from the instructors' own YouTube channels, listed at the bottom of `sources/ondemand_youtube.txt`.
+To add an instructor, add a `youtube-channel | <channel id> | <row name> | <title pattern> |` line (write a regex "or" as `\|`). A video goes on the row of the last line it matches.
+
 ## Video podcast channels
 
 "Tech & AI Podcasts", "Tech Clips (AI-made)" and "News & Stocks (AI-made)" play the newest episodes from the publishers' own video feeds, using the same looping format.

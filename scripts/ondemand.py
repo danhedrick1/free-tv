@@ -643,7 +643,8 @@ def read_seeds(path):
     for line in open(path, encoding="utf-8"):
         if not line.strip() or line.lstrip().startswith("#"):
             continue
-        parts = [p.strip() for p in line.rstrip("\n").split("|")] + ["", "", "", ""]
+        # "\|" inside the title pattern is a literal regex "or", not a column break.
+        parts = [p.strip().replace("\\|", "|") for p in re.split(r"(?<!\\)\|", line.rstrip("\n"))] + ["", "", "", ""]
         kind, ident, shelf, match, flags = parts[:5]
         seeds.append({"kind": kind.lower(), "id": ident, "shelf": shelf or ident,
                       "match": None if match == "*" else re.compile(match or FULL, re.I),
@@ -741,6 +742,7 @@ def main():
     classic_tv(items, shelves, tv_list)
     ia_docs(items, shelves)
     feeds(items, shelves, yt_state, yt_seeds)
+    shelves.sort(key=lambda s: not s["name"].startswith("Workouts"))  # workouts first, rest keep their order
     if len(items) < 50:
         sys.exit(f"only {len(items)} titles; keeping the old list")
     doc = {"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
