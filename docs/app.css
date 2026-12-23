@@ -256,6 +256,10 @@ body.has-mini .content { padding-bottom: calc(260px + var(--safe-b)); }
 .od-head { display: flex; align-items: baseline; gap: 12px; font-size: 21px; font-weight: 700; margin: 0 0 12px; }
 .od-head span { font-size: 14px; font-weight: 600; color: var(--muted); }
 .od-head:hover span { color: var(--accent); }
+.od-head .od-tag { font-style: normal; font-size: 12px; font-weight: 600; color: var(--muted); border: 1px solid currentColor; border-radius: 999px; padding: 1px 9px; }
+.od-section { font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); margin: 30px 0 6px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.12); }
+.od-section:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.od-note { margin: 0 0 18px; font-size: 14px; color: var(--muted); }
 .od-strip { display: grid; grid-auto-flow: column; grid-auto-columns: 160px; gap: 16px; overflow-x: auto; padding: 4px 4px 10px; scroll-snap-type: x proximity; scrollbar-width: thin; }
 .od-strip .tile { scroll-snap-align: start; }
 .od-strip .tile.wide { width: 284px; }

@@ -239,6 +239,8 @@
     b.onclick = function () { openDetail(it, list, i); };
     return b;
   }
+  // On Demand sources that launch another app or site instead of playing inside HedrickTV.
+  var OD_OUTSIDE = { tubi: "Tubi", yt: "YouTube" };
   function renderOnDemand(frag) {
     var shelves = odShelves();
     if (!state.od) { emptyText("Loading movies and shows…", true); return "On Demand"; }
@@ -255,17 +257,33 @@
       }
       state.odShelf = null;
     }
-    var total = 0;
-    shelves.forEach(function (sh) {
-      total += sh.items.length;
+    // Rows that play inside HedrickTV come first. Tubi and YouTube rows go in a second section at
+    // the bottom, because they launch another app (or site), and YouTube rows come before Tubi.
+    var here = shelves.filter(function (x) { return !OD_OUTSIDE[x.src]; });
+    var outside = shelves.filter(function (x) { return OD_OUTSIDE[x.src]; });
+    outside = outside.filter(function (x) { return x.src === "yt"; }).concat(outside.filter(function (x) { return x.src !== "yt"; }));
+    function addRow(sh) {
       var row = document.createElement("section"); row.className = "od-row";
       var head = document.createElement("button"); head.className = "od-head";
-      head.textContent = sh.name; head.appendChild(document.createElement("span")).textContent = "See all ›";
+      head.textContent = sh.name;
+      if (OD_OUTSIDE[sh.src]) { var tag = document.createElement("em"); tag.className = "od-tag"; tag.textContent = "Opens " + OD_OUTSIDE[sh.src]; head.appendChild(tag); }
+      head.appendChild(document.createElement("span")).textContent = "See all ›";
       head.onclick = function () { state.odShelf = sh.name; renderCat(); $("grid").parentNode.scrollTop = 0; };
       var strip = document.createElement("div"); strip.className = "od-strip";
       sh.items.slice(0, 24).forEach(function (it, i) { strip.appendChild(posterTile(it, sh.items, i)); });
       row.appendChild(head); row.appendChild(strip); frag.appendChild(row);
-    });
+    }
+    function addSection(title, note) {
+      var h = document.createElement("h3"); h.className = "od-section"; h.textContent = title;
+      frag.appendChild(h);
+      if (note) { var p = document.createElement("p"); p.className = "od-note"; p.textContent = note; frag.appendChild(p); }
+    }
+    if (here.length && outside.length) addSection("Plays in HedrickTV", "");
+    here.forEach(addRow);
+    if (outside.length) {
+      addSection("Launches in another app", "These open YouTube or Tubi. On a Roku they open in that app. On the web, YouTube plays here when the channel allows it, and Tubi opens tubitv.com.");
+      outside.forEach(addRow);
+    }
     $("sectionCount").textContent = shelves.length + " rows";
     return "On Demand";
   }
