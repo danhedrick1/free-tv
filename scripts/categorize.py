@@ -21,7 +21,8 @@ def rx(words):
     return re.compile(r"(?:" + words + r")", re.I)
 
 DROP = rx(r"pluto tv (erotica|spicy)|^chili |stingray (franco|nostalgie|souvenirs|le palmares)|en fran[cç]ais|bob l.[ée]ponge|noovo|\bQVC|\bHSN\b|shop ?lc|jewelry|\bTBN\b|christian|his glory|world harvest|end times|his word|"
-          r"\bdove tv|blessing|gospel|\bchurch|faith (tv|channel|network)|\bSGTN\b|^TCT$|vida cristiana")
+          r"\bdove tv|blessing|gospel|\bchurch|faith (tv|channel|network)|\bSGTN\b|^TCT$|vida cristiana|"
+          r"^daystar|joel osteen|^in touch \+|amazing facts|impact network")
 # Street cams of hard-hit neighborhoods: not something to put on a family TV.
 DROP_CAMS = rx(r"skid row|kensington")
 
@@ -174,6 +175,19 @@ OVERRIDES = [(c, rx(w)) for c, w in [
                     r"5-minute crafts|skillshare|smart healthy|infast lifestyle"),
     ("Travel & Outdoors", r"no reservations|timber kings|waypoint|inside outside"),
     ("Cars & Motors", r"mav tv"),
+    # Names that used to land in "More channels" (2026-12-24 check).
+    ("Zen", r"time2rlx"),
+    ("Sports", r"\bf1 channel|motogp|dp world tour|^wpt$|strongman|swac tv|fantasy life|german soccer|womensports|"
+               r"skate ?boarding|snow ?boarder"),
+    ("Kids & Family", r"beyblade|toony planet|pbs kids|dreamworks channel"),
+    ("Music", r"stingray (\d0s|2000s|nothing but|pop adult)|tiktok radio|playing for change"),
+    ("Shows: Game Shows & Talk", r"cash cab|shark tank|taskmaster|trivia"),
+    ("Shows: Drama", r"the good doctor|white collar|nypd blue|the shield|rescue me"),
+    ("Shows: Horror & Paranormal", r"the dead files|dark side of"),
+    ("Food & Home", r"bobby flay|martha stewart|curb appeal|design network|nesting tv|my first place|majordomo"),
+    ("News", r"the hill tv|don lemon|^newsworld$|one america news"),
+    ("Movies", r"john wick|lionsgate|trailers from hell"),
+    ("Documentary & History", r"docsville|cna originals"),
 ]]
 # In the kids groups, channels that aren't for kids.
 NOT_KIDS = rx(r"fox soul|flowers tv|positiv|\bebs\b|free stuff|red apple|uctv|team liquid|amg tv|nyxt|mcn6|"
