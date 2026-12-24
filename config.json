@@ -41,6 +41,15 @@
     "En Español",
     "More channels"
   ],
+  "folders": [
+    { "name": "News & Weather", "groups": ["Jax", "Business & Markets", "News", "World News", "Weather", "Local"] },
+    { "name": "Movies & Holiday", "groups": ["Movies", "Holiday"] },
+    { "name": "TV Shows", "groups": ["Shows: *"] },
+    { "name": "Learn & Explore", "groups": ["Tech & Science", "Documentary & History", "Nature & Animals", "Travel & Outdoors"] },
+    { "name": "Lifestyle", "groups": ["Food & Home", "Cars & Motors"] },
+    { "name": "Chill", "groups": ["Zen", "Fireplaces", "Music"] },
+    { "name": "Live Cams", "groups": ["Cams: *"] }
+  ],
   "hideGroups": [],
   "refreshHours": 12,
   "guideUrl": "https://raw.githubusercontent.com/danhedrick1/free-tv/guide/guide.json",

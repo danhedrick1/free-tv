@@ -486,7 +486,7 @@
         if (!groupAllowed(g)) return false;
         var l = (state.groups[g] || []).filter(teenOk);
         if (l.some(function (ch) { return ch.url === last; })) {
-          list = l; var f = folderFor(g); title = f ? g.slice(f.prefix.length) : g; key = g; return true;
+          list = l; title = shortName(g); key = g; return true;
         }
         return false;
       });
@@ -511,7 +511,7 @@
     state.groupNames.forEach(function (g) {
       if (!groupAllowed(g)) return;
       var f = folderFor(g);
-      out.push({ title: g, short: f ? g.slice(f.prefix.length) : g, name: g });
+      out.push({ title: g, short: shortName(g), name: g, folder: f && f.key, folderTitle: f && f.title });
     });
     return out;
   }
@@ -526,12 +526,22 @@
     d.onclick = function () { closeMenu(); discover(); };
     nav.appendChild(d);
     var sep = document.createElement("div"); sep.className = "cat-sep"; nav.appendChild(sep);
-    homeCats().forEach(function (hc) {
-      var l = homeCatList(hc);
-      if (!l.length) return;
+    var cats = homeCats().filter(function (hc) { return homeCatList(hc).length > 0; });
+    var open = state.navOpen || (state.navOpen = {}), drawn = {};
+    cats.forEach(function (hc) { if (hc.folder && hc.title === active) open[hc.folder] = true; });
+    cats.forEach(function (hc) {
+      if (hc.folder && !drawn[hc.folder]) {
+        drawn[hc.folder] = true;
+        var key = hc.folder, fb = document.createElement("button");
+        fb.className = "cat folder-cat" + (open[key] ? " open" : "");
+        fb.textContent = hc.folderTitle;
+        fb.onclick = function () { open[key] = !open[key]; renderHomeNav(state.homeKey); };
+        nav.appendChild(fb);
+      }
+      if (hc.folder && !open[hc.folder]) return;
       var b = document.createElement("button");
-      b.className = "cat" + (hc.title === active ? " active" : "");
-      b.textContent = hc.title;
+      b.className = "cat" + (hc.folder ? " sub-cat" : "") + (hc.title === active ? " active" : "");
+      b.textContent = hc.folder ? hc.short : hc.title;
       b.onclick = function () {
         closeMenu();
         // Cams have no schedule, so they open as pictures to browse instead of an empty time grid.
@@ -560,7 +570,8 @@
   }
   function openCams(name) {
     discover();
-    var folder = state.cats.filter(function (c) { return c.kind === "folder" && c.prefix === "Cams: "; })[0];
+    var f = folderFor(name);
+    var folder = f && state.cats.filter(function (c) { return c.kind === "folder" && c.key === f.key; })[0];
     if (folder) openCat(folder, name);
   }
   function discover() {
@@ -573,11 +584,25 @@
   }
 
   // ---------- Categories ----------
+  // config.json "folders": [{ name, groups }]; "Shows: *" takes every category starting with "Shows: ".
   function folderFor(name) {
-    if (name.indexOf("Cams: ") === 0) return { prefix: "Cams: ", title: "Live cams", unit: "cams" };
-    if (name.indexOf("Local: ") === 0) return { prefix: "Local: ", title: "Local channels by state", unit: "channels" };
-    if (name.indexOf("Shows: ") === 0) return { prefix: "Shows: ", title: "TV shows", unit: "channels" };
+    var unit = name.indexOf("Cams: ") === 0 ? "cams" : "channels";
+    var found = null;
+    (state.cfg.folders || []).some(function (f) {
+      var hit = (f.groups || []).some(function (g) {
+        return g === name || (g.slice(-1) === "*" && name.indexOf(g.slice(0, -1)) === 0);
+      });
+      if (hit) found = { key: "folder:" + f.name, title: f.name, unit: unit };
+      return hit;
+    });
+    if (found) return found;
+    if (name.indexOf("Cams: ") === 0) return { key: "Cams: ", title: "Live cams", unit: "cams" };
+    if (name.indexOf("Local: ") === 0) return { key: "Local: ", title: "Local channels by state", unit: "channels" };
+    if (name.indexOf("Shows: ") === 0) return { key: "Shows: ", title: "TV shows", unit: "channels" };
     return null;
+  }
+  function shortName(name) {
+    return name.replace(/^(Shows|Cams|Local): /, "");
   }
   function buildCats(fresh) {
     var cats = [];
@@ -590,8 +615,8 @@
       if (!groupAllowed(name)) return;
       var f = folderFor(name);
       if (!f) { cats.push({ title: name, kind: "group", name: name }); return; }
-      var found = cats.filter(function (c) { return c.kind === "folder" && c.prefix === f.prefix; })[0];
-      if (!found) { found = { title: f.title, kind: "folder", prefix: f.prefix, unit: f.unit, subs: [] }; cats.push(found); }
+      var found = cats.filter(function (c) { return c.kind === "folder" && c.key === f.key; })[0];
+      if (!found) { found = { title: f.title, kind: "folder", key: f.key, unit: f.unit, subs: [] }; cats.push(found); }
       found.subs.push(name);
     });
     state.cats = cats;
@@ -671,9 +696,9 @@
     } else {
       var name = state.sub || null;
       list = name ? (state.groups[name] || []).filter(teenOk) : channelsFor(c);
-      title = name ? name.slice(c.prefix.length) : c.title;
+      title = name ? shortName(name) : c.title;
       if (name) $("backBtn").classList.remove("hidden");
-      count = list.length.toLocaleString() + (c.unit === "cams" ? (list.length === 1 ? " cam" : " cams") : (list.length === 1 ? " channel" : " channels"));
+      count = list.length.toLocaleString() + ((name || "").indexOf("Cams: ") === 0 || c.unit === "cams" ? (list.length === 1 ? " cam" : " cams") : (list.length === 1 ? " channel" : " channels"));
       if (c.kind === "favs") emptyText("No favorites yet. Open a channel and tap the star to add it here.", !list.length);
       if (c.kind === "recent") emptyText("Channels you watch will show up here.", !list.length);
     }
@@ -834,9 +859,9 @@
     var b = document.createElement("button");
     b.className = "tile folder";
     b.innerHTML = '<div class="box"><div class="label"></div></div><div class="name"></div><div class="now"></div>';
-    b.querySelector(".label").textContent = name.slice(c.prefix.length);
-    b.querySelector(".name").textContent = name.slice(c.prefix.length);
-    b.querySelector(".now").textContent = n + " " + c.unit;
+    b.querySelector(".label").textContent = shortName(name);
+    b.querySelector(".name").textContent = shortName(name);
+    b.querySelector(".now").textContent = n + " " + (name.indexOf("Cams: ") === 0 ? "cams" : "channels");
     b.onclick = function () { openCat(c, name); };
     return b;
   }
