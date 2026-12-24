@@ -37,6 +37,25 @@ youtube-channel | UCpQ34afVgk8cRQBjSJ1xuJQ | Workouts: Cardio & Strength | \d+ ?
 youtube-channel | UCiP6wD_tYlYLYh3agzbByWQ | Workouts: Cardio & Strength | workout\|cardio\|hiit\|core strength |
 youtube-channel | UCsLF0qPTpkYKq81HsjgzhwQ | Workouts: Cardio & Strength | \d+ ?min.*(workout\|hiit\|strength) |
 #
+# Zen (added 2026-12-24): for relaxing and unwinding. Gentle yoga, guided meditation, sleep stories
+# and calm music, and slow nature films, from the teachers' and studios' own channels.
+# These come after Workouts on purpose: a calm yoga video moves from Workouts to Zen.
+youtube-channel | UCFKE7WVJfvaHW5q283SxchA | Zen: Gentle Yoga | \bbed\b\|bedtime\|sleep\|gentle\|relax\|calm\|anxiety\|stress\|restor\|\byin\b\|wind down |
+youtube-channel | UCX32D3gKXENrhOXdZjWWtMA | Zen: Gentle Yoga | \byin\b\|evening\|bedtime\|relax\|stress\|gentle\|wind down\|restor |
+youtube-channel | UCciuZl2ydLCvN5txlLW0rIg | Zen: Gentle Yoga | bedtime\|relax\|gentle\|restor\|\byin\b |
+youtube-channel | UCWN2FPlvg9r-LnUyepH9IaQ | Zen: Gentle Yoga | ^(?!.*(workout\|pilates)).*yoga.*(stress\|peace\|clear your mind\|relax\|\byin\b\|restor\|healing) |
+youtube-channel | UCFKE7WVJfvaHW5q283SxchA | Zen: Meditation | meditat |
+youtube-channel | UC3JhfsgFPLSLNEROQCdj-GQ | Zen: Meditation | meditation |
+youtube-channel | UCN4vyryy6O4GlIXcXTIuZQQ | Zen: Meditation | meditation |
+youtube-channel | UCE3E-d8dUieqIbKYIO5-pFg | Zen: Meditation | guided meditation |
+youtube-channel | UCytzR1tkUYoF5DjGYiYkhGQ | Zen: Meditation | ^(?!.*#shorts).*(meditat\|teachings by thich nhat hanh) |
+youtube-channel | UCbcI2r4u2hyBjyNe9YcoDfA | Zen: Meditation | guided\W.*meditation\|minute meditation\|sound bath |
+youtube-channel | UC4jWo5kiyOCt4PnvF4jbaLg | Zen: Sleep Stories & Calm Music | * |
+youtube-channel | UC3JhfsgFPLSLNEROQCdj-GQ | Zen: Sleep Stories & Calm Music | sleepcast\|wind down\|ambient sounds |
+youtube-channel | UCwobzUc3z-0PrFpoRxNszXQ | Zen: Sleep Stories & Calm Music | * |
+youtube-channel | UC4lp9Emg1ci8eo2eDkB-Tag | Zen: Calm Scenes | \b[48]k\b\|\d+ ?(hr\|hour)\|ambient |
+youtube-channel | UCjzHeG1KWoonmf9d5KBvSiw | Zen: Calm Scenes | ^(?!.*#).*(relaxing\|sounds\|instrumental) |
+#
 # Micro dramas (added 2026-12-23): the apps' own official YouTube channels. They post long cuts
 # that join several short episodes (ShortMax and NetShort mark whole dramas "FULL"; ReelShort posts
 # "EP1-N" batches; DramaBox posts the opening of a drama). Clips and teasers are left out.

@@ -742,10 +742,12 @@ def main():
     classic_tv(items, shelves, tv_list)
     ia_docs(items, shelves)
     feeds(items, shelves, yt_state, yt_seeds)
-    # Rows that play inside HedrickTV first, then YouTube rows (Workouts first among them), then
-    # Tubi rows: those open another app, so the apps list them last. Otherwise the order is kept.
+    # Rows that play inside HedrickTV first, then YouTube rows (Workouts, then Zen, first among them),
+    # then Tubi rows: those open another app, so the apps list them last. Otherwise the order is kept.
     rank = {"yt": 1, "tubi": 2}
-    shelves.sort(key=lambda s: (rank.get(s["src"], 0), not s["name"].startswith("Workouts")))
+    first = ("Workouts", "Zen")
+    shelves.sort(key=lambda s: (rank.get(s["src"], 0),
+                                next((i for i, p in enumerate(first) if s["name"].startswith(p)), len(first))))
     if len(items) < 50:
         sys.exit(f"only {len(items)} titles; keeping the old list")
     doc = {"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),

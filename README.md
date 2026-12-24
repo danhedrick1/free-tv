@@ -39,10 +39,11 @@ Files the robots rebuild are kept on their own branches, each replaced on every 
 To add or remove ads, edit `sources/vintage_ads.json`, then run `python scripts/loops.py --check`.
 The channel is in the "Vintage Ads" category, which `teen.hideGroups` keeps out of the teen profiles.
 
-## Workouts
+## Workouts and Zen
 
-On Demand starts with three "Workouts" rows: Pilates, Yoga & Stretching, and Cardio & Strength. They are follow-along videos from the instructors' own YouTube channels, listed at the bottom of `sources/ondemand_youtube.txt`.
-To add an instructor, add a `youtube-channel | <channel id> | <row name> | <title pattern> |` line (write a regex "or" as `\|`). A video goes on the row of the last line it matches.
+On Demand's YouTube rows start with "Workouts" (Pilates, Yoga & Stretching, Cardio & Strength), then "Zen" for relaxing and unwinding (Gentle Yoga, Meditation, Sleep Stories & Calm Music, Calm Scenes). They come from the teachers' own YouTube channels, listed at the bottom of `sources/ondemand_youtube.txt`.
+To add a channel, add a `youtube-channel | <channel id> | <row name> | <title pattern> |` line (write a regex "or" as `\|`). A video goes on the row of the last line it matches, so the Zen lines come after the Workouts lines and take the calm yoga videos.
+Live channels for the same mood (fireplaces, nature, spa, yoga and meditation channels) are in the "Zen" category.
 
 ## Video podcast channels
 

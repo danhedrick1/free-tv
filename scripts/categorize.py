@@ -35,8 +35,9 @@ SPANISH = rx(r"españ|espan|latino|latinx|latinus|telenovela|novel[aí]|\bvix\b|
 # Name keywords for channels in catch-all groups (and a few overrides for every group).
 NAME_RULES = [
     ("Holiday", r"christmas|holiday|hanukkah|\bxmas\b"),
-    ("Relax & Ambient", r"vibes|fireplace|\bzen\b|stingray (spa|cozy|naturescape|stargaze|cityscapes)|scenery|"
-                        r"aquarium|loupe|screen dreams|off the air|\bspa\b|omstars|earthtv"),
+    ("Zen", r"vibes|fireplace|\bzen\b|stingray (spa|cozy|naturescape|stargaze|cityscapes)|scenery|"
+            r"aquarium|loupe|screen dreams|off the air|\bspa\b|omstars|earthtv|\byoga\b|meditat|mindful|"
+            r"relaxation|tranquil|serenity|calm (tv|channel)"),
     ("Business & Markets", r"\bmoney\b|black enterprise|bloomberg|market|\bcheddar\b|wine watches"),
     ("Weather", r"weather"),
     ("News", r"^NTD\b|merit street|euronews"),
@@ -142,7 +143,7 @@ OVERRIDES = [(c, rx(w)) for c, w in [
     ("Nature & Animals", r"akc tv|pet collective|dog whisperer|love nature|bbc earth|wildearth|wildest|"
                          r"naturescape|nat geo (wild|animals)|brave wilderness|lucky dog|love pets|rovr pets|"
                          r"dr\. pol|jack hanna|yorkshire vet|^wild nature|nature moments|inwild"),
-    ("Relax & Ambient", r"zenlife|^placid"),
+    ("Zen", r"zenlife|^placid|^myzen|\byoga\b|meditat|mindful"),
     ("Documentary & History", r"classic arts"),
     ("World TV", r"tortues|zee one|sony kal|nolly africa|ondemand (china|korea)|arirang|running man|weekly idol|ygtv"),
     ("Sports", r"dazn|bundesliga|dfb play|ligue 1|real madrid|manchester city|football|golf|squash|tennis|lacrosse|"
@@ -183,7 +184,7 @@ DIRECT = {
     "Sports": "Sports", "Movies": "Movies", "Music": "Music", "Kids": "Kids & Family",
     "Family": "Kids & Family", "Learning": "Kids & Family", "Food & Home": "Food & Home",
     "Documentary": "Documentary & History", "Documentary & Science": "Documentary & History", "Comedy": "Shows: Comedy", "Classic TV": "Shows: Classic TV",
-    "Holiday": "Holiday", "Relax": "Relax & Ambient", "Cars": "Cars & Motors",
+    "Holiday": "Holiday", "Relax": "Zen", "Cars": "Cars & Motors",
     "Travel & Outdoors": "Travel & Outdoors", "Anime": "Kids & Family",
 }
 # Groups that get sorted by name keywords. Anything not matched lands in the fallback.
