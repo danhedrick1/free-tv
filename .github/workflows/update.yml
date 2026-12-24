@@ -99,7 +99,7 @@ jobs:
           fi
           # One copy of each channel in the list people see, the sharpest one (all-channels.m3u keeps the backups).
           python scripts/dedupe.py new.m3u deduped.m3u report.json && mv deduped.m3u new.m3u
-          # Channels whose video keeps failing (the "Check that channels play" job) go to More channels.
+          # Channels whose video keeps failing (the "Check that channels play" job) go to Having trouble.
           if curl -sSfL -o play.json https://raw.githubusercontent.com/${{ github.repository }}/play/play.json; then
             python scripts/play_lists.py shaky play.json new.m3u steady.m3u && mv steady.m3u new.m3u || true
           fi

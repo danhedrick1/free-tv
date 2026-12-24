@@ -123,6 +123,11 @@ NAME_RULES = [(cat, rx(words.strip("|"))) for cat, words in NAME_RULES]
 # Checked first for every channel (except cams and local): names that are clear whatever the source group.
 OVERRIDES = [(c, rx(w)) for c, w in [
     ("Fireplaces", r"fireplace|yule ?log|campfire|bonfire"),   # Dan: every fire channel in one place, holiday ones too
+    # Dan: club and festival music plus fashion ("edgy is ok, nothing explicit"); teen profiles don't get this category.
+    ("Nightlife", r"fashion ?tv|^ftv\b|global fashion|clubbing|^dance ?tv|^dance television|deluxe (dance|lounge)|"
+                  r"number 1 dance|festival tv|ibiza"),
+    ("Zen", r"^drone tv|^alps live"),
+    ("Travel & Outdoors", r"horse & country"),
     ("Shows: Drama", r"^vuewho$"),   # its name must not say "micro drama": Roku 4.8 gives those a category and Home tile
     # Dan: international English news in its own folder (scripts/world_news.py adds the official feeds)
     ("World News", r"^(al jazeera|dw( english)?$|euronews (english|live|world)|france ?24( english| fast)?( \\(.*\\))?$|sky news|bbc news|nhk world|cgtn$|trt world|"
@@ -249,6 +254,23 @@ CAM_KINDS = [
     ("Cams: Weather", r"weather"),
 ]
 CAM_KINDS = [(c, rx(w)) for c, w in CAM_KINDS]
+# Sports channels by kind; the apps show them in one "Sports" folder. Networks that show everything stay in "Sports".
+SPORT_KINDS = [
+    ("Sports: Fighting & Wrestling", r"\bwwe\b|\baew\b|\btna\b|wrestl|\bufc\b|\bmma\b|bellator|\bpfl\b|boxing|kickbox|fight|grappl|"
+                                     r"combat|lucha|top rank|golden boy|one championship|\bxfc\b|ringside|strongman"),
+    ("Sports: Racing & Motors", r"\bf1\b|formula 1|motogp|nascar|nhra|racing|racer\b|rally|motor|speed sport|mtrspt|moto|"
+                               r"monster jam|torque|powersports|rpm\b"),
+    ("Sports: Soccer", r"soccer|fifa|golazo|goal tv|barça|barca|real madrid|manchester|ligue 1|uefa|football league|"
+                       r"professional football|bundesliga|dfb"),
+    ("Sports: Golf, Tennis & Pickleball", r"golf|pga|dp world tour|tennis|\bt2\b|padel|pickleball"),
+    ("Sports: Action & Outdoor", r"x games|surf|skate|snow|\bski\b|slopes|red bull|gopro|adrenaline|xtrem|extreme|fuel tv|"
+                                 r"bassmaster|fishing|game & fish|field & stream|meateater|shooting|outdoor|nautical|"
+                                 r"ninja warrior|magnus midtbo|adventure"),
+    ("Sports: Poker, Pool & Games", r"poker|\bwpt\b|triton|billiard|snooker|darts|bowling|cornhole|\bitsf\b"),
+    ("Sports: Leagues & College", r"\bnfl\b|\bmlb\b|milb|\bnba\b|\bnhl\b|locked on|pac[- ]?12|\bacc\b|big 12|\bsec\b|hbcu|swac|"
+                                  r"homerun|hoop|gfn football|hockey|chgo|nesn|\bmsg\b|phly|lacrosse|big ten|college"),
+]
+SPORT_KINDS = [(c, rx(w)) for c, w in SPORT_KINDS]
 DUTCH = [(r"\btreinstation\b", "train station"), (r"\bnatuur\b", "nature"), (r"\bstraat\b", "street"),
          (r"noordwest zicht", "northwest view"), (r"zuidwest zicht", "southwest view"), (r"\bvanaf\b", "from"),
          (r" ?\(Vrijheidsbeeld\)", ""), (r"\bsloop\b", "view"), (r"^cam (\d)\)$", r"Las Vegas cam \1")]
@@ -364,6 +386,8 @@ def main(src, dst):
                 cat = "Jax"
             if cat is None:
                 continue
+            if cat == "Sports":
+                cat = next((c for c, r in SPORT_KINDS if r.search(name)), cat)
             sub = ""
             if cat.startswith("Local: "):
                 # Dan: one "Local" category instead of a menu entry per state. The state goes on the name.

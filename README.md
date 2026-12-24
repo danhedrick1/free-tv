@@ -9,6 +9,7 @@ The channel list and settings my Roku "Free TV" app loads every time it opens.
   - `playlists`: the lists to load. Add more `{ "url": "..." }` entries; add `"group": "Name"` to put a list in one category.
   - `loopPlaylists`: our own looping channels (needs Roku app 4.0 or later; older versions ignore it).
   - `firstGroups`: categories to show at the top, in order.
+  - `folders`: categories shown together under one name, e.g. `{ "name": "Sports", "groups": ["Sports", "Sports: *"] }` (`*` takes every category starting with that text).
   - `hideGroups`: categories to hide, e.g. `["Kids", "Music"]`.
   - `refreshHours`: how often the app re-checks while it stays open.
 
@@ -43,7 +44,15 @@ The channel is in the "Vintage Ads" category, which `teen.hideGroups` keeps out 
 
 On Demand's YouTube rows start with "Workouts" (Pilates, Yoga & Stretching, Cardio & Strength), then "Zen" for relaxing and unwinding (Gentle Yoga, Meditation, Sleep Stories & Calm Music, Calm Scenes). They come from the teachers' own YouTube channels, listed at the bottom of `sources/ondemand_youtube.txt`.
 To add a channel, add a `youtube-channel | <channel id> | <row name> | <title pattern> |` line (write a regex "or" as `\|`). A video goes on the row of the last line it matches, so the Zen lines come after the Workouts lines and take the calm yoga videos.
+"Zen: Kids Yoga" (Cosmic Kids Yoga, Kids Yoga Stories) ends its lines with the `kids` flag, which rates the videos TV-Y so kids profiles see them too.
 Live channels for the same mood (nature, spa, yoga and meditation channels) are in the "Zen" category, and every fireplace, yule log and campfire channel is in "Fireplaces".
+
+## Categories
+
+- Sports channels are split by kind ("Sports: Soccer", "Sports: Fighting & Wrestling" and so on, see `SPORT_KINDS` in `scripts/categorize.py`) and shown together in the "Sports" folder.
+- "Nightlife" is club and festival music and fashion channels. `teen.hideGroups` keeps it out of the teen profiles.
+- "More channels" is channels without a clear category. Channels whose streams keep failing go to "Having trouble" at the bottom and move back once they play again.
+- `sources/*.m3u` are hand-picked channels (for example `sources/vibes_extra.m3u`). Their streams must come from a host in `BQ_HOSTS` in `scripts/merge.py`, and their category comes from the channel name.
 
 ## Video podcast channels
 

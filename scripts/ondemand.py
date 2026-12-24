@@ -648,7 +648,7 @@ def read_seeds(path):
         kind, ident, shelf, match, flags = parts[:5]
         seeds.append({"kind": kind.lower(), "id": ident, "shelf": shelf or ident,
                       "match": None if match == "*" else re.compile(match or FULL, re.I),
-                      "mature": "mature" in flags.lower()})
+                      "mature": "mature" in flags.lower(), "kids": "kids" in flags.lower()})
     return seeds
 
 
@@ -709,7 +709,7 @@ def feeds(items, shelves, state_path, seeds_path, keep_per_shelf=120):
             key = src + ":" + en["id"]
             old = state.get(key, {})
             state[key] = {"t": clean_title(html.unescape(en["title"])), "d": blurb(en["desc"]),
-                          "img": en["img"], "shelf": seed["shelf"], "mature": seed["mature"],
+                          "img": en["img"], "shelf": seed["shelf"], "mature": seed["mature"], "kids": seed["kids"],
                           "m": round(en.get("secs", 0) / 60) or None,
                           "pub": en["published"][:10], "seen": old.get("seen", today)}
     with cf.ThreadPoolExecutor(8) as pool:
@@ -720,7 +720,8 @@ def feeds(items, shelves, state_path, seeds_path, keep_per_shelf=120):
     by_shelf = {}
     for key, v in sorted(state.items(), key=lambda kv: kv[1]["pub"], reverse=True):
         src, vid = key.split(":", 1)
-        items[key] = {"t": v["t"], "y": None, "d": v["d"], "m": v.get("m"), "r": "",
+        # Kids profiles only see rated titles, so a channel made for children is rated TV-Y.
+        items[key] = {"t": v["t"], "y": None, "d": v["d"], "m": v.get("m"), "r": "TV-Y" if v.get("kids") else "",
                       "img": v["img"], "src": src, "id": vid, "kind": "movie",
                       "mature": v["mature"]}
         if src == "rss":

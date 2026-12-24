@@ -33,7 +33,10 @@ BQ_HOSTS = ["cloudfront.net", "amagi.tv", "sofast.tv", "bozztv.com", "telvue.com
   "akamaized.net", "wurl.tv", "wurl.com", "30a-tv.com", "turner.com", "streamhoster.com", "cablecast.tv", "nbcuni.com",
   "pluto.tv", "uplynk.com", "streamlock.net", "tripsmarter.com", "swagit.com", "jmp2.uk", "g-mana.live", "google.com",
   "bloomberg.com", "getpublica.com", "pbskids.org", "pbs.org", "streamguys1.com", "ct-n.com", "dc.gov", "stingray.com",
-  "sinclairstoryline.com", "wns.live", "cbsivideo.com", "cbsnews.com", "fuelmedia.io", "amazonaws.com", "tubi.video"]
+  "sinclairstoryline.com", "wns.live", "cbsivideo.com", "cbsnews.com", "fuelmedia.io", "amazonaws.com", "tubi.video",
+  # sources/vibes_extra.m3u: FashionTV (aniview.com, evrideo.tv), Free Live Sports, DanceTV (worldcast.tv),
+  # Deluxe Music (3qsdn.com), Number 1 (mediatriple.net), Peer TV South Tyrol (peer.biz)
+  "aniview.com", "evrideo.tv", "freelivesports.b-cdn.net", "worldcast.tv", "3qsdn.com", "mediatriple.net", "peer.biz"]
 BQ_SKIP = re.compile(r"HSN|QVC|Jewelry|Shop|Daystar|TBN|Hope Channel|ABN |Alkarma|Almagd|Jewish|Bible|Gospel|Catholic|EWTN|3ABN|"
   r"Español|Espanol|Telemundo|Estrella|Univision|Latino|Éxitos|Historia|Canela|AMC\+|BBC America|Bravo|^Pop|Oxygen|Showtim|"
   r"Comedy Central|Disney|Nickelodeon|Game Show Network|GSN|Toonami|Persian|Farsi|Arabic|GOD TV|God.s Learning|Osteen|Elevation Church|It Is Written|Aliento|TeVé|Better Life TV|Cruz TV", re.I)

@@ -602,7 +602,7 @@
     return null;
   }
   function shortName(name) {
-    return name.replace(/^(Shows|Cams|Local): /, "");
+    return name.replace(/^(Shows|Cams|Local|Sports): /, "");
   }
   function buildCats(fresh) {
     var cats = [];

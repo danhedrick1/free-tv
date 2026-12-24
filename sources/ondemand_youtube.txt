@@ -5,7 +5,7 @@
 #
 # kind: youtube-channel, youtube-playlist, vimeo-channel, odysee or rss
 # which uploads: a pattern the title must match (write a regex "or" as \|); leave empty for "Full Movie" titles; * = all
-# flags: mature = hide from teen and kids profiles
+# flags: mature = hide from teen and kids profiles; kids = made for children, so kids profiles see it too
 # Feeds only show the newest 15 videos, so shelves fill up over a few weeks.
 youtube-channel | UC8IHAQMuiJdY6ALuhG7iU8Q | Free movies on YouTube | |
 youtube-channel | UCVFYikepF-avelvuIaQ_lHA | Free movies on YouTube | |
@@ -36,6 +36,11 @@ youtube-channel | UCAxW1XT0iEJo0TYlRfn6rYQ | Workouts: Cardio & Strength | joe w
 youtube-channel | UCpQ34afVgk8cRQBjSJ1xuJQ | Workouts: Cardio & Strength | \d+ ?min.*(workout\|strength\|stretch\|cardio) |
 youtube-channel | UCiP6wD_tYlYLYh3agzbByWQ | Workouts: Cardio & Strength | workout\|cardio\|hiit\|core strength |
 youtube-channel | UCsLF0qPTpkYKq81HsjgzhwQ | Workouts: Cardio & Strength | \d+ ?min.*(workout\|hiit\|strength) |
+# More yoga teachers (2026-12-24); their calm videos move on to Zen below.
+youtube-channel | UCX32D3gKXENrhOXdZjWWtMA | Workouts: Yoga & Stretching | yoga\|stretch |
+youtube-channel | UCciuZl2ydLCvN5txlLW0rIg | Workouts: Yoga & Stretching | yoga\|mobility\|stretch |
+youtube-channel | UCWN2FPlvg9r-LnUyepH9IaQ | Workouts: Yoga & Stretching | yoga |
+youtube-channel | UCWN2FPlvg9r-LnUyepH9IaQ | Workouts: Pilates | pilates |
 #
 # Zen (added 2026-12-24): for relaxing and unwinding. Gentle yoga, guided meditation, sleep stories
 # and calm music, and slow nature films, from the teachers' and studios' own channels.
@@ -55,6 +60,8 @@ youtube-channel | UC3JhfsgFPLSLNEROQCdj-GQ | Zen: Sleep Stories & Calm Music | s
 youtube-channel | UCwobzUc3z-0PrFpoRxNszXQ | Zen: Sleep Stories & Calm Music | * |
 youtube-channel | UC4lp9Emg1ci8eo2eDkB-Tag | Zen: Calm Scenes | \b[48]k\b\|\d+ ?(hr\|hour)\|ambient |
 youtube-channel | UCjzHeG1KWoonmf9d5KBvSiw | Zen: Calm Scenes | ^(?!.*#).*(relaxing\|sounds\|instrumental) |
+youtube-channel | UC5uIZ2KOZZeQDQo_Gsi_qbQ | Zen: Kids Yoga | yoga | kids
+youtube-channel | UCfC_bmRHcIOrM-qne0idX-w | Zen: Kids Yoga | meditation for kids | kids
 #
 # Micro dramas (added 2026-12-23): the apps' own official YouTube channels. They post long cuts
 # that join several short episodes (ShortMax and NetShort mark whole dramas "FULL"; ReelShort posts

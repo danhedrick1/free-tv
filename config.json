@@ -33,21 +33,25 @@
     "Travel & Outdoors",
     "Cars & Motors",
     "Music",
+    "Nightlife",
     "Cams: Airports",
     "Holiday",
     "Fireplaces",
     "Zen",
     "World TV",
     "En Español",
-    "More channels"
+    "More channels",
+    "Having trouble"
   ],
   "folders": [
     { "name": "News & Weather", "groups": ["Jax", "Business & Markets", "News", "World News", "Weather", "Local"] },
+    { "name": "Sports", "groups": ["Sports", "Sports: *"] },
     { "name": "Movies & Holiday", "groups": ["Movies", "Holiday"] },
     { "name": "TV Shows", "groups": ["Shows: *"] },
     { "name": "Learn & Explore", "groups": ["Tech & Science", "Documentary & History", "Nature & Animals", "Travel & Outdoors"] },
     { "name": "Lifestyle", "groups": ["Food & Home", "Cars & Motors"] },
-    { "name": "Chill", "groups": ["Zen", "Fireplaces", "Music"] },
+    { "name": "Music & Nightlife", "groups": ["Music", "Nightlife"] },
+    { "name": "Chill", "groups": ["Zen", "Fireplaces"] },
     { "name": "Live Cams", "groups": ["Cams: *"] }
   ],
   "hideGroups": [],
@@ -76,10 +80,11 @@
     }
   ],
   "teen": {
-    "hideNames": "weeds|nurse jackie|horror|terror|scream|fright|slasher|gore|zombie|haunt|paranormal|true crime|crime|murder|killer|homicide|forensic|cops|jail|prison|gangland|mafia|evil|thriller|adult swim|uncensored|after dark|cheaters|playboy|stoner|cannabis|\\bvice\\b|shudder|morbido|mórbido",
+    "hideNames": "weeds|nurse jackie|horror|terror|scream|fright|slasher|gore|zombie|haunt|paranormal|true crime|crime|murder|killer|homicide|forensic|cops|jail|prison|gangland|mafia|evil|thriller|adult swim|uncensored|after dark|cheaters|playboy|stoner|cannabis|\\bvice\\b|shudder|morbido|mórbido|fashion ?tv|lingerie|bikini",
     "hideGroups": [
       "Shows: Horror & Paranormal",
-      "Vintage Ads"
+      "Vintage Ads",
+      "Nightlife"
     ],
     "allowChannels": []
   },

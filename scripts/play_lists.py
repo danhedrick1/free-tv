@@ -9,8 +9,10 @@ home:  writes home.json: Home rows picked from the channels that keep passing, a
        "backup" gives other addresses for the same channel that keep passing, taken from all.m3u (every copy,
        before dedupe.py keeps just one), so the app can switch over when the usual one stops.
        The app puts a profile's own favorites first and applies the teen limits.
-shaky: moves channels that keep failing to "More channels". Local, Jax and My channels stay where they are,
-       because people look for those by place or by name. A channel goes back as soon as it's no longer shaky.
+shaky: moves channels that keep failing to "Having trouble", so "More channels" is only channels without a clear
+       category. Local, Jax and My channels stay where they are, because people look for those by place or by name,
+       and so do categories config.json keeps from teens (a move would get around that). A channel goes back as soon
+       as it's no longer shaky.
 """
 import json, re, sys
 
@@ -71,16 +73,18 @@ def home(state, out, everything, lists):
 
 def move(state, src, out):
     moved = 0
+    stay = {"Local", "Jax", "My channels", "Having trouble"}
+    stay |= set(json.load(open("config.json")).get("teen", {}).get("hideGroups", []))
     with open(out, "w", encoding="utf-8") as fh:
         fh.write("#EXTM3U\n")
         for info, url in entries([src]):
             m = re.search(r'group-title="([^"]*)"', info)
             group = m[1] if m else ""
-            if m and shaky(state.get(url, "")) and group not in ("Local", "Jax", "My channels", "More channels"):
-                info = info.replace(m[0], 'group-title="More channels"', 1)
+            if m and shaky(state.get(url, "")) and group not in stay:
+                info = info.replace(m[0], 'group-title="Having trouble"', 1)
                 moved += 1
             fh.write(info + "\n" + url + "\n")
-    print("moved to More channels:", moved)
+    print("moved to Having trouble:", moved)
 
 what, state_path, *rest = sys.argv[1:]
 history = json.load(open(state_path))["ch"]
