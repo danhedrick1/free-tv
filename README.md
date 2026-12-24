@@ -43,7 +43,7 @@ The channel is in the "Vintage Ads" category, which `teen.hideGroups` keeps out 
 
 On Demand's YouTube rows start with "Workouts" (Pilates, Yoga & Stretching, Cardio & Strength), then "Zen" for relaxing and unwinding (Gentle Yoga, Meditation, Sleep Stories & Calm Music, Calm Scenes). They come from the teachers' own YouTube channels, listed at the bottom of `sources/ondemand_youtube.txt`.
 To add a channel, add a `youtube-channel | <channel id> | <row name> | <title pattern> |` line (write a regex "or" as `\|`). A video goes on the row of the last line it matches, so the Zen lines come after the Workouts lines and take the calm yoga videos.
-Live channels for the same mood (fireplaces, nature, spa, yoga and meditation channels) are in the "Zen" category.
+Live channels for the same mood (nature, spa, yoga and meditation channels) are in the "Zen" category, and every fireplace, yule log and campfire channel is in "Fireplaces".
 
 ## Video podcast channels
 

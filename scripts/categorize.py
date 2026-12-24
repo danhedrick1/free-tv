@@ -35,7 +35,7 @@ SPANISH = rx(r"españ|espan|latino|latinx|latinus|telenovela|novel[aí]|\bvix\b|
 # Name keywords for channels in catch-all groups (and a few overrides for every group).
 NAME_RULES = [
     ("Holiday", r"christmas|holiday|hanukkah|\bxmas\b"),
-    ("Zen", r"vibes|fireplace|\bzen\b|stingray (spa|cozy|naturescape|stargaze|cityscapes)|scenery|"
+    ("Zen", r"vibes|\bzen\b|stingray (spa|cozy|naturescape|stargaze|cityscapes)|scenery|"
             r"aquarium|loupe|screen dreams|off the air|\bspa\b|omstars|earthtv|\byoga\b|meditat|mindful|"
             r"relaxation|tranquil|serenity|calm (tv|channel)"),
     ("Business & Markets", r"\bmoney\b|black enterprise|bloomberg|market|\bcheddar\b|wine watches"),
@@ -121,6 +121,7 @@ NAME_RULES = [(cat, rx(words.strip("|"))) for cat, words in NAME_RULES]
 
 # Checked first for every channel (except cams and local): names that are clear whatever the source group.
 OVERRIDES = [(c, rx(w)) for c, w in [
+    ("Fireplaces", r"fireplace|yule ?log|campfire|bonfire"),   # Dan: every fire channel in one place, holiday ones too
     ("Shows: Drama", r"^vuewho$"),   # its name must not say "micro drama": Roku 4.8 gives those a category and Home tile
     # Dan: international English news in its own folder (scripts/world_news.py adds the official feeds)
     ("World News", r"^(al jazeera|dw( english)?$|euronews (english|live|world)|france ?24( english| fast)?( \\(.*\\))?$|sky news|bbc news|nhk world|cgtn$|trt world|"
