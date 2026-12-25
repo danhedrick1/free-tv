@@ -46,12 +46,12 @@
   "folders": [
     { "name": "News & Weather", "groups": ["Jax", "Business & Markets", "News", "World News", "Weather", "Local"] },
     { "name": "Sports", "groups": ["Sports", "Sports: *"] },
-    { "name": "Movies & Holiday", "groups": ["Movies", "Holiday"] },
+    { "name": "Movies & Holiday", "groups": ["Movies", "Holiday", "Fireplaces"] },
     { "name": "TV Shows", "groups": ["Shows: *"] },
     { "name": "Learn & Explore", "groups": ["Tech & Science", "Documentary & History", "Nature & Animals", "Travel & Outdoors"] },
     { "name": "Lifestyle", "groups": ["Food & Home", "Cars & Motors"] },
     { "name": "Music & Nightlife", "groups": ["Music", "Nightlife"] },
-    { "name": "Chill", "groups": ["Zen", "Fireplaces"] },
+    { "name": "Chill", "groups": ["Zen"] },
     { "name": "Live Cams", "groups": ["Cams: *"] }
   ],
   "hideGroups": [],

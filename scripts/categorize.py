@@ -126,7 +126,6 @@ OVERRIDES = [(c, rx(w)) for c, w in [
     # Dan: club and festival music plus fashion ("edgy is ok, nothing explicit"); teen profiles don't get this category.
     ("Nightlife", r"fashion ?tv|^ftv\b|global fashion|clubbing|^dance ?tv|^dance television|deluxe (dance|lounge)|"
                   r"number 1 dance|festival tv|ibiza"),
-    ("Holiday", r"santa tracker"),
     ("Zen", r"^drone tv|^alps live"),
     ("Travel & Outdoors", r"horse & country"),
     ("Shows: Drama", r"^vuewho$"),   # its name must not say "micro drama": Roku 4.8 gives those a category and Home tile

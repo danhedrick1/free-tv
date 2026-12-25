@@ -1,9 +1,0 @@
-#EXTM3U
-# Christmas Eve 2026: live Santa trackers (NORAD feeds from news outlets, all live and embeddable when added).
-# Remove this file after Christmas: the videos stay up as recordings, so the checker can't tell they ended.
-#EXTINF:-1 tvg-logo="https://i.ytimg.com/vi/U8La1qv4UOk/hqdefault.jpg" group-title="Holiday",Santa Tracker: NORAD (AP)
-youtube:U8La1qv4UOk
-#EXTINF:-1 tvg-logo="https://i.ytimg.com/vi/Q9vXf6nrk3k/hqdefault.jpg" group-title="Holiday",Santa Tracker: NORAD (ABC News)
-youtube:Q9vXf6nrk3k
-#EXTINF:-1 tvg-logo="https://i.ytimg.com/vi/OjJpz9yA_58/hqdefault.jpg" group-title="Holiday",Santa Tracker: NORAD (LiveNOW from FOX)
-youtube:OjJpz9yA_58
