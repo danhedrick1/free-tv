@@ -27,7 +27,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var state = {
     cfg: {}, groups: {}, groupNames: [], byUrl: {}, total: 0,
-    guide: {}, mature: {}, profile: null, profiles: [],
+    guide: {}, mature: {}, backups: {}, profile: null, profiles: [],
     cats: [], cat: null, sub: null, shown: [],
     playList: [], playIndex: -1, hls: null, startTimer: 0, rateTimer: 0,
     teenHide: new RegExp(TEEN_HIDE, "i"), teenAllow: new RegExp(TEEN_ALLOW, "i"),
@@ -125,6 +125,11 @@
   function loadAll() {
     return fetchText(CONFIG_URL).then(function (t) { return JSON.parse(t); }).catch(function () { return {}; }).then(function (cfg) {
       state.cfg = cfg || {};
+      if (cfg.homeUrl) {
+        fetchText(cfg.homeUrl).then(function (text) {
+          state.backups = JSON.parse(text).backup || {};
+        }).catch(function () { /* The primary feeds still work without this list. */ });
+      }
       var lists = (cfg.playlists || []).map(function (p) { return typeof p === "string" ? { url: p } : p; });
       return Promise.all(lists.map(function (p) {
         return fetchText(p.url).then(function (t) { return { p: p, text: t }; }).catch(function () { return null; });
@@ -980,17 +985,43 @@
 
     if (ch.url.indexOf("youtube:") === 0) return playYouTube(ch.url.slice(8));
     if (ch.url.indexOf("vimeo:") === 0) return playVimeo(ch.url.slice(6));
-    if (/^http:/i.test(ch.url) && location.protocol === "https:") {
+    var backups = !ch.vod && state.backups[ch.url];
+    var feeds = [ch.url];
+    if (Array.isArray(backups)) {
+      backups.forEach(function (url) {
+        if (typeof url === "string" && /^https:\/\//i.test(url) && feeds.indexOf(url) < 0) feeds.push(url);
+      });
+    }
+    function attempt(index) {
+      var url = feeds[index];
+      function nextFeed() {
+        if (index + 1 >= feeds.length) return false;
+        stopPlayback();
+        if (isTeen() && matureNow(ch.url)) {
+          fail(what() + " isn't available right now", "Try another one.", false);
+        } else {
+          attempt(index + 1);
+        }
+        return true;
+      }
+      playFeed(ch, url, nextFeed);
+    }
+    attempt(0);
+  }
+
+  function playFeed(ch, url, nextFeed) {
+    if (/^http:/i.test(url) && location.protocol === "https:") {
+      if (nextFeed()) return;
       markBad(ch.url, true);
       return fail(what() + " won't play in a web browser", "It may still work on the Roku.", false);
     }
     video.classList.remove("hidden");
     $("spinner").classList.remove("hidden");
-    var url = ch.url;
     var appleNative = video.canPlayType("application/vnd.apple.mpegurl") && /Apple/.test(navigator.vendor || "");
     var isHls = /\.m3u8(\?|$)/i.test(url) || !/\.(mp4|webm|mov)(\?|$)/i.test(url);
 
     state.startTimer = setTimeout(function () {
+      if (nextFeed()) return;
       markBad(ch.url, true);
       fail(what() + " isn't starting", "It may be down right now, or it may only play on the Roku.", true);
     }, START_TIMEOUT);
@@ -1011,7 +1042,8 @@
         if (data.type === Hls.ErrorTypes.MEDIA_ERROR && !recovered) { recovered = true; hls.recoverMediaError(); return; }
         // Blocked by the stream's server (CORS) or gone. Some browsers can still play it on their own.
         hls.destroy(); state.hls = null;
-        if (video.canPlayType("application/vnd.apple.mpegurl")) return playNative(viaHelper(url), ch);
+        if (video.canPlayType("application/vnd.apple.mpegurl")) return playNative(viaHelper(url), ch, nextFeed);
+        if (nextFeed()) return;
         clearTimeout(state.startTimer);
         markBad(ch.url, true);
         fail(what() + " won't play in a web browser", data.type === Hls.ErrorTypes.NETWORK_ERROR
@@ -1023,13 +1055,14 @@
       hls.on(Hls.Events.MANIFEST_PARSED, function () { tryPlay(); });
     } else {
       // iPhone, iPad and Safari: use the helper here too, then the plain link if that fails.
-      playNative(viaHelper(url), ch, url);
+      playNative(viaHelper(url), ch, nextFeed, url);
     }
   }
 
-  function playNative(url, ch, backup) {
+  function playNative(url, ch, nextFeed, backup) {
     video.onerror = function () {
-      if (backup && backup !== url) return playNative(backup, ch);
+      if (backup && backup !== url) return playNative(backup, ch, nextFeed);
+      if (nextFeed()) return;
       clearTimeout(state.startTimer);
       markBad(ch.url, true);
       fail(what() + " won't play in a web browser", "It may be down right now, or it may only play on the Roku.", true);
