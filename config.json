@@ -30,6 +30,7 @@
     "Documentary & History",
     "Nature & Animals",
     "Food & Home",
+    "BBQ & Smoking",
     "Travel & Outdoors",
     "Cars & Motors",
     "Music",
@@ -49,7 +50,7 @@
     { "name": "Movies & Holiday", "groups": ["Movies", "Holiday", "Fireplaces"] },
     { "name": "TV Shows", "groups": ["Shows: *"] },
     { "name": "Learn & Explore", "groups": ["Tech & Science", "Documentary & History", "Nature & Animals", "Travel & Outdoors"] },
-    { "name": "Lifestyle", "groups": ["Food & Home", "Cars & Motors"] },
+    { "name": "Lifestyle", "groups": ["Food & Home", "BBQ & Smoking", "Cars & Motors"] },
     { "name": "Music & Nightlife", "groups": ["Music", "Nightlife"] },
     { "name": "Chill", "groups": ["Zen"] },
     { "name": "Live Cams", "groups": ["Cams: *"] }

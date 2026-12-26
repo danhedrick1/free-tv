@@ -122,6 +122,7 @@ NAME_RULES = [(cat, rx(words.strip("|"))) for cat, words in NAME_RULES]
 
 # Checked first for every channel (except cams and local): names that are clear whatever the source group.
 OVERRIDES = [(c, rx(w)) for c, w in [
+    ("BBQ & Smoking", r"\b(tastemade smokehouse|bbq|barbe[qc]ue|pitmasters?|grilling)\b"),
     ("Fireplaces", r"fireplace|yule ?log|campfire|bonfire"),   # Dan: every fire channel in one place, holiday ones too
     # Dan: club and festival music plus fashion ("edgy is ok, nothing explicit"); teen profiles don't get this category.
     ("Nightlife", r"fashion ?tv|^ftv\b|global fashion|clubbing|^dance ?tv|^dance television|deluxe (dance|lounge)|"
