@@ -1,0 +1,7 @@
+#EXTM3U
+#EXTINF:-1 group-title="Podcasts",Tech & AI Podcasts
+https://raw.githubusercontent.com/danhedrick1/free-tv/podcasts/tech-ai-podcasts.loop.json
+#EXTINF:-1 group-title="Podcasts",Tech Clips (AI-made)
+https://raw.githubusercontent.com/danhedrick1/free-tv/podcasts/tech-clips.loop.json
+#EXTINF:-1 group-title="Podcasts",News & Stocks (AI-made)
+https://raw.githubusercontent.com/danhedrick1/free-tv/podcasts/ai-news-stocks.loop.json
