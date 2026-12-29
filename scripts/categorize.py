@@ -120,9 +120,32 @@ NAME_RULES = [
 ]
 NAME_RULES = [(cat, rx(words.strip("|"))) for cat, words in NAME_RULES]
 
+FOOD_AND_HOME = [(c, rx(w)) for c, w in [
+    ("Travel & Outdoors", r"bbc travel|pbs travel|journy tv|superyacht tv|xumo free travel"),
+    ("Nature & Animals", r"^dog tv$|friends of felines"),
+    ("Business & Markets", r"^biz tv$"),
+    ("Shows: Game Shows & Talk", r"cutlers court|divorce court|dr\. phil|price is right"),
+    ("Shows: Comedy", r"funniest home videos"),
+    ("Sports", r"in depth with graham bensinger|the ringer from spotify"),
+    ("Cooking Competitions", r"iron chef|hell'?s kitchen|chef vs chef|master ?chef|top chef|kitchen battles|"
+                             r"great british (baking|menu)|come dine with me"),
+    ("Celebrity Chefs", r"bobby flay|emeril lagasse|jamie oliver|rachael ray|martha stewart|lidia's kitchen|"
+                        r"chef champion|chef roc show|kitchen nightmares|majordomo tv"),
+    ("Food Travel", r"bizarre foods|bizzare foods|k-food & travel|travel & food|no reservations|tastemade travel"),
+    ("Recipes & Techniques", r"test kitchen|cook's country|home cooking|cooking panda|bon app.tit|buzzfeed (food|tasty)|"
+                             r"delicious eats|recipe\.tv|saturday kitchen|in the kitchen|new k food|"
+                             r"^(bbc food|pbs food|pluto tv food|xumo free food tv|gusto( tv)?|tasty|tastemade|plated|hungry)$"),
+    ("DIY & Gardening", r"family handyman|@home diy|craftsy|5-minute crafts|diy art|gardening|garden rescue|"
+                       r"bbc home & garden|the repair shop|thesorrygirls"),
+    ("Antiques & Collectibles", r"antiques road|american pickers|pawn stars|hardcore pawn|storage wars|cash in the attic"),
+    ("Renovation & Real Estate", r"house nation|this old house|home crashers|my first place|homes under|million dollar (listing|dream home)|"
+                                 r"chip & jo|property brothers|property & reno|income property|fixers and flippers|reno (duo|rehab)|"
+                                 r"flipping nation|curb appeal|today's homeowner|the design network|tastemade home"),
+]]
+
 # Checked first for every channel (except cams and local): names that are clear whatever the source group.
 OVERRIDES = [(c, rx(w)) for c, w in [
-    ("BBQ & Smoking", r"\b(tastemade smokehouse|bbq|barbe[qc]ue|pitmasters?|grilling)\b"),
+    ("BBQ & Smoking", r"\b(tastemade smokehouse|bbq|barbe[qc]ue|pitmasters?|grilling|mad dog and merrill)\b"),
     ("Fireplaces", r"fireplace|yule ?log|campfire|bonfire"),   # Dan: every fire channel in one place, holiday ones too
     # Dan: club and festival music plus fashion ("edgy is ok, nothing explicit"); teen profiles don't get this category.
     ("Nightlife", r"fashion ?tv|^ftv\b|global fashion|clubbing|^dance ?tv|^dance television|deluxe (dance|lounge)|"
@@ -387,6 +410,8 @@ def main(src, dst):
                 cat = "Jax"
             if cat is None:
                 continue
+            if cat == "Food & Home":
+                cat = next((c for c, r in FOOD_AND_HOME if r.search(name)), cat)
             if cat == "Sports":
                 cat = next((c for c, r in SPORT_KINDS if r.search(name)), cat)
             sub = ""
@@ -397,6 +422,10 @@ def main(src, dst):
                 if tag and not re.search(r"\b%s\b" % re.escape(tag), name):
                     line = line + " · " + tag
                 cat = "Local"
+            if cat == "Local" and (sub == "Florida" or re.search(r"\bFL$|^LocalNow - (Miami|Orlando|Tampa)$|^Very (Orlando|South Florida) by ", name, re.I)):
+                cat = "Florida"
+            if cat in ("News", "Weather") and re.search(r"^(FOX LOCAL (Orlando|Tampa Bay)|NBC 6 South Florida News|WFTV Orlando)$", name, re.I):
+                cat = "Florida"
             if cat.startswith("Cams: "):
                 new = name
                 for a, b in DUTCH:

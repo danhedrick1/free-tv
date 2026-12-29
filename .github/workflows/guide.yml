@@ -50,7 +50,8 @@ jobs:
       - name: Build guide.json
         run: |
           low=""; [ -s low-epg6.xml.gz ] && low="low-epg6.xml.gz@low"
-          python scripts/guide.py channels.m3u /tmp/guide.json $(ls epg/* 2>/dev/null) $low
+          curl -fsSL -o /tmp/previous-guide.json https://raw.githubusercontent.com/${{ github.repository }}/guide/guide.json || true
+          python scripts/guide.py channels.m3u /tmp/guide.json $(ls epg/* 2>/dev/null) $low --previous /tmp/previous-guide.json
       - name: Build about.json (what each channel shows)
         run: python scripts/about.py channels.m3u /tmp/guide.json /tmp/about.json $(ls about/*.json 2>/dev/null)
       # Poster, summary and genres for the shows in the guide, from TVmaze (free, no key).

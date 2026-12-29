@@ -65,7 +65,7 @@ def home(state, out, everything, lists):
     backup = {}
     for info, url in entries(lists):
         # Local names like "NBC" repeat across cities, so those are never swapped.
-        others = [] if group_of(info) in ("Local", "Jax") else [u for u in copies.get(feed(info), []) if u != url][:2]
+        others = [] if group_of(info) in ("Local", "Florida", "Jax") else [u for u in copies.get(feed(info), []) if u != url][:2]
         if others: backup[url] = others
     json.dump({"rows": [{"title": title, "for": row}], "bad": bad, "backup": backup}, open(out, "w"), indent=0)
     print(works, "channels keep passing,", len(bad), "failed lately,", len(backup), "have a backup; picks:", {w: f"{len(r)} of {len(picks[w])}" for w, r in row.items()})
@@ -73,7 +73,7 @@ def home(state, out, everything, lists):
 
 def move(state, src, out):
     moved = 0
-    stay = {"Local", "Jax", "My channels", "Having trouble"}
+    stay = {"Local", "Florida", "Jax", "My channels", "Having trouble"}
     stay |= set(json.load(open("config.json")).get("teen", {}).get("hideGroups", []))
     with open(out, "w", encoding="utf-8") as fh:
         fh.write("#EXTM3U\n")

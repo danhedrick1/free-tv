@@ -1,6 +1,6 @@
 """Boil free XMLTV guides down to a small now/next file for the Roku app.
 
-usage: guide.py channels.m3u out.json guide1.xml[.gz] [guide2 ...] [extra.xml.gz@low ...]
+usage: guide.py channels.m3u out.json guide1.xml[.gz] [extra.xml.gz@low ...] [--previous guide.json]
 Guides marked @low are only used for channels no other guide covers, and never for the few
 channels where they're known to carry the wrong schedule (see LOW_SKIP).
 Output: {"generated": epoch, "ch": {stream_url: [[start, stop, title(, "M")], ...]}, "mature": [stream_url, ...]}
@@ -16,6 +16,18 @@ HOURS_AHEAD = 16
 MAX_PER_CHANNEL = 40
 playlist, out, guides = sys.argv[1], sys.argv[2], sys.argv[3:]
 now = int(time.time())
+previous = {}
+previous_mature = set()
+if guides[-2:-1] == ["--previous"]:
+    try:
+        with open(guides[-1], encoding="utf-8") as f:
+            old = json.load(f)
+        if isinstance(old.get("ch"), dict):
+            previous_mature = set(old.get("mature", []))
+            previous = old["ch"]
+    except (OSError, ValueError, AttributeError, TypeError) as e:
+        print("No previous listings:", e)
+    guides = guides[:-2]
 horizon = now + HOURS_AHEAD * 3600
 day = now + 24 * 3600
 MATURE = {"TVMA", "R", "NC17", "X"}
@@ -30,7 +42,10 @@ def ts(s):
     # XMLTV time like "20261217163000 +0000"
     m = re.match(r"(\d{14})\s*([+-]\d{4})?", s or "")
     if not m: return None
-    t = calendar.timegm(time.strptime(m.group(1), "%Y%m%d%H%M%S"))
+    try:
+        t = calendar.timegm(time.strptime(m.group(1), "%Y%m%d%H%M%S"))
+    except ValueError:
+        return None
     if m.group(2):
         sign = 1 if m.group(2)[0] == "+" else -1
         t -= sign * (int(m.group(2)[1:3]) * 3600 + int(m.group(2)[3:5]) * 60)
@@ -59,11 +74,16 @@ for g in guides:
                         st = stats.setdefault(("low:" if low else "") + el.get("channel"), [0, 0])
                         st[0] += 1
                         if mature: st[1] += 1
-                    if start is not None and stop is not None and stop > now and start < horizon:
+                    if start is not None and stop is not None and stop > max(now, start) and start < horizon:
                         title = (el.findtext("title") or "").strip()
-                        item = [start, stop, title[:60]]
-                        if mature: item.append("M")
-                        target.setdefault(el.get("channel"), []).append(item)
+                        subtitle = (el.findtext("sub-title") or "").strip()
+                        source_names = low_names if low else names
+                        if subtitle and (not title or el.get("channel") in source_names.get(norm(title), ())):
+                            title = subtitle
+                        if title:
+                            item = [start, stop, title[:60]]
+                            if mature: item.append("M")
+                            target.setdefault(el.get("channel"), []).append(item)
                     el.clear()
                 elif el.tag == "channel":
                     cid = el.get("id")
@@ -100,7 +120,7 @@ for line in open(playlist, encoding="utf-8", errors="replace"):
     if line.startswith("#EXTINF"):
         m = re.search(r'tvg-id="([^"]*)"', line)
         tvg = m.group(1) if m else None
-        cname = line.rsplit(",", 1)[-1].strip()
+        cname = line.split('",', 1)[-1].strip() if '",' in line else line.split(",", 1)[-1].strip()
     elif line and not line.startswith("#"):
         keys = []
         m = KEY.search(line)
@@ -119,7 +139,20 @@ for line in open(playlist, encoding="utf-8", errors="replace"):
                     result[line] = sorted(low_progs[k])[:MAX_PER_CHANNEL]
                     if is_mature("low:" + k): mature_urls.append(line)
                     break
+        # Keep still-valid time slots for this exact stream when a provider misses a refresh.
+        # Fresh listings win every overlap, even if an episode was rescheduled.
+        if line in previous:
+            fresh = result.get(line, [])
+            retained = [p for p in previous[line] if now < p[1] and p[0] < horizon and p[2]
+                        and not any(p[0] < q[1] and q[0] < p[1] for q in fresh)]
+            if retained:
+                result[line] = sorted(fresh + retained)[:MAX_PER_CHANNEL]
+                if line in previous_mature and line not in mature_urls:
+                    mature_urls.append(line)
         tvg = None
-json.dump({"generated": now, "ch": result, "mature": mature_urls}, open(out, "w"), separators=(",", ":"), ensure_ascii=False)
+if not result:
+    sys.exit("Empty guide: keeping the published version")
+with open(out, "w", encoding="utf-8") as output:
+    json.dump({"generated": now, "ch": result, "mature": mature_urls}, output, separators=(",", ":"), ensure_ascii=False)
 print("channels with guide:", len(result), "mature channels:", len(mature_urls),
       "programs rated mature:", sum(1 for v in result.values() for p in v if len(p) > 3))

@@ -510,9 +510,36 @@
     if (autoplay && last && !isPlaying(last)) guidePick(list, idx);
   }
   // Every category this profile can see, folders opened up (Shows: Drama, Local: Ohio...).
+  var floridaTeams = /Jacksonville Jaguars|Jacksonville Jumbo Shrimp|Jacksonville Icemen|Miami Dolphins|Miami Heat|Miami Marlins|Tampa Bay Buccaneers|Tampa Bay Lightning|Tampa Bay Rays|Florida Panthers|Florida Gators|Florida State Seminoles|Orlando Magic|Orlando City SC|Inter Miami|Miami Hurricanes|UCF Knights/i;
+  function schedulePicks(view) {
+    var now = Date.now() / 1000, seen = new Set(), picks = [];
+    state.groupNames.forEach(function (group) {
+      if (!groupAllowed(group) || group === "Having trouble") return;
+      if (view === "Movies Starting Soon" && group !== "Movies" && group !== "Holiday") return;
+      state.groups[group].forEach(function (ch) {
+        var programs = state.guide[ch.url];
+        if (!programs || !teenOk(ch) || seen.has(ch.url)) return;
+        var match = programs.find(function (p) {
+          if (!p[2] || p[2].toLowerCase() === ch.name.toLowerCase() || (isTeen() && forAdults(p))) return false;
+          if (view === "Florida Sports") return p[1] > now && p[0] < now + 86400 && floridaTeams.test(p[2]);
+          if (view === "On Now") return p[0] <= now && p[1] > now;
+          return view === "Movies Starting Soon" && p[0] > now && p[0] <= now + 14400 && p[1] - p[0] >= 4800;
+        });
+        if (match) {
+          seen.add(ch.url);
+          picks.push(Object.assign({}, ch, { listing: match }));
+        }
+      });
+    });
+    return picks.sort(function (a, b) { return a.listing[0] - b.listing[0]; });
+  }
+
   function homeCats() {
     var out = [];
     if (favs().length) out.push({ title: "Favorites", favs: true });
+    ["On Now", "Movies Starting Soon", "Florida Sports"].forEach(function (title) {
+      out.push({ title: title, schedule: true });
+    });
     state.groupNames.forEach(function (g) {
       if (!groupAllowed(g)) return;
       var f = folderFor(g);
@@ -531,7 +558,7 @@
     d.onclick = function () { closeMenu(); discover(); };
     nav.appendChild(d);
     var sep = document.createElement("div"); sep.className = "cat-sep"; nav.appendChild(sep);
-    var cats = homeCats().filter(function (hc) { return homeCatList(hc).length > 0; });
+    var cats = homeCats().filter(function (hc) { return hc.schedule || homeCatList(hc).length > 0; });
     var open = state.navOpen || (state.navOpen = {}), drawn = {};
     cats.forEach(function (hc) { if (hc.folder && hc.title === active) open[hc.folder] = true; });
     cats.forEach(function (hc) {
@@ -549,6 +576,11 @@
       b.textContent = hc.folder ? hc.short : hc.title;
       b.onclick = function () {
         closeMenu();
+        if (hc.schedule) {
+          var picks = schedulePicks(hc.title);
+          if (!picks.length) return toast("No matching listings right now.");
+          return homeGuide(picks, hc.title, 0, hc.title);
+        }
         // Cams have no schedule, so they open as pictures to browse instead of an empty time grid.
         if (hc.name && hc.name.indexOf("Cams: ") === 0) return openCams(hc.name);
         homeGuide(homeCatList(hc), hc.short || hc.title, 0, hc.title);
@@ -564,7 +596,7 @@
     document.body.classList.add("home");
     $("search").value = "";
     state.cats.forEach(function (x) { if (x.el) x.el.classList.remove("active"); });
-    state.cat = { kind: "home", title: title, list: list };
+    state.cat = { kind: "home", title: title, list: list, schedule: !!list[0].listing };
     state.sub = null;
     state.guideSel = idx;
     renderCat();
@@ -658,7 +690,7 @@
     return urls.map(function (u) { return ok[u]; }).filter(Boolean);
   }
   function channelsFor(c) {
-    if (c.kind === "home") return c.list;
+    if (c.kind === "home") return c.schedule ? schedulePicks(c.title) : c.list;
     if (c.kind === "favs") return urlsToChannels(favs());
     if (c.kind === "recent") return urlsToChannels(load("recent_" + state.profile.id, []));
     if (c.kind === "mine") return state.groups["My channels"] || [];
@@ -704,6 +736,7 @@
       title = name ? shortName(name) : c.title;
       if (name) $("backBtn").classList.remove("hidden");
       count = list.length.toLocaleString() + ((name || "").indexOf("Cams: ") === 0 || c.unit === "cams" ? (list.length === 1 ? " cam" : " cams") : (list.length === 1 ? " channel" : " channels"));
+      if (c.schedule) emptyText("No matching listings right now.", !list.length);
       if (c.kind === "favs") emptyText("No favorites yet. Open a channel and tap the star to add it here.", !list.length);
       if (c.kind === "recent") emptyText("Channels you watch will show up here.", !list.length);
     }
@@ -748,6 +781,7 @@
     var times = "";
     for (var k = 0; k < 4; k++) times += '<span style="left:' + (k * 25) + '%">' + fmtTime(ws + k * 1800) + "</span>";
     head.innerHTML = '<div class="gch muted">Channels</div><div class="gprogs gtimes">' + times + "</div>";
+    if (list.length && list[0].listing) head.lastChild.textContent = "Program and start time · Select to watch the channel live";
     wrap.appendChild(head);
     var playingUrl = !$("player").classList.contains("hidden") && state.playList[state.playIndex] ? state.playList[state.playIndex].url : "";
     if (state.guideSel == null || state.guideSel >= list.length) state.guideSel = 0;
@@ -764,6 +798,19 @@
       if (isFav(ch.url)) { var f = document.createElement("span"); f.className = "fav"; f.textContent = "★"; c.appendChild(f); }
       row.appendChild(c);
       var progs = document.createElement("div"); progs.className = "gprogs";
+      if (ch.listing) {
+        var pick = document.createElement("div");
+        pick.className = "gp air";
+        pick.style.width = "100%";
+        pick.textContent = fmtTime(ch.listing[0]) + " · " + ch.listing[2];
+        if (ch.listing[0] <= now) pick.style.borderImage = "linear-gradient(to right, var(--accent) " + pct(progress(ch.listing)) + ", transparent 0) 1";
+        if (ch.listing[0] <= now) pick.style.borderBottom = "3px solid";
+        progs.appendChild(pick);
+        row.appendChild(progs);
+        row.onclick = function () { guidePick(list, i); };
+        wrap.appendChild(row);
+        return;
+      }
       var shown = 0;
       (state.guide[ch.url] || []).forEach(function (p) {
         if (p[1] <= ws || p[0] >= we) return;
@@ -1303,6 +1350,9 @@
 
   updateClock();
   setInterval(updateClock, 15000);
+  setInterval(function () {
+    if (state.home && state.cat && state.cat.schedule && !$("search").value && ($("player").classList.contains("hidden") || isMini())) renderCat(true);
+  }, 60000);
   setInterval(function () { loadGuide(); }, 30 * 60000);
   // Re-check the channel list now and then (the Roku uses refreshHours from config.json too).
   var lastLoad = Date.now();
